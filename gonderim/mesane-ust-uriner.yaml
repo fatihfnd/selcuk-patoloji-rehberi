@@ -1,0 +1,55 @@
+baslik: Mesane ve üst üriner sistem
+giris: TUR / soğuk biyopsi, radikal sistektomi, nefroüreterektomi, üreteroskopik biyopsi ve idrar sitolojisinin gönderimi.
+sablonlar: [mesane-tur, sistektomi, ust-uriner-sistem, sito-idrar]
+bolumler:
+- baslik: TUR ve mesane biyopsileri
+  maddeler:
+  - Rezeksiyon, evreleme için detrusor kasını içerecek derinlikte olmalıdır.
+  - Tümör ve tümör tabanı ayrı kaplarda gönderilir; rastgele biyopsiler ayrı kaplarda, yeri yazılarak.
+  - Biyopsiler ezilmeden alınır ve hemen fiksatife konur.
+  - İstemde tümörün yeri, görünümü (papiller / solid), çapı, ilk tanı mı nüks mü olduğu ve önceki tedavi (BCG, mitomisin, radyoterapi) yer alır.
+  kanit:
+  - metin: Geniş bir TUR serisinde örneklerin yaklaşık üçte ikisinde detrusor bulunmuş; yüksek dereceli tümörde detrusor yokluğu nüks riskinde artışla ilişkili bulunmuştur.
+    kaynak: Volz 2023, BMC Urol
+  - metin: Cerrahi kontrol listesi kullanımıyla detrusor bulunma oranının arttığı bildirilmiştir.
+    kaynak: Taoka 2021
+  - metin: Düşük dereceli Ta tümörde detrusor yokluğunun nükse etkisi gösterilmemiştir.
+    kaynak: Mastroianni 2021
+- baslik: Radikal sistektomi
+  maddeler:
+  - Mesane açılmadan gönderilir. Mukozanın otolizini önlemek için ameliyathanede sondadan lümene formalin verilip sonda yerinde bırakılabilir (yaklaşık 150–250 mL).
+  - Üreter uçları sütürle işaretlenir ya da ayrı ve etiketli kaplarda gönderilir; fiksasyondan sonra üreter perivezikal yağ içine çekilir ve işaretsiz uç bulunamayabilir.
+  - Hemen gönderilemiyorsa taze olarak +4 °C'de bekletilir.
+  - Neoadjuvan tedavi, tümörün yeri ve sayısı istem formuna yazılır.
+  - Lenf nodları istasyon bazında ayrı ve etiketli kaplarda gönderilir.
+- baslik: Üreter sınırı ve frozen inceleme
+  maddeler:
+  - Frozen istenecekse distal üreter ucu ayrı parça olarak, yönü belirtilerek gönderilir.
+  - Donma artefaktı ve atlamalı lezyonlar değerlendirmeyi güçleştirir; rutin frozen kullanımı tartışmalıdır.
+  - Frozen yapılmayacaksa ayrı gönderilen üreter ucu işaretlenerek parafin incelemeye alınabilir.
+  kanit:
+  - metin: Bir meta-analizde üreter sınırı frozen incelemesinin duyarlılığı yaklaşık 0,77, özgüllüğü 0,97 bulunmuştur.
+    kaynak: Laukhtina 2021, Eur Urol Focus
+- baslik: Lenf nodları
+  maddeler:
+  - Her istasyon ayrı ve etiketli kapta gönderilir; istasyonların karışması evreleme bilgisini geri dönüşsüz bozar.
+  - Frozen için şüpheli nod tek başına gönderilir; yağ dokusuyla birlikte blok halinde gelen diseksiyon zaman kaybettirir.
+- baslik: Nefroüreterektomi ve üreteroskopik biyopsi
+  maddeler:
+  - Nefroüreterektomide distal üreter ve mesane manşeti sütürle işaretlenir; ayrı alınan manşet ayrı kapta gönderilir.
+  - Üreteroskopik biyopsinin tamamı, yeri ve tarafı belirtilerek, varsa sitolojiyle birlikte gönderilir.
+  - Küçük biyopsilerde yüksek dereceli sonuç güvenilirdir; düşük dereceli ya da evrelenemeyen sonuç hastalığın yaygınlığını yansıtmayabilir.
+  kanit:
+  - metin: Bir meta-analizde yüksek dereceli biyopsi sonucunun pozitif öngörü değeri yaklaşık %95, düşük dereceli sonucun negatif öngörü değeri yaklaşık %59 bulunmuş; biyopsilerin yaklaşık üçte biri evrelenememiştir.
+    kaynak: Moretto 2026, BJU Int
+- baslik: İdrar sitolojisi
+  maddeler:
+  - En az 30 mL taze idrar gönderilir; sabahın ilk idrarı yerine ikinci idrar tercih edilir.
+  - Hemen gönderilir; bekleyecekse buzdolabında tutulur.
+  - İstemde alınış yöntemi (işenmiş, sonda, yıkama, üst üriner sistem) ile taş, enstrümantasyon ve BCG öyküsü belirtilir.
+  - Sitoloji esas olarak yüksek dereceli karsinomu saptar; düşük dereceli tümörde duyarlılığı düşüktür.
+kaynaklar:
+- Patoloji Dernekleri Federasyonu, Üropatoloji Çalışma Grubu 2010
+- Compérat ve ark. World J Urol 2021 (mesane materyallerinin gönderimi)
+- Sanguedolce ve ark. Methods Protoc 2025 (radikal sistektomi)
+- Paris Sistemi 2.0 (idrar sitolojisi)

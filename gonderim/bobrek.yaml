@@ -1,0 +1,23 @@
+baslik: Böbrek
+giris: Radikal ve parsiyel nefrektomi ile böbrek iğne biyopsisinin gönderimi.
+sablonlar: [bobrek-nefrektomi, bobrek-igne-tumor]
+bolumler:
+- baslik: Radikal nefrektomi
+  maddeler:
+  - Spesmen açılmadan ve taze gönderilir; evreleme renal sinüs, perirenal yağ ve renal ven ilişkisine dayanır ve en güvenilir biçimde bütün spesmende değerlendirilir.
+  - Hemen gönderilemiyorsa +4 °C'de bekletilir; formalin açılmamış böbreğin merkezine bir gecede ulaşmaz.
+  - Renal arter, renal ven ve üreter bağlanırken iplikler uzun bırakılır (2–3 cm); hilustaki yapılar böylece ayırt edilir.
+  - Üreter ucu sütürle işaretlenir; fiksasyondan sonra hilus yağına çekilen işaretsiz uç bulunamayabilir.
+  - Adrenal, dalak gibi standart dışı alınan dokular ve alınma nedenleri belirtilir.
+  - Ayrıca çıkarılan renal ven ya da vena kava trombüsü ayrı ve etiketli kapta gönderilir.
+- baslik: Parsiyel nefrektomi
+  maddeler:
+  - Tümör kesilmeden gönderilir; parankim sınırı ancak böylece mürekkeplenip ölçülebilir.
+  - Ayrıca alınan yatak biyopsileri ayrı kapta gönderilir.
+- baslik: İğne biyopsisi
+  maddeler:
+  - Korlar düz yerleştirilip hemen formaline konur; tümörün yeri ve çapı istemde belirtilir.
+kaynaklar:
+- Patoloji Dernekleri Federasyonu, Üropatoloji Çalışma Grubu 2010
+- ISUP 2012 böbrek tümörleri konsensusu (Trpkov 2013)
+- ICCR böbrek rezeksiyonu veri seti

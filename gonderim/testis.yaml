@@ -1,0 +1,18 @@
+baslik: Testis
+giris: Radikal orşiektomi materyalinin gönderimi.
+sablonlar: [testis-orsiektomi]
+bolumler:
+- baslik: Radikal orşiektomi
+  maddeler:
+  - Materyal açılmadan ve taze gönderilir; hemen gönderilemiyorsa +4 °C'de bekletilir.
+  - Testisi saran tunikalar fiksatifin işlemesini geciktirir; bütün halde formaline konup saatlerce bekleyen testiste otoliz gelişir.
+  - Taze gönderim mümkün değilse testis formaline konmadan önce neredeyse boydan boya tek kesiyle açılabilir; bu uygulama patolojiyle önceden kararlaştırılır.
+  - Kord sınırı sütürle işaretlenir. Patolojide kord sınırı testis açılmadan alınır; önce testis kesilirse tümör kord kesitlerine bulaşabilir.
+  - İstemde ameliyat öncesi AFP, β-hCG ve LDH değerleri yer alır.
+  kanit:
+  - metin: Seminomda yapay (artefaktüel) lenfovasküler invazyon görüntüsünün sık olduğu ve bir geceden uzun fiksasyonla tümör yer değiştirme artefaktının arttığı bildirilmiştir.
+    kaynak: Ahmed ve Zynger 2024, Am J Clin Pathol
+kaynaklar:
+- Patoloji Dernekleri Federasyonu, Üropatoloji Çalışma Grubu 2010
+- ICCR testis veri seti, 2. baskı (Bremmer 2025)
+- Cheng, MacLennan, Bostwick. Urologic Surgical Pathology, 4. baskı

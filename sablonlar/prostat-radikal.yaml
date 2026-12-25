@@ -83,6 +83,7 @@ makroskopi:
     - {id: lvd, etiket: Sol vaz deferens uzunluğu, tip: olcu, birim: cm}
     - {id: boya_sag, etiket: Sağ yarı boya rengi, zorunlu: true}
     - {id: boya_sol, etiket: Sol yarı boya rengi, zorunlu: true}
+    - {id: apeks_yontem, etiket: Apeks ve mesane boynu kesim yöntemi, tip: secim, secenekler: ["koni biçiminde ayrılarak radyal (parasagital) dilimlendi", "4–5 mm kalınlıkta ayrılarak boyalı yüzeye dik, paralel sagittal dilimlendi"], zorunlu: true}
     - {id: dilim_kalinlik, etiket: Dilim aralığı, tip: olcu, birim: cm}
     - {id: dilim_sayi, etiket: Dilim sayısı, tip: sayi}
     - {id: tumor, etiket: Makroskopik tümör, tip: secim, secenekler: ["… yerleşimli, … cm boyutlarında, sarı-beyaz renkte, belirsiz sınırlı, sert kıvamlı alan izlendi", "makroskopik olarak tümör ayırt edilemedi"], zorunlu: true}
@@ -99,14 +100,14 @@ makroskopi:
           uzunluğundadır.
         - >-
           Materyalin sağ yarısı {boya_sag}, sol yarısı {boya_sol} renkli doku boyası ile boyandı. Apeks ve mesane
-          boynu cerrahi sınırları koni biçiminde ayrılarak radyal (parasagital) dilimlendi; bez apeksten baza
+          boynu cerrahi sınırları {apeks_yontem}; bez apeksten baza
           doğru {dilim_kalinlik} cm aralıklarla {dilim_sayi} dilime ayrıldı.
         - >-
           Kesitlerde {tumor}. Makroskopik ekstraprostatik uzanım {epe_makro}. Seminal veziküller ve mesane boynu
           {sv_mb}. Tümör dışı bez {nodul}.
       ornekleme:
-        - {kod: APX, aciklama: "apeks cerrahi sınırı, koni biçiminde radyal dilimler", parca: "…", kaset: "…"}
-        - {kod: MB, aciklama: "mesane boynu cerrahi sınırı, koni biçiminde radyal dilimler", parca: "…", kaset: "…"}
+        - {kod: APX, aciklama: "apeks cerrahi sınırı (koni / paralel sagittal dilimler)", parca: "…", kaset: "…"}
+        - {kod: MB, aciklama: "mesane boynu cerrahi sınırı (koni / paralel sagittal dilimler)", parca: "…", kaset: "…"}
         - {kod: RSV, aciklama: "sağ seminal vezikül bazı-prostat birleşimi", parca: "1", kaset: "1"}
         - {kod: LSV, aciklama: "sol seminal vezikül bazı-prostat birleşimi", parca: "1", kaset: "1"}
         - {kod: VD, aciklama: "vaz deferens cerrahi sınırları", parca: "2", kaset: "1"}
@@ -115,6 +116,6 @@ makroskopi:
   yapilacaklar:
     - Tartım SV hariç; üç boyut; SV ve vaz uzunlukları.
     - Sağ/sol farklı renk boya; SV'ler ve vaz ayrılmadan önce boya.
-    - Apeks ve baz sınırı koni biçiminde ayrılıp radyal dilimlenir.
+    - Apeks ve baz sınırı ayrılır; koni biçiminde radyal ya da boyalı yüzeye dik paralel sagittal dilimlenir, yöntem yazılır.
     - Bez 3–5 mm aralıklarla apeksten baza dilimlenir, dilim haritası (şema) çizilir.
     - Tamamı tercih edilir; kısmi örnekleme yapılıyorsa şema raporla birlikte arşivlenir.

@@ -19,6 +19,7 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - `moduller/ortak.yaml`, `biyobelirtec.yaml`, `makro.yaml` — paylaşılan alanlar (`- modul: ortak.lvi`)
 - `siniflama.yaml` — her şablonun organ sistemi ve grubu (N / NN / K / S / E); yeni şablon buraya da eklenmeli
 - `katalog.yaml` — yol haritası; `site.yaml` — site adı
+- `gonderim/_genel.yaml`, `gonderim/<ad>.yaml` — klinik ekiplere dönük "Materyal gönderimi" bölümü (aşağıda)
 - `app/index.template.html` — arayüz (veri derlemede `/*__DATA__*/null` yerine gömülür)
 
 ## Üyelik (isteğe bağlı, Supabase)
@@ -34,6 +35,19 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - Metinler kaynak protokollerden kopyalanmaz; Türkçe, özgün ve kısa yazılır. Emin olunmayan sayısal eşik yazılmaz.
 - Rehberi yazılmış şablonlar: meme (rezeksiyon, iğne), kolorektal, mide, prostat (iğne, radikal), tiroidektomi,
   endometrium karsinomu, akciğer rezeksiyonu, nefrektomi. Kalanlar aynı biçimde tamamlanacak.
+
+## Materyal gönderimi (klinik ekipler için)
+
+- Şablonlardan ve makroskopi ilkelerinden ayrı bölüm; sitede üst menüde "Materyal gönderimi" (`#/gonderim`, `#/gonderim/<ad>`).
+- `gonderim/_genel.yaml`: `baslik`, `giris`, `sayfalar` (organ sayfalarının sırası; klasördeki dosyalarla aynı olmalı),
+  `bolumler`, `kaynaklar`, `formlar` (`ad` + `dosya`, dosya depoda bulunmalı).
+- `gonderim/<ad>.yaml`: `baslik`, `giris`, `sablonlar` (ilgili şablon id'leri; şablon rehberinden bu sayfaya bağlantı verilir),
+  `bolumler`, `kaynaklar`. Dosya adı küçük ASCII harf, rakam ve `-`.
+- Her bölüm: `baslik`, `maddeler`; isteğe bağlı `yerel` (sitede "Selçuk uygulaması" kutusu: kuruma özgü kararlar,
+  genel kuraldan ayrı tutulur) ve `kanit` (her biri `metin` + `kaynak`; varsayılan kapalı "Kanıt" kutusu, yazdırırken açılır).
+- Dil klinisyene dönük, kısa ve pratik; literatür sayıları yalnız `kanit` içinde, özgün cümleyle ve kaynak adıyla.
+- Kılavuz şekilleri (ör. Federasyon 2010) herkese açık siteye konmaz; yalnız açık lisanslı ya da özgün görsel.
+- İstem formu: `assets/istem-formu-uroloji.html` (A4, yazdırılabilir; başlık yazı tipi `assets/fonts/`, OFL).
 
 ## Boş / özel şablonlar
 

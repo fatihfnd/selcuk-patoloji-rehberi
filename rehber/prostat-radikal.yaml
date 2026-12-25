@@ -1,7 +1,7 @@
 makroskopi:
 - Seminal veziküller hariç tart; üç boyutu, seminal vezikül ve vaz deferens uzunluklarını ölç.
 - Sağ ve sol yarıyı farklı renklerle boya; boya kuruduktan sonra kes.
-- Apeks ve mesane boynu sınırlarını koni şeklinde ayır, radyal (parasagital) dilimle.
+- 'Apeks ve mesane boynu sınırlarını ayır ve dilimle; iki yöntemden biri kullanılır: koni biçiminde ayırıp radyal (parasagital) dilimleme ya da 4–5 mm kalınlıkta ayırıp boyalı yüzeye dik, paralel sagittal dilimleme. Kullanılan yöntemi makroskopide yaz.'
 - Bezi apeksten baza 3–5 mm aralıklarla transvers dilimle, dilim şemasını çiz.
 - Seminal vezikül bazı–prostat birleşimini ve vaz deferens sınırlarını örnekle.
 - Tercihen bezin tamamını örnekle; kısmi örneklemede tüm posterior yarı, her dilimin anterior orta kesimi ve şüpheli alanlar alınır.
@@ -18,5 +18,5 @@ notlar:
   metin: Varlığı raporlanır; ISUP ve GUPS derecelendirmeye katma konusunda farklı öneriler sunar, kullanılan yaklaşım yazılır.
 sik_hatalar:
 - Seminal vezikül çevresi yağ doku tutulumunu pT3b saymak.
-- Apeks sınırını koni biçiminde ayırmadan transvers kesmek.
+- Apeks ve mesane boynu sınırını ayırmadan transvers kesmek (koni ya da paralel sagittal yöntemden biri uygulanmalı).
 - Pozitif sınırın uzunluğunu ve paternini vermemek.
