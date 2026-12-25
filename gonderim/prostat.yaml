@@ -1,0 +1,34 @@
+baslik: Prostat
+giris: İğne biyopsisi, MR hedefli biyopsi, radikal prostatektomi ve TUR / enükleasyon materyallerinin gönderimi.
+sablonlar: [prostat-igne-biyopsi, prostat-radikal, prostat-tur-acik]
+bolumler:
+- baslik: İğne biyopsisi
+  maddeler:
+  - Her kor ayrı kapta ve alındığı bölge yazılı olarak gönderilir (sağ / sol; apeks, orta, baz).
+  - Kor süngere ya da filtre kâğıdına düz yerleştirilip hemen formaline konur.
+  - Aynı kapta birden fazla kor parçalanır; kor uzunluğu ve tümör oranı güvenilir ölçülemez.
+  - İstemde PSA, rektal muayene bulgusu, prostat hacmi ve önceki biyopsi sonuçları yer alır.
+  kanit:
+  - metin: Kap başına birden fazla kor gönderildiğinde fragmantasyon oranı, tek kor gönderimine göre belirgin biçimde yüksek bulunmuştur (yaklaşık %41'e karşı %14).
+    kaynak: Shenoy 2024, Arch Pathol Lab Med
+  - metin: Az sayıda kapta toplanan biyopsilerde şüpheli tanı oranı, 6–12 kaplı gönderime göre yaklaşık iki kat bulunmuştur.
+    kaynak: Bjurlin 2013, J Urol
+- baslik: MR hedefli biyopsi
+  maddeler:
+  - Her lezyonun korları ayrı kapta, lezyon numarası ve PI-RADS skoruyla gönderilir.
+  - Hedefli korlar sistematik korlarla aynı kaba konmaz; işaretsiz hedefli kor sistematik kordan ayırt edilemez.
+- baslik: Radikal prostatektomi
+  maddeler:
+  - Spesmen açılmadan ve kesilmeden gönderilir; cerrahi sınır yalnız bütün spesmende mürekkeplenip değerlendirilebilir.
+  - Yön gerekiyorsa sütürle işaretlenir; anlamı istem formuna yazılır.
+  - Ayrıca alınan apeks ya da mesane boynu dokusu ayrı kapta ve yeri belirtilerek gönderilir.
+  - Ameliyat sırasında kapsülün açıldığı bir alan varsa istem formunda belirtilir.
+  - Lenf nodları istasyon bazında ayrı kaplarda gönderilir.
+- baslik: TUR ve enükleasyon
+  maddeler:
+  - Tüm çipler gönderilir; toplam doku ağırlığı istem formuna yazılır.
+  - PSA ve MR bulgusu yazılır; örnekleme miktarı bu bilgiye göre planlanır.
+kaynaklar:
+- Patoloji Dernekleri Federasyonu, Üropatoloji Çalışma Grubu 2010
+- ICCR prostat iğne biyopsisi veri seti (Egevad 2019)
+- ISUP 2009 radikal prostatektomi konsensusu (Samaratunga 2011)

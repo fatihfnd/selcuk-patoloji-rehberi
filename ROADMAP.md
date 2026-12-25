@@ -3,6 +3,9 @@
 ## Mevcut
 - Raporlama şablonları (78): tanı, epikriz, makroskopi, sitoloji kategorileri, ek test raporları; her şablonun rehber sayfası.
 
+- Materyal gönderimi (klinik ekipler için): genel kurallar + ürolojik organ sayfaları, yazdırılabilir istem formu.
+  Sıradaki: diğer sistemler (GİS, meme, jinekoloji…) aynı biçimde.
+
 ## Önerilen bölümler (öncelik sırası tartışılacak)
 1. **Şablon rehberlerinin genişletilmesi** — `rehber:` alanına evreleme / derecelendirme özetleri, sık hatalar,
    ayırıcı tanı notları.

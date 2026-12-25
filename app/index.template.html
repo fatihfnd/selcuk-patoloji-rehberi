@@ -126,6 +126,16 @@ textarea{resize:vertical;min-height:38px}
 .read .note{font-size:14.5px;color:var(--muted)}
 .read pre{white-space:pre-wrap;font:14px/1.6 var(--serif);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
 .read .tbl{font-family:var(--sans)}
+.read details.kanit{font-family:var(--sans);font-size:14px;border:1px solid var(--rule);border-radius:8px;padding:6px 12px;margin:8px 0 12px;background:var(--surface)}
+.read details.kanit summary{cursor:pointer;color:var(--hema);font-weight:600}
+.read details.kanit p{margin:6px 0}
+.read details.kanit .kaynak{color:var(--muted);font-size:13px}
+.read .yerel{font-family:var(--sans);font-size:14.5px;border-left:3px solid var(--eosin);background:var(--eosin-soft);color:var(--ink);padding:8px 12px;margin:8px 0 12px;border-radius:0 8px 8px 0}
+.read .yerel b{color:var(--eosin)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;font-family:var(--sans);margin:8px 0 16px}
+.gcards a{display:block;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.gcards a:hover{border-color:var(--hema)}
+.gcards a small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:var(--muted)}
 .ico{display:inline-flex;width:22px;height:22px;flex:none;color:var(--hema)}
 .ico svg{width:100%;height:100%;overflow:visible}
@@ -206,6 +216,7 @@ select.ych{field-sizing:content;font:inherit;border:0;appearance:none;-webkit-ap
 .pr-tani{padding-left:0;margin:0}
 #print-area .guideprint{font-size:9.5pt}
 #print-area .guideprint .tools,#print-area .guideprint>.muted{display:none}
+#print-area details.kanit>*{display:block}
 @media print{
   body{background:#fff;color:#000}
   .bar,main,dialog{display:none!important}
@@ -217,6 +228,7 @@ select.ych{field-sizing:content;font:inherit;border:0;appearance:none;-webkit-ap
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#/" id="brand"><i aria-hidden="true"></i><span><span id="site-ad">Selçuk Patoloji Rehberi</span><span class="sub" id="site-alt"></span></span></a>
   <span class="sp"></span>
+  <a class="theme" href="#/gonderim" style="text-decoration:none">Materyal gönderimi</a>
   <a class="theme" href="#/genel" style="text-decoration:none">Makroskopi ilkeleri</a>
   <span id="auth" class="tools"></span>
   <button class="theme" id="theme" type="button" aria-label="Renk temasını değiştir">Tema</button>
@@ -1341,6 +1353,7 @@ function renderRehber(s){
     h("p", null, h("span", {class:"tag " + s._grup}, GRUP[s._grup]), " ", h("span", {class:"tag"}, s._sistem), " ", h("span", {class:"tag"}, s.materyal)),
     s.not ? h("p", null, s.not) : null,
     ((s.rehber || {}).giris || []).map(p => h("p", null, p)),
+    gonderimSayfasi(s.id) ? h("p", {class:"note"}, "Klinik ekipler için gönderim kuralları: ", h("a", {href:"#/gonderim/" + gonderimSayfasi(s.id).id}, "Materyal gönderimi · " + gonderimSayfasi(s.id).baslik), ".") : null,
     h("h3", null, "Kaynaklar"), h("ul", null, (s.kaynaklar || []).map(k => h("li", null, k))),
     h("h3", null, "Seviyeler"),
     h("div", {class:"legend"}, h("span", null, "Kısa: çekirdek alanlar (ICCR core / CAP required)"), h("span", null, "Standart: rutin raporlananlar"), h("span", null, "Tam: isteğe bağlı / araştırma"))));
@@ -1399,12 +1412,54 @@ function renderGenel(){
   app.append(h("div", {class:"guide"}, toc, read));
 }
 
+/* ---------- materyal gönderimi (klinik ekiplere dönük) ---------- */
+function gonderimSayfasi(id){
+  const g = DATA.gonderim;
+  return g ? g.sayfalar.find(p => (p.sablonlar || []).includes(id)) : null;
+}
+function gonderimBolum(b, i){
+  return h("section", {id:"gs-" + i}, h("h2", null, b.baslik),
+    h("ul", null, b.maddeler.map(m => h("li", {style:"margin-bottom:5px"}, m))),
+    (b.yerel || []).map(y => h("div", {class:"yerel"}, h("b", null, "Selçuk uygulaması: "), y)),
+    (b.kanit || []).length ? h("details", {class:"kanit"}, h("summary", null, "Kanıt (" + b.kanit.length + ")"),
+      b.kanit.map(k => h("p", null, k.metin, " ", h("span", {class:"kaynak"}, "— " + k.kaynak)))) : null);
+}
+function renderGonderim(id){
+  app.innerHTML = "";
+  const g = DATA.gonderim;
+  if (!g){ app.append(h("p", null, "Gönderim rehberi bulunamadı.")); return; }
+  const sayfa = id ? g.sayfalar.find(p => p.id === id) : null;
+  if (id && !sayfa){ location.hash = "#/gonderim"; return; }
+  const d = sayfa || g;
+  const secs = d.bolumler.map(gonderimBolum);
+  const ust = h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Şablonlar"), " / ",
+    sayfa ? h("a", {href:"#/gonderim"}, "Materyal gönderimi") : "Materyal gönderimi", sayfa ? " / " + sayfa.baslik : "");
+  const kartlar = h("div", {class:"gcards"}, g.sayfalar.map(p => h("a", {href:"#/gonderim/" + p.id, style: sayfa && p.id === sayfa.id ? "border-color:var(--hema)" : null}, h("b", null, p.baslik), p.giris ? h("small", null, p.giris) : null)));
+  const ilgili = sayfa && (sayfa.sablonlar || []).length ? h("p", {class:"note"}, "İlgili şablon ve makroskopi rehberleri: ",
+    sayfa.sablonlar.filter(x => BY[x]).map((x, i) => [i ? ", " : "", h("a", {href:"#/r/" + x}, BY[x].baslik)]), ".") : null;
+  const formlar = (g.formlar || []).length ? h("p", {class:"note"}, "Formlar: ", g.formlar.map((fm, i) => [i ? " · " : "", h("a", {href:fm.dosya, target:"_blank", rel:"noopener"}, fm.ad)])) : null;
+  const kaynak = (d.kaynaklar || []).length ? h("section", {id:"gs-k"}, h("h2", null, "Kaynaklar"), h("ul", null, d.kaynaklar.map(k => h("li", null, k)))) : null;
+  const read = h("article", {class:"read"}, ust,
+    h("h1", {style:"font-family:var(--sans)"}, sayfa ? "Materyal gönderimi · " + sayfa.baslik : g.baslik),
+    d.giris ? h("p", null, d.giris) : null,
+    sayfa ? h("p", {class:"note"}, "Tüm materyaller için geçerli kurallar: ", h("a", {href:"#/gonderim"}, "Genel kurallar"), ".") : null,
+    kartlar, formlar, ilgili,
+    h("div", {class:"tools", style:"font-family:var(--sans);margin:10px 0"}, h("button", {type:"button", class:"btn", onclick:() => printNode(h("div", null,
+      h("div", {class:"pr-head"}, logoImg(), h("div", null, h("div", {class:"pr-kurum"}, SITE.alt_baslik || ""), h("div", {class:"pr-title"}, sayfa ? "Materyal gönderimi · " + sayfa.baslik : g.baslik)), icon("Çoklu organ")),
+      h("div", {class:"guideprint"}, secs.map(x => { const c = x.cloneNode(true); c.querySelectorAll("details").forEach(e => e.open = true); return c; }), kaynak ? kaynak.cloneNode(true) : null)))}, "Yazdır")),
+    secs, kaynak);
+  const toc = h("nav", {class:"toc", "aria-label":"Bölümler"},
+    d.bolumler.map((b, i) => h("a", {href:"#gs-" + i, onclick:e => { e.preventDefault(); document.getElementById("gs-" + i).scrollIntoView({behavior:"smooth"}); }}, b.baslik)));
+  app.append(h("div", {class:"guide"}, toc, read));
+}
+
 /* ---------- router ---------- */
 function route(){
   const p = (location.hash.slice(1) || "/").split("/");
   if (p[1] === "s" && BY[p[2]]) renderSablon(effective(BY[p[2]], p[3] === "v" ? decodeURIComponent(p[4] || "") : null));
   else if (p[1] === "yeni" && BY[p[2]]) renderBuilder(BY[p[2]], p[3] && p[3] !== "bos" ? decodeURIComponent(p[3]) : null, p[4] === "duzenle", p[3] === "bos");
   else if (p[1] === "genel") renderGenel();
+  else if (p[1] === "gonderim") renderGonderim(p[2] ? decodeURIComponent(p[2]) : null);
   else if (p[1] === "r" && BY[p[2]]) renderRehber(BY[p[2]]);
   else renderHome();
   window.scrollTo(0, 0);

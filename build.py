@@ -481,6 +481,50 @@ def main():
             r.setdefault("giris", eski)
         hedef["rehber"] = r
 
+    # --- materyal gönderimi (gonderim/_genel.yaml, gonderim/<ad>.yaml): klinik ekiplere dönük ayrı bölüm ---
+    def gonderim_bolumleri(f, bolumler):
+        if not isinstance(bolumler, list) or not bolumler:
+            sys.exit(f"HATA {f}: 'bolumler' boş olamaz")
+        for b in bolumler:
+            if set(b) - {"baslik", "maddeler", "kanit", "yerel"} or not b.get("baslik") or not b.get("maddeler"):
+                sys.exit(f"HATA {f}: her bölümde 'baslik' ve 'maddeler' olmalı; izinli ek anahtarlar 'kanit', 'yerel': {b.get('baslik')}")
+            if not all(isinstance(m, str) for m in b["maddeler"] + (b.get("yerel") or [])):
+                sys.exit(f"HATA {f}: madde metin olmalı (iki nokta içeren madde tırnak içinde yazılır): {b['baslik']}")
+            for k in b.get("kanit") or []:
+                if set(k) != {"metin", "kaynak"}:
+                    sys.exit(f"HATA {f}: her kanıt 'metin' ve 'kaynak' içermeli: {k}")
+    gonderim = None
+    gf = os.path.join(KOK, "gonderim", "_genel.yaml")
+    if os.path.exists(gf):
+        gg = yaml.safe_load(open(gf, encoding="utf-8")) or {}
+        if set(gg) - {"baslik", "giris", "sayfalar", "bolumler", "kaynaklar", "formlar"}:
+            sys.exit(f"HATA {gf}: tanınmayan anahtar {set(gg) - {'baslik', 'giris', 'sayfalar', 'bolumler', 'kaynaklar', 'formlar'}}")
+        gonderim_bolumleri(gf, gg.get("bolumler"))
+        for fm in gg.get("formlar") or []:
+            if set(fm) != {"ad", "dosya"} or not os.path.exists(os.path.join(KOK, fm["dosya"])):
+                sys.exit(f"HATA {gf}: form 'ad' + 'dosya' içermeli ve dosya depoda bulunmalı: {fm}")
+        dosyalar = sorted(os.path.splitext(os.path.basename(x))[0] for x in glob.glob(os.path.join(KOK, "gonderim", "*.yaml")))
+        dosyalar = [d for d in dosyalar if d != "_genel"]
+        sira = gg.get("sayfalar") or []
+        if sorted(sira) != dosyalar:
+            sys.exit(f"HATA {gf}: 'sayfalar' listesi gonderim/ klasöründeki dosyalarla aynı olmalı: {dosyalar}")
+        sayfalar = []
+        for ad in sira:
+            f = os.path.join(KOK, "gonderim", ad + ".yaml")
+            if not re.fullmatch(r"[a-z0-9-]+", ad):
+                sys.exit(f"HATA {f}: dosya adında yalnız küçük ASCII harf, rakam ve '-' kullanın")
+            g = yaml.safe_load(open(f, encoding="utf-8")) or {}
+            if set(g) - {"baslik", "giris", "sablonlar", "bolumler", "kaynaklar"} or not g.get("baslik"):
+                sys.exit(f"HATA {f}: 'baslik' gerekli; tanınmayan anahtar {set(g) - {'baslik', 'giris', 'sablonlar', 'bolumler', 'kaynaklar'}}")
+            yok = [x for x in g.get("sablonlar") or [] if x not in {p["id"] for p in paket}]
+            if yok:
+                sys.exit(f"HATA {f}: böyle bir şablon yok {yok}")
+            gonderim_bolumleri(f, g.get("bolumler"))
+            g["id"] = ad
+            sayfalar.append(g)
+        gg["sayfalar"] = sayfalar
+        gonderim = gg
+
     # --- uygulama (tek HTML) ---
     sin = yaml.safe_load(open(os.path.join(KOK, "siniflama.yaml"), encoding="utf-8"))
     eksik = [x["id"] for x in paket if x["id"] not in sin["sablonlar"]]
@@ -534,7 +578,7 @@ def main():
                 sys.exit(f"HATA {f}: makroskopide olmayan alan {set(mk['alanlar']) - mids}")
         v["key"] = ad.split("--", 1)[1]
         varyantlar.append(v)
-    veri = {"sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
+    veri = {"sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "gonderim": gonderim, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
             "siniflama": {"gruplar": sin["gruplar"], "sistemler": sin["sistemler"]},
             "site": yaml.safe_load(open(os.path.join(KOK, "site.yaml"), encoding="utf-8"))}
     js = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

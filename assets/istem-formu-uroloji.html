@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürolojik patoloji istem formu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+@font-face{font-family:'League Spartan';src:url('fonts/LeagueSpartan-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@page{size:A4;margin:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{background:#E9E9EC!important;padding:24px 0}#page{margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,.15)}.ust{max-width:794px;margin:0 auto 12px;font:14px Arial,sans-serif;display:flex;justify-content:space-between}}
+@media print{.ust{display:none}}
+body{margin:0;background:#FFFFFF}
+.cb{display:inline-block;width:12px;height:12px;border:1.5px solid #2E2724;border-radius:2px;vertical-align:-2px;margin-right:6px;flex-shrink:0}
+.ln{display:inline-block;border-bottom:1px solid #8C7F76;height:16px;vertical-align:bottom}
+.sec{font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:1.5px;color:#A8131A;margin:0}
+</style>
+</head>
+<body>
+<div class="ust"><a href="../#/gonderim">← Materyal gönderimi</a><button type="button" onclick="window.print()">Yazdır</button></div>
+<div id="page" style="width:794px;height:1123px;box-sizing:border-box;padding:36px 40px 30px;background:#FFFFFF;font-family:'Inter',Arial,sans-serif;color:#2E2724;font-size:12.5px;line-height:1.35;display:flex;flex-direction:column;gap:12px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #A8131A;padding-bottom:10px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<p style="margin:0;font-size:12px;letter-spacing:1px;color:#675C55">SELÇUK ÜNİVERSİTESİ TIP FAKÜLTESİ · TIBBİ PATOLOJİ ANABİLİM DALI</p>
+<h1 style="margin:0;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.05;color:#0C0B0B">ÜROLOJİK PATOLOJİ İSTEM FORMU</h1>
+</div>
+<div style="border:1.5px solid #0C0B0B;border-radius:4px;padding:6px 10px;width:190px;display:flex;flex-direction:column;gap:4px">
+<p style="margin:0;font-size:12px;color:#675C55">Patoloji no (laboratuvar)</p>
+<span class="ln" style="width:100%"></span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px">
+<div style="border:1.5px dashed #8C7F76;border-radius:4px;height:104px;display:flex;align-items:center;justify-content:center;color:#675C55;font-size:12px;text-align:center">HASTA ETİKETİ<br>(barkod buraya yapıştırılır)</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));column-gap:18px;row-gap:12px;align-content:center">
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">İsteyen hekim</span><span class="ln" style="flex:1"></span></div>
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">Klinik / servis</span><span class="ln" style="flex:1"></span></div>
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">Dahili / telefon</span><span class="ln" style="flex:1"></span></div>
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">İşlem tarihi</span><span class="ln" style="flex:1"></span></div>
+<div style="display:flex;gap:6px;align-items:center;grid-column:span 2"><span>Taraf:</span><span><span class="cb"></span>Sağ</span><span><span class="cb"></span>Sol</span><span><span class="cb"></span>Bilateral</span><span style="margin-left:14px">Kap sayısı</span><span class="ln" style="width:60px"></span></div>
+</div>
+</div>
+
+<div style="background:#A8131A;color:#F6E9DD;border-radius:4px;padding:10px 14px;display:flex;align-items:center;gap:18px">
+<p class="sec" style="color:#E6CFB8">SAATLER</p>
+<div style="display:flex;gap:6px;align-items:flex-end"><span>Çıkarılma</span><span style="display:inline-block;width:64px;border-bottom:1px solid #F6E9DD;height:16px"></span></div>
+<div style="display:flex;gap:6px;align-items:flex-end"><span>Formaline konma</span><span style="display:inline-block;width:64px;border-bottom:1px solid #F6E9DD;height:16px"></span></div>
+<div style="display:flex;align-items:center"><span class="cb" style="border-color:#F6E9DD"></span>Taze gönderildi / +4 °C'de bekletildi</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<p class="sec">MATERYAL</p>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));column-gap:18px">
+<div style="display:flex;flex-direction:column;gap:5px">
+<p style="margin:0;font-weight:700;color:#0C0B0B">Prostat</p>
+<span><span class="cb"></span>Sistematik iğne biyopsisi</span>
+<span><span class="cb"></span>MR hedefli biyopsi</span>
+<span><span class="cb"></span>TURP / enükleasyon</span>
+<span><span class="cb"></span>Radikal prostatektomi</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:5px">
+<p style="margin:0;font-weight:700;color:#0C0B0B">Mesane / üst üriner sistem</p>
+<span><span class="cb"></span>Soğuk biyopsi / TUR-M</span>
+<span><span class="cb"></span>En blok rezeksiyon</span>
+<span><span class="cb"></span>Radikal sistektomi</span>
+<span><span class="cb"></span>Nefroüreterektomi / üreterektomi</span>
+<span><span class="cb"></span>Üreteroskopik biyopsi</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:5px">
+<p style="margin:0;font-weight:700;color:#0C0B0B">Böbrek / testis / diğer</p>
+<span><span class="cb"></span>Radikal nefrektomi</span>
+<span><span class="cb"></span>Parsiyel nefrektomi</span>
+<span><span class="cb"></span>Radikal orşiektomi</span>
+<span><span class="cb"></span>İdrar sitolojisi: <span class="cb" style="margin-left:4px"></span>işenmiş <span class="cb" style="margin-left:4px"></span>yıkama</span>
+<span style="display:flex;align-items:flex-end;gap:6px"><span><span class="cb"></span>Diğer</span><span class="ln" style="flex:1"></span></span>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<p class="sec">KLİNİK BİLGİ</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="ln" style="width:100%"></span>
+<span class="ln" style="width:100%"></span>
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">Klinik ön tanı</span><span class="ln" style="flex:1"></span></div>
+<div style="display:flex;gap:6px;align-items:flex-end"><span style="white-space:nowrap">Önceki patoloji no ve tedaviler</span><span class="ln" style="flex:1"></span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:baseline;gap:10px"><p class="sec">ORGANA ÖZGÜ BİLGİ</p><span style="font-size:12px;color:#675C55">yalnız ilgili satırı doldurun</span></div>
+<div style="border:1px solid #C9B8A6;border-radius:4px;display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:130px minmax(0,1fr);border-bottom:1px solid #C9B8A6">
+<div style="background:#F5EDE4;padding:8px 10px;font-weight:700;color:#0C0B0B">Prostat</div>
+<div style="padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end"><span>PSA <span class="ln" style="width:50px"></span> ng/mL</span><span>PI-RADS <span class="ln" style="width:36px"></span></span><span>Hedef lezyon no <span class="ln" style="width:36px"></span></span><span><span class="cb"></span>Hormon / radyoterapi öyküsü</span></div>
+</div>
+<div style="display:grid;grid-template-columns:130px minmax(0,1fr);border-bottom:1px solid #C9B8A6">
+<div style="background:#F5EDE4;padding:8px 10px;font-weight:700;color:#0C0B0B">Mesane / ÜÜS</div>
+<div style="padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end"><span><span class="cb"></span>İlk tanı</span><span><span class="cb"></span>Nüks</span><span><span class="cb"></span>BCG / mitomisin</span><span><span class="cb"></span>Neoadjuvan tedavi</span><span>Tümör yeri ve çapı <span class="ln" style="width:130px"></span></span></div>
+</div>
+<div style="display:grid;grid-template-columns:130px minmax(0,1fr);border-bottom:1px solid #C9B8A6">
+<div style="background:#F5EDE4;padding:8px 10px;font-weight:700;color:#0C0B0B">Böbrek</div>
+<div style="padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end"><span>Tümör yeri ve çapı <span class="ln" style="width:130px"></span></span><span><span class="cb"></span>Ven trombüsü ayrı kapta</span><span><span class="cb"></span>Adrenal / ek doku</span></div>
+</div>
+<div style="display:grid;grid-template-columns:130px minmax(0,1fr)">
+<div style="background:#F5EDE4;padding:8px 10px;font-weight:700;color:#0C0B0B">Testis</div>
+<div style="padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end"><span>AFP <span class="ln" style="width:56px"></span></span><span>β-hCG <span class="ln" style="width:56px"></span></span><span>LDH <span class="ln" style="width:56px"></span></span><span style="color:#675C55">(ameliyat öncesi değerler)</span></div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:baseline;gap:10px"><p class="sec">İŞARETLEME</p><span style="font-size:12px;color:#675C55">kurum kodu: kısa iplik = üst yüz, uzun iplik = lateral</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end">
+<span>Kısa iplik <span class="ln" style="width:120px"></span></span>
+<span>Uzun iplik <span class="ln" style="width:120px"></span></span>
+<span>Diğer (klips, boya) <span class="ln" style="width:110px"></span></span>
+<span><span class="cb"></span>Üreter uçları işaretli</span>
+<span><span class="cb"></span>Lenf nodları istasyon bazında ayrı kaplarda</span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;margin-top:4px">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="ln" style="width:100%;height:28px"></span><span style="font-size:12px;color:#675C55">Hekim adı soyadı · imza</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="ln" style="width:100%;height:28px"></span><span style="font-size:12px;color:#675C55">Patolojiye teslim: tarih, saat · teslim alan (laboratuvar)</span></div>
+</div>
+
+<div style="margin-top:auto;background:#F5EDE4;border-radius:4px;padding:8px 12px;font-size:12px;line-height:1.4;color:#2E2724">
+<b style="color:#0C0B0B">Hatırlatma:</b> %10 tamponlu formalin, dokunun 10 katı hacimde · Rezeksiyon materyali açılmadan ve kesilmeden; hemen gönderilemiyorsa taze olarak +4 °C'de · Biyopsiler ve lezyonlar ayrı, etiketli kaplarda.
+</div>
+
+</div>
+</body>
+</html>

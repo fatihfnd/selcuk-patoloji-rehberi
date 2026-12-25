@@ -1,0 +1,63 @@
+baslik: Materyal gönderimi — genel kurallar
+# Organ sayfalarının sitedeki sırası (gonderim/<ad>.yaml)
+sayfalar: [prostat, mesane-ust-uriner, bobrek, testis]
+giris: Klinik ekipler için. Bir patoloji raporunun kalitesi, doku laboratuvara ulaşmadan önce büyük ölçüde belirlenir; immünohistokimya ve moleküler testler aynı parafin bloktan yapılır. Organa özgü kurallar ilgili sayfalardadır.
+bolumler:
+- baslik: Soğuk iskemi süresi
+  maddeler:
+  - Doku çıkarıldıktan sonra mümkünse 1 saat içinde fiksatife konur.
+  - Çıkarılma saati ve formaline konma saati istem formuna yazılır.
+  - Doku normal görünse bile bekledikçe antijenler ve nükleik asitler bozulur; etkisi nekroz gelişmeden başlar ve tedaviye yön veren testleri (PD-L1, MMR, ALK, HER2 gibi) etkileyebilir.
+  - Bekleme kaçınılmazsa doku buzdolabında (+4 °C) tutulur; oda sıcaklığında bekleme bozulmayı hızlandırır.
+  kanit:
+  - metin: Böbrek tümöründe 2 saati aşan soğuk iskemide PAX8, PAX2 ve p53 boyanmasında azalma bildirilmiştir.
+    kaynak: Bagchi 2021, J Histochem Cytochem
+  - metin: Meme dokusunda değişikliklerin yaklaşık 2. saatten sonra başladığı ve en çok membranöz boyanmaları etkilediği gösterilmiştir.
+    kaynak: Khoury 2012, Appl Immunohistochem Mol Morphol
+- baslik: Fiksatif
+  maddeler:
+  - Standart fiksatif %10 nötral tamponlu formalindir; tamponsuz formalin zamanla asitleşir.
+  - Formalin hacmi dokunun en az 10 katı olmalıdır; kanlı ve büyük spesmen formalini seyreltir, kap dokuya göre seçilir.
+  - Kaplar kapaklı ve tarihli olmalı; açık bekleyen ya da başka spesmenden boşaltılmış formalin kullanılmaz.
+  - Formalin dokuya yavaş işler; açılmamış böbrek ya da mesanenin merkezi bir gecede fikse olmaz.
+- baslik: Toplam fiksasyon süresi
+  maddeler:
+  - Doku formaline girdikten sonra en az 6, en fazla 72 saat içinde laboratuvarda işlenmelidir. Daha kısa süre yetersiz fiksasyon, daha uzun süre aşırı fiksasyon demektir.
+  - Küçük doku (iğne biyopsisi, TUR, endoskopik biyopsi) formaline hemen konduysa aynı gün ya da ertesi sabah gönderilebilir.
+  - Hafta sonuna kalan küçük doku 72 saati aşabilir; cuma günü alınan biyopsiler mesai bitmeden ulaştırılmalıdır.
+- baslik: Büyük organ ve mesai dışı gönderim
+  maddeler:
+  - Rezeksiyon materyali (nefrektomi, sistektomi, prostatektomi, orşiektomi) açılmadan ve kesilmeden, mümkünse taze ve hemen gönderilir.
+  - Hemen gönderilemiyorsa buzdolabında (+4 °C) bekletilir ve ilk mesaide iletilir. Taze doku (moleküler çalışma, doku bankası) gerekebilecekse formalinsiz; gerekmiyorsa formalinli kapta bekletilebilir.
+  - Açılmamış büyük organı akşam formaline koyup sabah göndermek merkezi otolizi önlemez.
+  - Organa özgü ara çözümler (mesane lümenine formalin verilmesi gibi) ilgili sayfadadır ve patolojiyle önceden kararlaştırılır.
+  yerel:
+  - Mesai dışında spesmenin bekletileceği buzdolabı, teslim alacak kişi ve hafta sonu düzeni yazılı bir protokolle belirlenir.
+- baslik: Kap, etiket ve bütünlük
+  maddeler:
+  - Ağzı geniş, sızdırmaz kap kullanılır; her kapta hasta kimliği ile dokunun yeri ve tarafı yazılıdır.
+  - Birden fazla materyalde her kap ayrı etiketlenir; lenf nodu istasyonları ayrı kaplarda gönderilir.
+  - Standart dışı alınan dokular ve alınma nedenleri belirtilir.
+  - Önceden kararlaştırılmadıkça spesmen açılmaz, kesilmez ve bir kısmı ayrılmaz; açılmış spesmende cerrahi sınır bilgisi geri getirilemez.
+- baslik: Oryantasyon
+  maddeler:
+  - Değerlendirilmesi istenen sınır ya da yön, materyal üzerinde sütür veya klipsle işaretlenir ve anlamı istem formuna yazılır.
+  - Kurum genelinde tek bir sütür kodu kullanılması karışıklığı önler.
+  yerel:
+  - 'Sütür kodu: kısa iplik üst yüz, uzun iplik lateral yüz.'
+- baslik: İstem formu
+  maddeler:
+  - Hasta kimliği, isteyen hekim ve ulaşılabilecek telefon.
+  - İşlemin amacı ve türü, alındığı yer ve taraf.
+  - Klinik öykü, ön tanı, önceki patoloji numarası ve tedaviler (kemoterapi, radyoterapi, BCG gibi), ilgili görüntüleme ve laboratuvar bulguları.
+  - Çıkarılma ve formaline konma saati.
+  - Eksik klinik bilgi rapor süresini uzatır ve gereksiz ek incelemeye yol açabilir.
+  yerel:
+  - Ürolojik materyaller için tek sayfalık istem formu kullanılır (bkz. aşağıdaki bağlantı).
+kaynaklar:
+- Patoloji Dernekleri Federasyonu, Üropatoloji Çalışma Grubu. Ürolojik tümörlerin patolojik değerlendirme standartları ve kılavuzları, 2010
+- RCPath. Tissue pathways for urological pathology, 2024
+- ASCO/CAP meme kanseri biyobelirteç kılavuzu (fiksasyon süresi)
+formlar:
+- ad: Ürolojik patoloji istem formu (A4, yazdırılabilir)
+  dosya: assets/istem-formu-uroloji.html
