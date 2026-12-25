@@ -451,7 +451,8 @@ function fieldRows(list, lvl, depth, rows){
     if (a.tip === "secim" || a.tip === "coklu") ctl = [(a.secenekler || []).map(o => h("span", {class:"cb"}, blanks(o))), a.serbest ? h("span", {class:"cb"}, "Diğer: ", h("span", {class:"bl"})) : null];
     else if (a.tip === "metin") ctl = a.kalip ? blanks(a.kalip) : h("span", {class:"bl w"});
     else ctl = a.kalip ? blanks(a.kalip) : [h("span", {class:"bl"}), " ", a.birim || ""];
-    rows.push(h("div", {class:"pf" + ind}, h("div", {class:"l"}, a.seviye === 1 ? h("span", {class:"core"}) : null, a.etiket), h("div", {class:"o"}, ctl)));
+    rows.push(a.etiketsiz ? h("div", {class:"pf" + ind, style:"display:block"}, h("div", {class:"o"}, ctl))
+      : h("div", {class:"pf" + ind}, h("div", {class:"l"}, a.seviye === 1 ? h("span", {class:"core"}) : null, a.etiket), h("div", {class:"o"}, ctl)));
     fieldRows(a.alt, lvl, depth + 1, rows);
   });
   return rows;
@@ -600,7 +601,7 @@ function buildYellow(s, st, onchg){
   head("EPİKRİZ:"); line("1-");
   const field = (a, vals, depth) => {
     if (!visible(a, st.lvl)) return;
-    const pre = "   ".repeat(depth) + "- " + a.etiket + ":" + (a.tip ? " " : "");
+    const pre = "   ".repeat(depth) + (a.etiketsiz ? "" : "- " + a.etiket + ":" + (a.tip ? " " : ""));
     const set = x => { vals[a.id] = x; onchg(); };
     if (!a.tip) line(pre);
     else if ((a.tip === "secim" || a.tip === "coklu") && (a.secenekler || []).length) line(pre, yChoice(a.secenekler, vals[a.id], set));
@@ -778,10 +779,21 @@ function renderBuilder(base, fromKey, editMode, bos){
   if (bos){ work.tani = base.id === "serbest" ? (base.tani || []).join("\n") : ""; work.mikro = ""; }
   const hidden = new Set(Object.keys((src && src.alanlar) || {}).filter(k => src.alanlar[k].gizle));
   const baseTop = base.epikriz.map(a => a.id);
-  work.top = src && src.sira && src.sira.length ? src.sira.filter(id => baseTop.includes(id)).concat(baseTop.filter(id => !src.sira.includes(id))) : baseTop.slice();
+  // eklenen alanlar: arayüzde kararlı anahtar (_k), "paragraf" ve "baslik" tipleri
+  let kSay = 0;
+  work.ekle.forEach(a => { a._k = "k" + (++kSay); if (a.etiketsiz) a.tip = "paragraf"; else if (!a.tip) a.tip = "baslik"; });
+  const kOf = id => { const a = work.ekle.find(x => x.id === id); return a ? "k:" + a._k : null; };
+  // tek sıralama listesi: temel alan id'leri ve "k:<anahtar>" ile eklenen alanlar
+  const sira = (src && src.sira) || [];
+  work.top = sira.map(id => baseTop.includes(id) ? id : kOf(id)).filter(Boolean);
+  baseTop.forEach(id => { if (!work.top.includes(id)) work.top.push(id); });
+  work.ekle.forEach(a => { if (!work.top.includes("k:" + a._k)) work.top.push("k:" + a._k); });
+  // silinen temel alanlar (sürümde gizle:true); boş şablonda yalnız tanı satırını besleyenler kalır
+  work.removed = new Set(Object.keys(baseFields).filter(id => bos ? baseFields[id].seviye !== 0 : hidden.has(id)));
+  work.top = work.top.filter(t => !work.removed.has(t));
   Object.keys(baseFields).forEach(id => {
     const b = baseFields[id], e = (src && src.alanlar && src.alanlar[id]) || {};
-    work.ed[id] = {inc: bos ? baseFields[id].seviye === 0 : !hidden.has(id), etiket: e.etiket !== undefined ? e.etiket : b.etiket, seviye: e.seviye !== undefined ? e.seviye : b.seviye,
+    work.ed[id] = {etiket: e.etiket !== undefined ? e.etiket : b.etiket, seviye: e.seviye !== undefined ? e.seviye : b.seviye,
       secenekler: (e.secenekler || b.secenekler || []).join("\n")};
   });
   // makroskopi çalışma kopyası (başlangıç şablonundan)
@@ -790,51 +802,86 @@ function renderBuilder(base, fromKey, editMode, bos){
     vi: 0,
     vars: sm.varyantlar.map(v => ({ad:v.ad, metin:(v.metin || []).slice(), tekrar: v.tekrar ? v.tekrar.metin : null,
       orn:(v.ornekleme || []).map(o => Object.assign({}, o))})),
-    alanlar: sm.alanlar.map(a => ({id:a.id, etiket:a.etiket, tip:a.tip, secenekler:(a.secenekler || []).join("\n")})),
+    alanlar: sm.alanlar.map(a => ({id:a.id, etiket:a.etiket, tip:a.tip, birim:a.birim || "", secenekler:(a.secenekler || []).join("\n"),
+      yeni: !(bm && bm.alanlar.some(x => x.id === a.id))})),
     yap: (sm.yapilacaklar || []).join("\n")
   } : null;
   if (bos && mk){ mk.vars.forEach(v => { v.metin = [""]; if (v.tekrar !== null) v.tekrar = ""; v.orn = []; }); mk.yap = ""; }
   const cur = states[start._key || base.id];
 
-  function fieldRow(a, depth, i, n){
+  const SEV = ["", "Çekirdek", "Standart", "Geniş"];
+  const moveBtns = i => [
+    h("button", {type:"button", class:"btn small", disabled: i === 0, "aria-label":"Yukarı taşı", onclick:() => { const t = work.top; [t[i-1], t[i]] = [t[i], t[i-1]]; drawFields(); }}, "↑"),
+    h("button", {type:"button", class:"btn small", disabled: i === work.top.length - 1, "aria-label":"Aşağı taşı", onclick:() => { const t = work.top; [t[i+1], t[i]] = [t[i], t[i+1]]; drawFields(); }}, "↓")];
+  function removeBase(id){
+    work.removed.add(id);
+    const j = work.top.indexOf(id); if (j >= 0) work.top.splice(j, 1);
+    drawFields();
+  }
+  function restoreBase(id){
+    work.removed.delete(id);
+    if (baseTop.includes(id) && !work.top.includes(id)){
+      const bi = baseTop.indexOf(id);
+      const j = work.top.findIndex(t => baseTop.includes(t) && baseTop.indexOf(t) > bi);
+      if (j < 0) work.top.push(id); else work.top.splice(j, 0, id);
+    }
+    drawFields();
+  }
+  function fieldRow(a, depth, i){
+    if (work.removed.has(a.id)) return [];
     const w = work.ed[a.id], row = h("div", {class:"fld", style: depth ? "margin-left:" + depth * 18 + "px" : null});
-    const body = h("div", {style: w.inc ? null : "opacity:.45"},
+    row.append(...[
       h("div", {class:"opts", style:"gap:8px"},
         h("input", {type:"text", value:w.etiket, "aria-label":"Alan adı", style:"flex:1;min-width:180px", oninput:e => w.etiket = e.target.value}),
         a.seviye !== 0 ? h("select", {"aria-label":"Seviye", style:"width:auto", onchange:e => w.seviye = +e.target.value},
-          [1,2,3].map(l => h("option", {value:l, selected: w.seviye === l}, ["", "Çekirdek", "Standart", "Geniş"][l]))) : h("span", {class:"tag"}, "tanı satırı"),
-        depth === 0 ? h("span", {class:"tools"},
-          h("button", {type:"button", class:"btn small", disabled: i === 0, "aria-label":"Yukarı taşı", onclick:() => { const t = work.top; [t[i-1], t[i]] = [t[i], t[i-1]]; drawFields(); }}, "↑"),
-          h("button", {type:"button", class:"btn small", disabled: i === n - 1, "aria-label":"Aşağı taşı", onclick:() => { const t = work.top; [t[i+1], t[i]] = [t[i], t[i+1]]; drawFields(); }}, "↓")) : null),
+          [1,2,3].map(l => h("option", {value:l, selected: w.seviye === l}, SEV[l]))) : h("span", {class:"tag"}, "tanı satırı"),
+        h("span", {class:"tools"}, depth === 0 ? moveBtns(i) : null,
+          a.seviye !== 0 ? h("button", {type:"button", class:"btn small", title:"Alanı bu şablondan çıkar (aşağıdan geri eklenebilir)", onclick:() => removeBase(a.id)}, "Sil") : null)),
       (a.tip === "secim" || a.tip === "coklu") ? h("details", {style:"margin-top:4px"}, h("summary", null, "Seçenekler (" + w.secenekler.split("\n").filter(Boolean).length + ")"),
-        (() => { const ta = h("textarea", {rows:Math.min(10, w.secenekler.split("\n").length + 1), "aria-label":"Seçenekler, her satıra bir", oninput:e => w.secenekler = e.target.value}); ta.value = w.secenekler; return ta; })()) : null);
-    const inc = h("input", {type:"checkbox", checked:w.inc, "aria-label":"Şablona dahil", onchange:e => { w.inc = e.target.checked; body.style.opacity = w.inc ? 1 : .45; }});
-    row.append(h("div", {style:"display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start"}, inc, body));
+        (() => { const ta = h("textarea", {rows:Math.min(10, w.secenekler.split("\n").length + 1), "aria-label":"Seçenekler, her satıra bir", oninput:e => w.secenekler = e.target.value}); ta.value = w.secenekler; return ta; })()) : null].filter(Boolean));
     const out = [row];
-    (a.alt || []).forEach(b => out.push(...fieldRow(b, depth + 1, 0, 0)));
+    (a.alt || []).forEach(b => out.push(...fieldRow(b, depth + 1, 0)));
     return out;
   }
-  const fieldsBox = h("div"), customBox = h("div"), makroBox = h("div");
+  const TIPLER_UI = [["secim","Tek seçim"],["coklu","Çoklu seçim"],["metin","Metin (etiketli)"],["paragraf","Serbest metin (etiketsiz paragraf)"],["olcu","Ölçüm"],["sayi","Sayı"],["baslik","Başlık (değersiz satır)"]];
+  function customRow(a, i){
+    const ta = h("textarea", {rows:3, placeholder:"Her satıra bir seçenek", oninput:e => a.secenekler = e.target.value.split("\n").map(x => x.trim()).filter(Boolean)});
+    ta.value = (a.secenekler || []).join("\n");
+    const kal = h("textarea", {rows:2, placeholder: a.tip === "paragraf" ? "Hazır metin (isteğe bağlı); doldurulacak yerlere … koyun" : "Kalıp (isteğe bağlı), ör. … mm", oninput:e => a.kalip = e.target.value});
+    kal.value = a.kalip || "";
+    return h("div", {class:"panel", style:"background:var(--bg);margin:6px 0"},
+      h("div", {class:"opts", style:"gap:8px"},
+        h("span", {class:"tag"}, "yeni"),
+        h("input", {type:"text", value:a.etiket, placeholder: a.tip === "paragraf" ? "Ad (raporda görünmez, ör. Yorum)" : "Alan adı", "aria-label":"Yeni alan adı", style:"flex:1;min-width:180px", oninput:e => a.etiket = e.target.value}),
+        h("select", {"aria-label":"Alan tipi", style:"width:auto", onchange:e => { a.tip = e.target.value; drawFields(); }},
+          TIPLER_UI.map(([v, t]) => h("option", {value:v, selected:a.tip === v}, t))),
+        h("select", {"aria-label":"Seviye", style:"width:auto", onchange:e => a.seviye = +e.target.value}, [1,2,3].map(l => h("option", {value:l, selected:a.seviye === l}, SEV[l]))),
+        h("span", {class:"tools"}, moveBtns(i),
+          h("button", {type:"button", class:"btn small", onclick:() => { work.ekle = work.ekle.filter(x => x !== a); work.top = work.top.filter(t => t !== "k:" + a._k); drawFields(); }}, "Sil"))),
+      (a.tip === "secim" || a.tip === "coklu") ? ta : null,
+      (a.tip === "metin" || a.tip === "paragraf" || a.tip === "olcu" || a.tip === "sayi") ? kal : null,
+      a.tip === "olcu" ? h("input", {type:"text", value:a.birim || "", placeholder:"Birim (ör. mm)", style:"max-width:160px;margin-top:6px", oninput:e => a.birim = e.target.value}) : null);
+  }
+  function addCustom(tip){
+    const a = {_k:"k" + (++kSay), id:"", etiket: tip === "paragraf" ? "Serbest metin" : "", seviye:2, tip, secenekler:[]};
+    work.ekle.push(a); work.top.push("k:" + a._k); drawFields();
+  }
+  const fieldsBox = h("div"), makroBox = h("div");
   function drawFields(){
     fieldsBox.innerHTML = "";
-    work.top.forEach((id, i) => { const a = base.epikriz.find(x => x.id === id); if (a) fieldsBox.append(...fieldRow(a, 0, i, work.top.length)); });
-  }
-  function drawCustom(){
-    customBox.innerHTML = "";
-    work.ekle.forEach((a, i) => {
-      const ta = h("textarea", {rows:3, placeholder:"Her satıra bir seçenek", oninput:e => a.secenekler = e.target.value.split("\n").map(x => x.trim()).filter(Boolean)});
-      ta.value = (a.secenekler || []).join("\n");
-      customBox.append(h("div", {class:"panel", style:"background:var(--bg)"},
-        h("div", {class:"opts", style:"gap:8px"},
-          h("input", {type:"text", value:a.etiket, placeholder:"Alan adı", "aria-label":"Yeni alan adı", style:"flex:1;min-width:180px", oninput:e => a.etiket = e.target.value}),
-          h("select", {"aria-label":"Alan tipi", style:"width:auto", onchange:e => { a.tip = e.target.value; drawCustom(); }},
-            [["secim","Tek seçim"],["coklu","Çoklu seçim"],["metin","Metin"],["olcu","Ölçüm"]].map(([v, t]) => h("option", {value:v, selected:a.tip === v}, t))),
-          h("select", {"aria-label":"Seviye", style:"width:auto", onchange:e => a.seviye = +e.target.value}, [1,2,3].map(l => h("option", {value:l, selected:a.seviye === l}, ["", "Çekirdek", "Standart", "Geniş"][l]))),
-          h("button", {type:"button", class:"btn small", onclick:() => { work.ekle.splice(i, 1); drawCustom(); }}, "Kaldır")),
-        (a.tip === "secim" || a.tip === "coklu") ? ta : null,
-        a.tip === "olcu" ? h("input", {type:"text", value:a.birim || "", placeholder:"Birim (ör. mm)", style:"max-width:160px;margin-top:6px", oninput:e => a.birim = e.target.value}) : null));
+    work.top.forEach((t, i) => {
+      if (t.startsWith("k:")){ const a = work.ekle.find(x => "k:" + x._k === t); if (a) fieldsBox.append(customRow(a, i)); return; }
+      const a = base.epikriz.find(x => x.id === t); if (a) fieldsBox.append(...fieldRow(a, 0, i));
     });
-    customBox.append(h("button", {type:"button", class:"btn small", onclick:() => { work.ekle.push({id:"", etiket:"", seviye:2, tip:"secim", secenekler:[]}); drawCustom(); }}, "+ Alan ekle"));
+    fieldsBox.append(h("div", {class:"tools", style:"margin-top:8px;flex-wrap:wrap"},
+      h("button", {type:"button", class:"btn small", onclick:() => addCustom("secim")}, "+ Alan ekle"),
+      h("button", {type:"button", class:"btn small", onclick:() => addCustom("paragraf")}, "+ Serbest metin ekle"),
+      h("button", {type:"button", class:"btn small", onclick:() => addCustom("baslik")}, "+ Başlık ekle")));
+    const gone = Object.keys(baseFields).filter(id => work.removed.has(id));
+    if (gone.length) fieldsBox.append(h("details", {style:"margin-top:10px"},
+      h("summary", null, "Temel şablondan çıkarılan alanlar (" + gone.length + ")"),
+      h("p", {class:"muted", style:"font-size:12.5px;margin:4px 0"}, "Geri eklemek istediğinize tıklayın; alan temel şablondaki yerine döner."),
+      h("div", {class:"chips"}, gone.map(id => h("button", {type:"button", class:"btn small", onclick:() => restoreBase(id)}, "+ " + work.ed[id].etiket)))));
   }
   function drawMakro(){
     makroBox.innerHTML = ""; if (!mk) return;
@@ -852,12 +899,32 @@ function renderBuilder(base, fromKey, editMode, bos){
       h("td", null, h("input", {type:"text", value:o.parca || "", style:"width:55px", "aria-label":"Parça", oninput:e => o.parca = e.target.value})),
       h("td", null, h("input", {type:"text", value:o.kaset || "", style:"width:55px", "aria-label":"Kaset", oninput:e => o.kaset = e.target.value})),
       h("td", null, h("button", {type:"button", class:"btn small", onclick:() => { v.orn.splice(i, 1); drawMakro(); }}, "Sil"))));
-    const optFields = mk.alanlar.filter(a => a.tip === "secim" || a.tip === "coklu");
+    const optFields = mk.alanlar.filter(a => !a.yeni && (a.tip === "secim" || a.tip === "coklu"));
+    const yeniAl = mk.alanlar.filter(a => a.yeni);
+    const yeniBox = yeniAl.map(a => h("div", {class:"panel", style:"background:var(--bg);margin:6px 0"},
+      h("div", {class:"opts", style:"gap:8px"},
+        h("input", {type:"text", value:a.etiket, placeholder:"Alan adı", "aria-label":"Makroskopi alan adı", style:"flex:1;min-width:160px", oninput:e => a.etiket = e.target.value}),
+        h("code", {class:"tag"}, "{" + a.id + "}"),
+        h("select", {"aria-label":"Alan tipi", style:"width:auto", onchange:e => { a.tip = e.target.value || undefined; drawMakro(); }},
+          [["","Metin"],["secim","Tek seçim"],["olcu","Ölçüm"],["sayi","Sayı"]].map(([v, t]) => h("option", {value:v, selected:(a.tip || "") === v}, t))),
+        h("button", {type:"button", class:"btn small", onclick:() => { mk.alanlar = mk.alanlar.filter(x => x !== a); drawMakro(); }}, "Sil")),
+      a.tip === "secim" ? (() => { const t = h("textarea", {rows:3, placeholder:"Her satıra bir seçenek", oninput:e => a.secenekler = e.target.value}); t.value = a.secenekler; return t; })() : null,
+      a.tip === "olcu" ? h("input", {type:"text", value:a.birim || "", placeholder:"Birim (ör. cm)", style:"max-width:160px;margin-top:6px", oninput:e => a.birim = e.target.value}) : null));
+    const addMakroAlan = () => {
+      const ad = prompt("Yeni makroskopi alanının adı (ör. Kapsül durumu):"); if (!ad || !ad.trim()) return;
+      let id = "x_" + slug(ad).replace(/-/g, "_"); while (mk.alanlar.some(x => x.id === id)) id += "_2";
+      mk.alanlar.push({id, etiket:ad.trim(), tip:undefined, birim:"", secenekler:"", yeni:true});
+      const last = v.metin.length - 1;
+      if (last >= 0) v.metin[last] = (v.metin[last] ? v.metin[last].replace(/\s*$/, " ") : "") + "{" + id + "}"; else v.metin.push("{" + id + "}");
+      drawMakro();
+    };
     makroBox.append(
       mk.vars.length > 1 ? h("div", {class:"opts", style:"margin-bottom:8px"}, "Varyant: ", h("select", {style:"width:auto", onchange:e => { mk.vi = +e.target.value; drawMakro(); }}, mk.vars.map((x, i) => h("option", {value:i, selected:i === mk.vi}, x.ad)))) : null,
       h("h3", {style:"margin-top:0"}, "Metin paragrafları"),
       h("p", {class:"muted", style:"font-size:12.5px;margin:0 0 6px"}, "Süslü parantezli alanlar doldurulabilir boşluk olur; “…” düz boşluk bırakır. Kullanılabilir alanlar: "), h("div", {class:"chips"}, tokens),
-      paraBox, h("button", {type:"button", class:"btn small", onclick:() => { v.metin.push(""); drawMakro(); }}, "+ Paragraf ekle"),
+      paraBox, h("div", {class:"tools"}, h("button", {type:"button", class:"btn small", onclick:() => { v.metin.push(""); drawMakro(); }}, "+ Paragraf ekle"),
+        h("button", {type:"button", class:"btn small", title:"Doldurulabilir yeni bir boşluk tanımlar ve son paragrafın sonuna ekler", onclick:addMakroAlan}, "+ Doldurulabilir alan ekle")),
+      yeniAl.length ? [h("h3", null, "Eklenen makroskopi alanları"), h("p", {class:"muted", style:"font-size:12.5px;margin:0 0 6px"}, "Kodu ({…}) metinde istediğiniz yere taşıyabilirsiniz."), yeniBox] : null,
       v.tekrar !== null ? [h("h3", null, "Her kap için tekrarlanan satır"), (() => { const t = h("textarea", {rows:2, oninput:e => v.tekrar = e.target.value}); t.value = v.tekrar; return t; })()] : null,
       h("h3", null, "Örnekleme (kaset listesi)"),
       h("div", {class:"scroll"}, h("table", {class:"tbl"}, h("thead", null, h("tr", null, h("th", null, "Kod"), h("th", null, "Açıklama"), h("th", null, "Parça"), h("th", null, "Kaset"), h("th", null, ""))), h("tbody", null, ornRows))),
@@ -866,7 +933,7 @@ function renderBuilder(base, fromKey, editMode, bos){
         (() => { const t = h("textarea", {rows:Math.min(8, a.secenekler.split("\n").length + 1), oninput:e => a.secenekler = e.target.value}); t.value = a.secenekler; return t; })())) ] : null,
       h("h3", null, "Yapılacaklar listesi"), (() => { const t = h("textarea", {rows:4, oninput:e => mk.yap = e.target.value}); t.value = mk.yap; return t; })());
   }
-  drawFields(); drawCustom(); drawMakro();
+  drawFields(); drawMakro();
 
   function buildVariant(){
     const v = {temel: base.id, ad: work.ad.trim()};
@@ -876,25 +943,31 @@ function renderBuilder(base, fromKey, editMode, bos){
     const al = {};
     Object.keys(work.ed).forEach(id => {
       const w = work.ed[id], b = baseFields[id], e = {};
-      if (!w.inc){ al[id] = {gizle:true}; return; }
+      if (work.removed.has(id)){ al[id] = {gizle:true}; return; }
       if (w.etiket.trim() && w.etiket.trim() !== b.etiket) e.etiket = w.etiket.trim();
       if (b.seviye !== 0 && w.seviye !== b.seviye) e.seviye = w.seviye;
       if (b.secenekler){ const ns = w.secenekler.split("\n").map(x => x.trim()).filter(Boolean); if (ns.join("\n") !== b.secenekler.join("\n")) e.secenekler = ns; }
       if (Object.keys(e).length) al[id] = e;
     });
     if (Object.keys(al).length) v.alanlar = al;
-    if (work.top.join() !== baseTop.join()) v.sira = work.top.slice();
-    const used = new Set(Object.keys(baseFields));
-    const ek = work.ekle.filter(a => (a.etiket || "").trim()).map(a => {
-      let id = a.id && /^x_[a-z0-9_]+$/.test(a.id) && !used.has(a.id) ? a.id : "x_" + slug(a.etiket).replace(/-/g, "_");
-      while (used.has(id)) id += "_2"; used.add(id);
-      const f = {id, etiket:a.etiket.trim(), seviye:a.seviye || 2, tip:a.tip};
+    const used = new Set(Object.keys(baseFields)), idOf = {};
+    const ek = work.ekle.filter(a => (a.etiket || "").trim() || a.tip === "paragraf").map(a => {
+      const et = (a.etiket || "").trim() || "Serbest metin";
+      let id = a.id && /^x_[a-z0-9_]+$/.test(a.id) && !used.has(a.id) ? a.id : "x_" + slug(et).replace(/-/g, "_");
+      while (used.has(id)) id += "_2"; used.add(id); idOf["k:" + a._k] = id;
+      const f = {id, etiket:et, seviye:a.seviye || 2};
+      if (a.tip === "paragraf"){ f.tip = "metin"; f.etiketsiz = true; }
+      else if (a.tip !== "baslik") f.tip = a.tip;
       if (a.tip === "secim" || a.tip === "coklu") f.secenekler = (a.secenekler || []).length ? a.secenekler : ["…"];
       if (a.tip === "olcu" && a.birim) f.birim = a.birim;
       if (a.tip === "secim") f.serbest = true;
+      if (["metin","paragraf","olcu","sayi"].includes(a.tip) && (a.kalip || "").trim()) f.kalip = a.kalip.trim();
       return f;
     });
     if (ek.length) v.ekle = ek;
+    const sr = work.top.map(t => t.startsWith("k:") ? idOf[t] : t).filter(Boolean);
+    const dogal = baseTop.filter(id => !work.removed.has(id)).concat(ek.map(f => f.id));
+    if (sr.join() !== dogal.join()) v.sira = sr;
     const tl = work.tani.split("\n").map(x => x.replace(/\s+$/, "")).filter(Boolean);
     if (tl.join("\n") !== (base.tani || []).join("\n")) v.tani = tl;
     const ml = work.mikro.split("\n").map(x => x.trim()).filter(Boolean);
@@ -905,6 +978,11 @@ function renderBuilder(base, fromKey, editMode, bos){
       mk.alanlar.forEach(a => { const b = bm.alanlar.find(x => x.id === a.id); if (!b || !b.secenekler) return;
         const ns = a.secenekler.split("\n").map(x => x.trim()).filter(Boolean); if (ns.join("\n") !== b.secenekler.join("\n")) al2[a.id] = {secenekler: ns}; });
       if (Object.keys(al2).length) o.alanlar = al2;
+      const ea = mk.alanlar.filter(a => a.yeni && (a.etiket || "").trim()).map(a => { const z = {id:a.id, etiket:a.etiket.trim()};
+        if (a.tip) z.tip = a.tip; if (a.tip === "olcu" && a.birim) z.birim = a.birim;
+        if (a.tip === "secim"){ z.secenekler = a.secenekler.split("\n").map(x => x.trim()).filter(Boolean); if (!z.secenekler.length) delete z.tip; }
+        return z; });
+      if (ea.length) o.ekle_alanlar = ea;
       const vv = {};
       mk.vars.forEach((x, i) => { const b = bm.varyantlar[i], d = {};
         const met = x.metin.map(t => t.trim()).filter(Boolean);
@@ -980,7 +1058,7 @@ function renderBuilder(base, fromKey, editMode, bos){
       h("div", {class:"pagehead"}, icon(base._sistem, "lg", base._sistem), h("div", null,
         h("div", {class:"muted", style:"font-size:13px"}, h("a", {href:"#/"}, "Şablonlar"), " / ", h("a", {href:"#/s/" + base.id}, base.baslik)),
         h("h1", null, edit ? "Şablonu düzenle" : bos ? "Boş şablon oluştur" : "Kopya oluştur ve düzenle"),
-        h("p", {class:"muted", style:"margin:0"}, bos ? (base.id === "serbest" ? "Alanları, makroskopi metnini ve tanı satırlarını sıfırdan tanımlayın." : "Temel: " + base.baslik + " · tüm alanlar kapalı başlar; ihtiyacınız olanları açın veya yeni alan ekleyin.") : "Temel: " + base.baslik + (src && !edit ? " · kopyalanan: " + src.ad : ""))))),
+        h("p", {class:"muted", style:"margin:0"}, bos ? (base.id === "serbest" ? "Alanları, makroskopi metnini ve tanı satırlarını sıfırdan tanımlayın." : "Temel: " + base.baslik + " · alanlar çıkarılmış başlar; “Temel şablondan çıkarılan alanlar” listesinden geri ekleyin veya yeni alan ekleyin.") : "Temel: " + base.baslik + (src && !edit ? " · kopyalanan: " + src.ad : ""))))),
     h("div", {class:"work", style:"grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)"},
       h("div", {class:"form"},
         h("section", {class:"panel"}, h("h2", null, "Genel"), inp("Şablon adı", "ad", base.id === "serbest" ? "ör. Tırnak biyopsisi, konjonktiva eksizyonu" : "ör. Ceyhan Hoca, kısa rapor, konsültasyon"), inp("Açıklama", "aciklama", "Ne zaman kullanılır?"), inp("Hazırlayan", "yazar", ""),
@@ -990,8 +1068,8 @@ function renderBuilder(base, fromKey, editMode, bos){
         h("section", {class:"panel"}, h("h2", null, "Mikroskopi kalıpları"), h("p", {class:"muted", style:"margin:0 0 6px;font-size:13px"}, "Her satır bir kalıp cümle."), taF("mikro", 3)),
         h("section", {class:"panel"}, h("h2", null, "Tanı satırları"), h("p", {class:"muted", style:"margin:0 0 6px;font-size:13px"}, "Her satır bir tanı seçeneği; “-” ile başlayan satır üstteki tanıya bağlıdır."), taF("tani", 6)),
         h("section", {class:"panel"}, h("h2", null, "Epikriz alanları"),
-          h("p", {class:"muted", style:"margin:0 0 8px;font-size:13px"}, "İşareti kaldırılan alan bu şablonda görünmez. Adını, seviyesini ve seçeneklerini değiştirebilir, üst düzey alanları ↑ ↓ ile sıralayabilirsiniz."),
-          fieldsBox, h("h3", null, "Yeni alanlar"), customBox),
+          h("p", {class:"muted", style:"margin:0 0 8px;font-size:13px"}, "Adını, seviyesini ve seçeneklerini değiştirebilir, ↑ ↓ ile sıralayabilir, “Sil” ile çıkarabilirsiniz. Yeni alanlar (seçim, ölçüm, etiketsiz serbest metin, başlık) listenin istediğiniz yerine taşınabilir."),
+          fieldsBox),
         h("section", {class:"panel"}, h("h2", null, "Varsayılan değerler"),
           h("label", {class:"opts"}, h("input", {type:"checkbox", checked:work.defaults, onchange:e => work.defaults = e.target.checked}),
             cur ? "Şablon sayfasında doldurduğum değerleri bu şablonun varsayılanı yap" : "Kayıtlı varsayılan değerleri koru"))),
@@ -1070,7 +1148,8 @@ function epikrizLines(list, st, lvl, blank, depth, out){
     const v = blank ? degerMetni(a) : withUnit(a, st.vals[a.id] || "");
     if (!blank && !st.showEmpty && !hasValue(a, st)) return;
     const shown = blank ? v : (v || (st.showEmpty && a.tip ? degerMetni(a) : ""));
-    out.push("   ".repeat(depth) + "- " + a.etiket + ":" + (shown ? " " + shown : ""));
+    if (a.etiketsiz){ if (shown) out.push("   ".repeat(depth) + shown); }
+    else out.push("   ".repeat(depth) + "- " + a.etiket + ":" + (shown ? " " + shown : ""));
     epikrizLines(a.alt, st, lvl, blank, depth + 1, out);
   });
   return out;

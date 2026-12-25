@@ -18,7 +18,7 @@ DIST = os.path.join(KOK, "dist")
 SEVIYE_AD = {1: "kisa", 2: "standart", 3: "tam"}
 TIPLER = {"secim", "coklu", "metin", "sayi", "olcu", None}
 ANAHTARLAR = {"id", "etiket", "seviye", "tip", "secenekler", "serbest", "kalip", "birim", "kosul",
-              "not", "alt", "gizli", "_kaynak_modul"}
+              "not", "alt", "gizli", "etiketsiz", "_kaynak_modul"}
 
 
 def modulleri_yukle():
@@ -180,7 +180,10 @@ def satirlar(alanlar, seviye, girinti=0):
             continue
         on = "   " * girinti + "- "
         d = deger_metni(a)
-        out.append(f"{on}{a['etiket']}:" + (f" {d}" if d else ""))
+        if a.get("etiketsiz"):
+            out.append("   " * girinti + (d or "…"))
+        else:
+            out.append(f"{on}{a['etiket']}:" + (f" {d}" if d else ""))
         out += satirlar(a.get("alt", []), seviye, girinti + 1)
     return out
 

@@ -80,6 +80,10 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
   `makro`: alanlar/secenekler, varyantlar.<n>.metin/tekrar/ornekleme, yapilacaklar).
 - Sitede şablon sayfasındaki sürüm listesinden oluşturulur; "Bu tarayıcıya kaydet" localStorage'a yazar,
   "YAML indir" / "GitHub'da paylaş" depoya eklenecek dosyayı üretir. Gelen dosyayı `python build.py` ile doğrula.
+- Oluşturucuda temel alan "Sil" ile çıkarılır (sürümde `gizle: true`; "Temel şablondan çıkarılan alanlar" listesinden geri
+  eklenir). Yeni alan tipleri: seçim, çoklu, metin, ölçüm, sayı, başlık (tipsiz) ve etiketsiz serbest metin
+  (`tip: metin`, `etiketsiz: true`; raporda "- Etiket:" olmadan paragraf olarak yazılır). Yeni alanlar `sira` ile temel
+  alanların arasına konabilir. Makroskopiye eklenen doldurulabilir alanlar `makro.ekle_alanlar` (id `x_`).
 - Temel şablonda bir alanın `id`'si değişirse o temele bağlı sürümleri de güncelle (derleyici bilinmeyen alanda durur).
 
 ## İçerik kuralları (bölüm standardı — değiştirmeden önce sor)
