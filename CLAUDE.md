@@ -80,6 +80,10 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 
 ## Arayüz notları
 
+- Giriş sayfası `#/` (kareler: Editör, Şablonlar, Makroskopi, İHK, Moleküler, Gönderim); şablon listesi `#/sablonlar`.
+  `#/ihk` ve `#/molekuler` şimdilik "hazırlanıyor" sayfası. Üst menü iki uygulamada aynı; editördeki menü
+  rapor-editoru deposunda `src/main.js` (boot) ve `src/style.css` (#site-nav). Renkler ve yazı tipi rehberinkidir.
+
 - Önizlemede "Rapor metni" ve "Sarı boşluklu" görünüm (rapor editörüyle ileride eşlenecek; boşluk = `…`).
 - Yazdır menüsü: makroskopi ve tanı-epikriz ayrı sayfa, istenen bölümü basma, sayfaya sığdırma (en az %80 ölçek).
 

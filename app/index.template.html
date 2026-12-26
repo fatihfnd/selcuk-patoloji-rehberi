@@ -38,6 +38,37 @@ button,select,input,textarea{font:inherit;color:inherit}
 .bar .sp{flex:1}
 .theme{background:none;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--muted)}
 main{max-width:1400px;margin:0 auto;padding:20px}
+.nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px}
+.nav a:hover{color:var(--ink);background:var(--hema-soft)}
+.nav a.on{color:var(--hema);background:var(--hema-soft);font-weight:600}
+@media (max-width:820px){
+  .bar-in{flex-wrap:wrap;gap:6px 10px;padding:8px 14px}
+  .bar .brand .sub{display:none}
+  .bar .brand{flex:1;min-width:0;font-size:16px}
+  .bar .brand img{height:26px}
+  .bar .sp{display:none}
+  .nav{order:3;width:100%;margin:0 -6px}
+  #auth .muted{display:none}
+  main{padding:14px}
+}
+/* giriş sayfası */
+.hub h1{font-size:30px}
+.hub .lead{color:var(--muted);max-width:760px;margin:0 0 18px}
+.hub-search{display:flex;gap:8px;max-width:760px;margin:0 0 22px}
+.hub-search input{flex:1;margin:0;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--hema);transform:translateY(-1px)}
+.tile b{font-size:18px;font-weight:600}
+.tile p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.tile .tag{align-self:flex-start}
+.tile.main{background:var(--hema);border-color:var(--hema);color:var(--surface)}
+.tile.main p{color:var(--surface);opacity:.85}
+.tile.main .tag{color:var(--surface);border-color:rgba(255,255,255,.5)}
+.tile.soon{opacity:.75}
+.hub-note{margin-top:22px;font-size:13px;color:var(--muted)}
 h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:600}
 h2{font-size:18px;margin:28px 0 10px;font-weight:600}
 h3{font-size:15px;margin:18px 0 6px;font-weight:600}
@@ -227,9 +258,10 @@ select.ych{field-sizing:content;font:inherit;border:0;appearance:none;-webkit-ap
 <body>
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#/" id="brand"><i aria-hidden="true"></i><span><span id="site-ad">Selçuk Patoloji Rehberi</span><span class="sub" id="site-alt"></span></span></a>
+  <nav class="nav" id="nav" aria-label="Bölümler">
+    <a href="editor/">Editör</a><a href="#/sablonlar" data-k="sablonlar">Şablonlar</a><a href="#/genel" data-k="genel">Makroskopi</a><a href="#/ihk" data-k="ihk">İHK</a><a href="#/molekuler" data-k="molekuler">Moleküler</a><a href="#/gonderim" data-k="gonderim">Gönderim</a>
+  </nav>
   <span class="sp"></span>
-  <a class="theme" href="#/gonderim" style="text-decoration:none">Materyal gönderimi</a>
-  <a class="theme" href="#/genel" style="text-decoration:none">Makroskopi ilkeleri</a>
   <span id="auth" class="tools"></span>
   <button class="theme" id="theme" type="button" aria-label="Renk temasını değiştir">Tema</button>
 </div></header>
@@ -346,6 +378,32 @@ function icon(sistem, cls, label){
 })();
 
 /* ---------- home ---------- */
+function renderHub(){
+  app.innerHTML = "";
+  const LS = S.filter(s => !s.liste_disi), g = DATA.gonderim;
+  const q = h("input", {type:"search", placeholder:"Şablon ya da organ ara (ör. tiroid, prostat, Bethesda)", "aria-label":"Ara"});
+  const ara = () => { home.q = q.value.trim(); location.hash = "#/sablonlar"; };
+  q.addEventListener("keydown", e => { if (e.key === "Enter") ara(); });
+  const tile = (href, ad, acik, durum, cls) => h("a", {class:"tile" + (cls ? " " + cls : ""), href}, h("b", null, ad), h("p", null, acik), durum ? h("span", {class:"tag"}, durum) : null);
+  app.append(h("div", {class:"hub"},
+    h("h1", null, SITE.ad || "Selçuk Patoloji"),
+    h("p", {class:"lead"}, "Rapor editörü, raporlama şablonları ve bölümün tanısal rehberleri tek yerde."),
+    h("div", {class:"hub-search"}, q, h("button", {type:"button", class:"btn primary", onclick:ara}, "Ara")),
+    h("div", {class:"tiles"},
+      tile("editor/", "Rapor editörü", "Raporu yazın, yazım ve biçim denetimiyle düzeltin, Enlil'e kopyalayın. Rehber şablonları içinde hazır.", "Raporlar yalnız bu bilgisayarda kalır", "main"),
+      tile("#/sablonlar", "Şablonlar", LS.length + " raporlama şablonu: tanı, epikriz, makroskopi; kısa, standart ve tam form.", null),
+      tile("#/genel", "Makroskopi rehberi", "Genel makroskopi ilkeleri ve şablon başına örnekleme kuralları. Organ sayfaları hazırlanıyor.", null),
+      tile("#/ihk", "İHK rehberi", "Ayırıcı tanı panelleri, antikorlar ve yorum notları.", "Hazırlanıyor", "soon"),
+      tile("#/molekuler", "Moleküler patoloji", "Organ ve tümöre göre istenecek moleküler testler, materyal ve yorum.", "Hazırlanıyor", "soon"),
+      tile("#/gonderim", "Materyal gönderimi", (g && g.giris) ? "Klinik ekipler için gönderim kuralları ve istem formları." : "Klinik ekipler için gönderim kuralları.", g ? (g.sayfalar || []).length + " organ sayfası" : null)),
+    h("p", {class:"hub-note"}, "Hasta verisi bu sitede saklanmaz. Editörde yazılan raporlar yalnız kullandığınız tarayıcıda tutulur.")));
+}
+function renderYakinda(ad){
+  app.innerHTML = "";
+  app.append(h("div", {class:"read", style:"max-width:760px"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Ana sayfa")),
+    h("h1", null, ad), h("p", null, "Bu bölüm hazırlanıyor. Bölüm tamamlandığında şablonlar ve editörle bağlantılı olarak burada yayımlanacak."),
+    h("p", null, h("a", {class:"btn", href:"#/"}, "Ana sayfaya dön"))));
+}
 function renderHome(){
   app.innerHTML = "";
   const LS = S.filter(s => !s.liste_disi);
@@ -1056,7 +1114,7 @@ function renderBuilder(base, fromKey, editMode, bos){
   app.append(
     h("div", {class:"head"},
       h("div", {class:"pagehead"}, icon(base._sistem, "lg", base._sistem), h("div", null,
-        h("div", {class:"muted", style:"font-size:13px"}, h("a", {href:"#/"}, "Şablonlar"), " / ", h("a", {href:"#/s/" + base.id}, base.baslik)),
+        h("div", {class:"muted", style:"font-size:13px"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / ", h("a", {href:"#/s/" + base.id}, base.baslik)),
         h("h1", null, edit ? "Şablonu düzenle" : bos ? "Boş şablon oluştur" : "Kopya oluştur ve düzenle"),
         h("p", {class:"muted", style:"margin:0"}, bos ? (base.id === "serbest" ? "Alanları, makroskopi metnini ve tanı satırlarını sıfırdan tanımlayın." : "Temel: " + base.baslik + " · alanlar çıkarılmış başlar; “Temel şablondan çıkarılan alanlar” listesinden geri ekleyin veya yeni alan ekleyin.") : "Temel: " + base.baslik + (src && !edit ? " · kopyalanan: " + src.ad : ""))))),
     h("div", {class:"work", style:"grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)"},
@@ -1282,7 +1340,7 @@ function renderSablon(s){
   const levelSeg = h("div", {class:"seg", role:"group", "aria-label":"Rapor seviyesi"},
     [1,2,3].map(l => h("button", {type:"button", "aria-pressed": st.lvl === l ? "true" : "false", onclick:() => { st.lvl = l; renderSablon(s); }}, SEVIYE[l])));
   const head = h("div", {class:"head"},
-    h("div", {class:"pagehead"}, icon(s._sistem, "lg", s._sistem), h("div", null, h("div", {class:"muted", style:"font-size:13px"}, h("a", {href:"#/"}, "Şablonlar"), " / " + s._sistem),
+    h("div", {class:"pagehead"}, icon(s._sistem, "lg", s._sistem), h("div", null, h("div", {class:"muted", style:"font-size:13px"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / " + s._sistem),
       h("h1", null, s.baslik), h("div", {class:"opts", style:"gap:10px"}, h("span", {class:"tag " + s._grup}, GRUP[s._grup]), variantPicker(base, s)))),
     h("div", {class:"tools"}, levelSeg,
       h("a", {class:"btn", href:"#/r/" + s.id}, "Rehber"),
@@ -1466,7 +1524,7 @@ function renderRehber(s){
       (m.ek_materyaller || []).length ? [h("h3", null, "Ayrı kapta gelebilecek materyaller"),
         m.ek_materyaller.map(r => { const md = MOD[r]; return h("div", {class:"fb"}, h("h4", null, md.ad), h("pre", null, cap(makroToken(md.alanlar, null, true)(md.metin))), (md.yapilacaklar || []).length ? h("ul", null, md.yapilacaklar.map(y => h("li", null, y))) : null); })] : null));
   }
-  const read = h("article", {class:"read"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Şablonlar"), " / " + s._sistem),
+  const read = h("article", {class:"read"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / " + s._sistem),
     h("div", {class:"pagehead", style:"font-family:var(--sans)"}, icon(s._sistem, "lg", s._sistem), h("h1", {style:"font-family:var(--sans)"}, s.baslik + " — rehber")),
     h("div", {class:"tools", style:"font-family:var(--sans);margin:10px 0"}, h("a", {class:"btn primary", href:"#/s/" + s.id}, "Şablonu aç"),
       h("button", {type:"button", class:"btn", onclick:() => printNode(h("div", null, prHead(s, "Rehber · " + s._sistem + " · " + GRUP[s._grup]), h("div", {class:"guideprint"}, read.cloneNode(true)), prFoot(s)))}, "Rehberi yazdır")),
@@ -1482,7 +1540,7 @@ function renderGenel(){
   if (!g){ app.append(h("p", null, "Genel rehber bulunamadı.")); return; }
   const secs = g.bolumler.map((b, i) => h("section", {id:"gg-" + i}, h("h2", null, b.baslik), h("ul", null, b.maddeler.map(m => h("li", {style:"margin-bottom:5px"}, m)))));
   const toc = h("nav", {class:"toc", "aria-label":"Bölümler"}, g.bolumler.map((b, i) => h("a", {href:"#gg-" + i, onclick:e => { e.preventDefault(); document.getElementById("gg-" + i).scrollIntoView({behavior:"smooth"}); }}, b.baslik)));
-  const read = h("article", {class:"read"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Şablonlar"), " / Rehber"),
+  const read = h("article", {class:"read"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / Rehber"),
     h("h1", {style:"font-family:var(--sans)"}, g.baslik), g.giris ? h("p", null, g.giris) : null,
     h("div", {class:"tools", style:"font-family:var(--sans);margin:10px 0"}, h("button", {type:"button", class:"btn", onclick:() => printNode(h("div", null,
       h("div", {class:"pr-head"}, logoImg(), h("div", null, h("div", {class:"pr-kurum"}, SITE.alt_baslik || ""), h("div", {class:"pr-title"}, g.baslik)), icon("Çoklu organ")),
@@ -1511,7 +1569,7 @@ function renderGonderim(id){
   if (id && !sayfa){ location.hash = "#/gonderim"; return; }
   const d = sayfa || g;
   const secs = d.bolumler.map(gonderimBolum);
-  const ust = h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Şablonlar"), " / ",
+  const ust = h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / ",
     sayfa ? h("a", {href:"#/gonderim"}, "Materyal gönderimi") : "Materyal gönderimi", sayfa ? " / " + sayfa.baslik : "");
   const kartlar = h("div", {class:"gcards"}, g.sayfalar.map(p => h("a", {href:"#/gonderim/" + p.id, style: sayfa && p.id === sayfa.id ? "border-color:var(--hema)" : null}, h("b", null, p.baslik), p.giris ? h("small", null, p.giris) : null)));
   const ilgili = sayfa && (sayfa.sablonlar || []).length ? h("p", {class:"note"}, "İlgili şablon ve makroskopi rehberleri: ",
@@ -1540,7 +1598,12 @@ function route(){
   else if (p[1] === "genel") renderGenel();
   else if (p[1] === "gonderim") renderGonderim(p[2] ? decodeURIComponent(p[2]) : null);
   else if (p[1] === "r" && BY[p[2]]) renderRehber(BY[p[2]]);
-  else renderHome();
+  else if (p[1] === "sablonlar") renderHome();
+  else if (p[1] === "ihk") renderYakinda("İHK rehberi");
+  else if (p[1] === "molekuler") renderYakinda("Moleküler patoloji");
+  else renderHub();
+  const k = p[1] === "s" || p[1] === "yeni" || p[1] === "r" ? "sablonlar" : p[1];
+  document.querySelectorAll("#nav a").forEach(a => { const on = a.dataset.k && a.dataset.k === k; a.classList.toggle("on", !!on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
