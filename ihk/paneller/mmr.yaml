@@ -1,0 +1,23 @@
+baslik: MMR proteinleri — kayıp örüntüleri
+giris: "Uyumsuzluk onarım (MMR) proteinleri çiftler halinde çalışır: MLH1 ile PMS2, MSH2 ile MSH6. Kayıp örüntüsü hangi genin etkilendiğini ve sonraki adımı gösterir."
+antikorlar: [mlh1, pms2, msh2, msh6, brafv600e]
+istem_seti: MSI (MLH1, MSH2, MSH6, PMS2)
+sablonlar: [kolorektal-rezeksiyon, endometrium-karsinom]
+tablo:
+  sutunlar: [Örüntü, MLH1, PMS2, MSH2, MSH6, Yorum ve sonraki adım]
+  satirlar:
+    - [Korunmuş, "+", "+", "+", "+", "MMR yeterli (pMMR)"]
+    - [MLH1 ve PMS2 kaybı, "−", "−", "+", "+", "En sık örüntü; çoğu sporadik MLH1 promotor hipermetilasyonu. Kolorektalde BRAF V600E ya da MLH1 metilasyon testi; negatifse genetik danışma"]
+    - [MSH2 ve MSH6 kaybı, "+", "+", "−", "−", "Lynch sendromu olasılığı yüksek; genetik danışma"]
+    - [Yalnız PMS2 kaybı, "+", "−", "+", "+", "PMS2 (ya da MLH1) germline değişimi olasılığı"]
+    - [Yalnız MSH6 kaybı, "+", "+", "+", "−", "MSH6 değişimi; neoadjuvan tedavi sonrası yama tarzı zayıflama ile karıştırılmamalı"]
+bolumler:
+  - baslik: Yorumlama
+    maddeler:
+      - "Kayıp ancak aynı kesitte stroma, lenfosit ya da normal epitelde iç pozitif kontrol varsa yorumlanır."
+      - "Tümörde zayıf ama mevcut nükleer boyanma korunmuş kabul edilir; heterojen (subklonal) kayıp ayrıca belirtilir."
+      - "Neoadjuvan tedavi sonrası ve küçük biyopsilerde MSH6 boyanması azalabilir; şüphede rezeksiyon materyalinde tekrarlanır."
+      - "Raporda dört proteinin her biri ayrı yazılır ve sonuç MMR eksik (dMMR) ya da yeterli (pMMR) olarak özetlenir."
+kaynaklar:
+  - "CAP Biomarker Reporting Template: DNA Mismatch Repair"
+  - "WHO Classification of Tumours: Digestive System Tumours; Female Genital Tumours"

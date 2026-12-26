@@ -1,0 +1,1243 @@
+# İHK antikor listesi. Kaynak: bölüm test kataloğu (istem sistemi: ad, klon, kontrol dokusu) + rehber metni.
+# yer: N nükleer, S sitoplazmik, M membranöz (birleşik: N+S vb.). katalogda: bölümde çalışılıyor.
+gruplar:
+- id: epitel
+  ad: Keratinler ve epitel belirteçleri
+- id: koken
+  ad: Köken / organ belirleyici
+- id: biyobelirtec
+  ad: Prediktif ve prognostik biyobelirteçler
+- id: proliferasyon
+  ad: Proliferasyon ve tümör baskılayıcı
+- id: noroendokrin
+  ad: Nöroendokrin
+- id: melanositik
+  ad: Melanositik ve sinir kılıfı
+- id: mezenkimal
+  ad: Mezenkimal
+- id: lenfoid
+  ad: Lenfoid, histiyositik ve hematopoetik
+- id: germ
+  ad: Germ hücre ve trofoblast
+- id: sinir
+  ad: Merkezi sinir sistemi ve hipofiz
+- id: molekuler_vekil
+  ad: Moleküler değişim vekilleri ve kayıp belirteçleri
+- id: enfeksiyon
+  ad: Enfeksiyon ajanları
+antikorlar:
+- id: panck
+  ad: PanCK (AE1/AE3)
+  grup: epitel
+  yer: S
+  kullanim: 'Geniş spektrumlu keratin: epitel kökenini göstermek, karsinomu lenfoma, melanom ve sarkomdan ayırmak, lenf nodunda tek tümör hücrelerini
+    aramak.'
+  katalogda: true
+- id: ck7
+  ad: CK7
+  grup: epitel
+  yer: S
+  kullanim: Primer odak araştırmasında CK20 ile birlikte; akciğer, meme, tiroid, müller ve pankreatobiliyer karsinomlarda çoğunlukla pozitif.
+  klon: OV-TL
+  kontrol: Böbrek
+  katalogda: true
+- id: ck20
+  ad: CK20
+  grup: epitel
+  yer: S
+  kullanim: Primer odak araştırmasında CK7 ile birlikte; kolorektal ve ürotelyal karsinom, Merkel hücreli karsinomda (paranükleer nokta) pozitif.
+    Ürotelde şemsiye hücre dışı yayılım displazi lehine.
+  klon: SP33
+  kontrol: Kolon
+  katalogda: true
+- id: ck19
+  ad: CK19
+  grup: epitel
+  yer: S
+  kullanim: Safra yolu epiteli ve kolanjiyokarsinom; tiroidde papiller karsinom panelinin yardımcı belirteci.
+  kontrol: Kolon
+  katalogda: true
+- id: ck56
+  ad: CK5/6
+  grup: epitel
+  yer: S
+  kullanim: Skuamöz farklılaşma, mezotelyoma, bazal / myoepitel hücreler; memede olağan duktal hiperplazide mozaik boyanma.
+  klon: D5/16B4
+  kontrol: Deri
+  katalogda: true
+- id: hmwck
+  ad: HMWCK (34βE12)
+  grup: epitel
+  yer: S
+  kullanim: 'Bazal hücre keratini: prostatta bazal hücre tabakasının varlığı, skuamöz ve ürotelyal farklılaşma.'
+  kontrol: Deri
+  katalogda: true
+- id: ck818
+  ad: CK8/18 (CAM5.2)
+  grup: epitel
+  yer: S
+  kullanim: 'Düşük molekül ağırlıklı keratin: glandüler / basit epitel, hepatoselüler karsinom, lobüler karsinomda halka tarzı; skuamöz epitelde
+    zayıf.'
+  kontrol: Böbrek
+  katalogda: true
+- id: ck17
+  ad: CK17
+  grup: epitel
+  yer: S
+  kullanim: Bazal benzeri meme karsinomu, skuamöz ve pankreatobiliyer karsinomun yardımcı belirteci.
+  kontrol: Meme
+  katalogda: true
+- id: ema
+  ad: EMA
+  grup: epitel
+  yer: M
+  kullanim: Epitel ve perinöral hücre, plazma hücresi, meninjiyom; keratin negatif tümörlerde (meninjiyom, bazı sarkomlar) yardımcı.
+  kontrol: Kolon
+  katalogda: true
+- id: berep4
+  ad: Ber-EP4
+  grup: epitel
+  yer: M
+  kullanim: Adenokarsinom ve mezotelyoma ayrımında (adenokarsinom lehine); bazal hücreli karsinomu skuamözden ayırmada.
+  kontrol: Apendiks
+  katalogda: true
+- id: moc31
+  ad: MOC-31
+  grup: epitel
+  yer: M
+  kullanim: Adenokarsinom lehine; mezotelyoma ayrım panelinde Ber-EP4 ile birlikte.
+  kontrol: Kolon
+  katalogda: true
+- id: ekaderin
+  ad: E-kaderin
+  grup: epitel
+  yer: M
+  kullanim: Meme lobüler neoplazide membranöz boyanma kaybı; duktal-lobüler ayrımında p120 ile birlikte.
+  klon: EP700Y
+  katalogda: true
+- id: p120
+  ad: p120
+  grup: epitel
+  yer: M
+  kullanim: Lobüler karsinomda sitoplazmik, duktal karsinomda membranöz boyanma; E-kaderinin tamamlayıcısı.
+  klon: EP66
+  katalogda: true
+- id: ttf1
+  ad: TTF-1
+  grup: koken
+  yer: N
+  kullanim: Akciğer adenokarsinomu ve küçük hücreli karsinom, tiroid karsinomları. Sitoplazmik boyanma pozitif sayılmaz.
+  klon: 8G7G3/1
+  kontrol: Tiroid
+  katalogda: true
+- id: napsina
+  ad: Napsin A
+  grup: koken
+  yer: S
+  kullanim: Akciğer adenokarsinomu (granüler sitoplazmik); böbrek papiller ve berrak hücreli karsinomunda da görülebilir.
+  kontrol: Akciğer
+  katalogda: true
+- id: p40
+  ad: p40
+  grup: koken
+  yer: N
+  kullanim: Skuamöz hücreli karsinom için en özgül nükleer belirteçlerden; akciğerde adenokarsinom ayrımında TTF-1 ile birlikte.
+  klon: BC28
+  kontrol: Deri
+  katalogda: true
+- id: p63
+  ad: p63
+  grup: koken
+  yer: N
+  kullanim: Skuamöz / ürotelyal farklılaşma ve myoepitel, bazal hücreler; prostatta bazal hücre, memede myoepitel varlığı.
+  klon: 4A4
+  kontrol: Deri
+  katalogda: true
+- id: gata3
+  ad: GATA3
+  grup: koken
+  yer: N
+  kullanim: Meme ve ürotelyal karsinom; ayrıca paraganglion, tükürük bezi ve bazı deri tümörleri.
+  klon: L50-823
+  kontrol: Deri
+  katalogda: true
+- id: mamoglobin
+  ad: Mamoglobin
+  grup: koken
+  yer: S
+  kullanim: Meme kökeni lehine; duyarlılığı sınırlı, GATA3 ile birlikte kullanılır.
+  katalogda: true
+- id: gcdfp15
+  ad: GCDFP-15
+  grup: koken
+  yer: S
+  kullanim: Meme ve apokrin farklılaşma; duyarlılığı düşük.
+  kontrol: Meme
+  katalogda: true
+- id: cdx2
+  ad: CDX2
+  grup: koken
+  yer: N
+  kullanim: 'İntestinal farklılaşma: kolorektal, mide intestinal tip, apendiks ve over müsinöz tümörleri.'
+  kontrol: Kolon
+  katalogda: true
+- id: satb2
+  ad: SATB2
+  grup: koken
+  yer: N
+  kullanim: Kolorektal ve apendiks kökeni; ayrıca osteoblastik farklılaşma.
+  katalogda: true
+- id: pax8
+  ad: PAX8
+  grup: koken
+  yer: N
+  kullanim: Böbrek, tiroid ve müller (over, endometrium, tuba) kökeni.
+  katalogda: true
+- id: pax2
+  ad: PAX2
+  grup: koken
+  yer: N
+  kullanim: Böbrek ve müller epiteli; PAX8'e göre duyarlılığı düşük.
+  klon: EP235
+  katalogda: true
+- id: wt1
+  ad: WT1
+  grup: koken
+  yer: N
+  kullanim: Over yüksek dereceli seröz karsinom, mezotelyoma, Wilms tümörü, desmoplastik küçük yuvarlak hücreli tümör (C-ucu klonu).
+  katalogda: true
+- id: kalretinin
+  ad: Kalretinin
+  grup: koken
+  yer: N+S
+  kullanim: Mezotelyoma, adrenal korteks, seks kord-stromal tümörler; Hirschsprung'da ganglion yokluğunda lamina propria liflerinde kayıp.
+  kontrol: Apendiks
+  katalogda: true
+- id: d240
+  ad: D2-40 (podoplanin)
+  grup: koken
+  yer: M
+  kullanim: Lenfatik endotel (lenfovasküler invazyon), mezotelyoma, seminom.
+  kontrol: Apendiks
+  katalogda: true
+- id: tiroglobulin
+  ad: Tiroglobulin
+  grup: koken
+  yer: S
+  kullanim: Tiroid foliküler hücre kökeni (metastazda kanıt).
+  kontrol: Tiroid
+  katalogda: true
+- id: kalsitonin
+  ad: Kalsitonin
+  grup: koken
+  yer: S
+  kullanim: Medüller tiroid karsinomu ve C hücre hiperplazisi.
+  katalogda: true
+- id: pth
+  ad: PTH
+  grup: koken
+  yer: S
+  kullanim: Paratiroid kökeni.
+  kontrol: Paratiroid
+  katalogda: true
+- id: heppar1
+  ad: HepPar1
+  grup: koken
+  yer: S
+  kullanim: Hepatoselüler farklılaşma (granüler sitoplazmik).
+  kontrol: Karaciğer
+  katalogda: true
+- id: arjinaz
+  ad: Arjinaz-1
+  grup: koken
+  yer: N+S
+  kullanim: Hepatoselüler karsinom için duyarlı ve özgül belirteç.
+  kontrol: Karaciğer
+  katalogda: true
+- id: glipikan3
+  ad: Glipikan-3
+  grup: koken
+  yer: S
+  kullanim: Hepatoselüler karsinom lehine (displastik nodül ve normal karaciğerde genellikle negatif); yolk sac tümörü.
+  katalogda: true
+- id: gs
+  ad: Glutamin sentetaz
+  grup: koken
+  yer: S
+  kullanim: Karaciğerde harita benzeri (FNH) ya da yaygın (β-katenin aktive adenom, HCC) boyanma örüntüsü.
+  katalogda: true
+- id: amacr
+  ad: AMACR (P504S)
+  grup: koken
+  yer: S
+  kullanim: Prostat adenokarsinomunda granüler sitoplazmik; bazal hücre belirteçleriyle birlikte (tek başına tanı koydurmaz). Papiller renal hücreli
+    karsinom.
+  klon: 13H4
+  kontrol: Böbrek
+  katalogda: true
+- id: nkx31
+  ad: NKX3.1
+  grup: koken
+  yer: N
+  kullanim: Prostat kökeni; PSA'ya göre az farklılaşmış tümörde daha duyarlı.
+  katalogda: true
+- id: psa
+  ad: PSA
+  grup: koken
+  yer: S
+  kullanim: Prostat kökeni.
+  kontrol: Prostat
+  katalogda: true
+- id: ar
+  ad: Androjen reseptörü
+  grup: koken
+  yer: N
+  kullanim: Prostat, apokrin meme, tükürük bezi duktal karsinomu.
+  kontrol: Prostat
+  katalogda: true
+- id: rcc
+  ad: RCC
+  grup: koken
+  yer: M
+  kullanim: Renal hücreli karsinom (özellikle berrak hücreli ve papiller).
+  kontrol: Böbrek
+  katalogda: true
+- id: ca9
+  ad: CA IX
+  grup: koken
+  yer: M
+  kullanim: Berrak hücreli renal hücreli karsinomda kutu tarzı membranöz; berrak hücreli papiller tümörde fincan tarzı.
+  katalogda: true
+- id: sf1
+  ad: SF-1
+  grup: koken
+  yer: N
+  kullanim: Adrenal korteks ve seks kord-stromal kökeni; hipofizde gonadotrop hücre.
+  katalogda: true
+- id: inhibin
+  ad: İnhibin alfa
+  grup: koken
+  yer: S
+  kullanim: Seks kord-stromal tümörler, adrenal korteks, trofoblast.
+  kontrol: Testis
+  katalogda: true
+- id: uroplakin
+  ad: Üroplakin
+  grup: koken
+  yer: M
+  kullanim: Ürotelyal kökeni; duyarlılığı sınırlı, özgüllüğü yüksek.
+  klon: RM0458
+  katalogda: true
+- id: hbme1
+  ad: HBME-1
+  grup: koken
+  yer: M
+  kullanim: Tiroid papiller karsinomu panelinde (galektin-3, CK19 ile birlikte); mezotel.
+  katalogda: true
+- id: galektin3
+  ad: Galektin-3
+  grup: koken
+  yer: N+S
+  kullanim: Tiroid papiller karsinomu panelinde yardımcı.
+  kontrol: Kolon
+  katalogda: true
+- id: cd44
+  ad: CD44
+  grup: koken
+  yer: M
+  kullanim: Ürotelde reaktif atipide tüm kat boyanma, karsinoma in situda genellikle kayıp (CK20 ile birlikte).
+  kontrol: Tonsil
+  katalogda: true
+- id: cea
+  ad: CEA (monoklonal)
+  grup: koken
+  yer: S
+  kullanim: Adenokarsinom (mezotelyomada negatif), kolorektal ve medüller tiroid karsinomu.
+  katalogda: true
+- id: muc5ac
+  ad: MUC5AC
+  grup: koken
+  yer: S
+  kullanim: Mide foveolar tip müsin; pankreatobiliyer ve müsinöz tümörlerde fenotip.
+  kontrol: mide
+  katalogda: true
+- id: muc2
+  ad: MUC2
+  grup: koken
+  yer: S
+  kullanim: İntestinal tip müsin (goblet hücreleri).
+  kontrol: Kolon
+  katalogda: true
+- id: muc6
+  ad: MUC6
+  grup: koken
+  yer: S
+  kullanim: Pilorik bez / piloro-gastrik tip müsin.
+  kontrol: mide
+  katalogda: true
+- id: er
+  ad: ER
+  grup: biyobelirtec
+  yer: N
+  kullanim: Meme ve endometrium karsinomunda hormon reseptörü; meme karsinomunda yüzde ve yoğunluk raporlanır.
+  klon: SP1
+  katalogda: true
+- id: pr
+  ad: PR
+  grup: biyobelirtec
+  yer: N
+  kullanim: Hormon reseptörü; meme ve endometrium karsinomunda ER ile birlikte.
+  klon: BSB-2
+  katalogda: true
+- id: her2
+  ad: C-erbB-2 (HER2)
+  grup: biyobelirtec
+  yer: M
+  kullanim: Meme ve mide karsinomunda HER2 skoru (0, 1+, 2+, 3+); 2+ olgularda ISH ile doğrulama.
+  klon: 4B5
+  katalogda: true
+- id: pdl1
+  ad: PD-L1
+  grup: biyobelirtec
+  yer: M
+  kullanim: İmmünoterapi için prediktif skorlama; klon ve skorlama yöntemi tümöre ve ilaca göre değişir.
+  kontrol: Tonsil
+  katalogda: true
+- id: ki67
+  ad: Ki-67
+  grup: proliferasyon
+  yer: N
+  kullanim: 'Proliferasyon indeksi: nöroendokrin tümör derecesi, meme karsinomu, lenfoma ve diğer tümörlerde.'
+  klon: 30-9
+  kontrol: Tonsil
+  katalogda: true
+- id: p53
+  ad: p53
+  grup: proliferasyon
+  yer: N
+  kullanim: Mutant tip boyanma (yaygın güçlü ya da tam kayıp) ve yabanıl tip (heterojen) örüntüsü; seröz karsinom, displazi, ürotel karsinoma
+    in situ.
+  katalogda: true
+- id: p16
+  ad: p16
+  grup: proliferasyon
+  yer: N+S
+  kullanim: 'Yüksek riskli HPV vekili (blok tarzı yaygın boyanma): serviks, orofarenks; uterus seröz karsinomunda da blok tarzı.'
+  katalogda: true
+- id: php3
+  ad: PHH3
+  grup: proliferasyon
+  yer: N
+  kullanim: Mitozları göstermeye yardımcı (mitoz sayımı).
+  kontrol: Tonsil
+  katalogda: true
+- id: sinaptofizin
+  ad: Sinaptofizin
+  grup: noroendokrin
+  yer: S
+  kullanim: Nöroendokrin farklılaşma; INSM1 ve kromogranin ile birlikte.
+  kontrol: Apendiks
+  katalogda: true
+- id: kromogranin
+  ad: Kromogranin A
+  grup: noroendokrin
+  yer: S
+  kullanim: Nöroendokrin farklılaşma (granül yoğunluğuna bağlı; küçük hücreli karsinomda zayıf olabilir).
+  kontrol: Pankreas
+  katalogda: true
+- id: insm1
+  ad: INSM1
+  grup: noroendokrin
+  yer: N
+  kullanim: Nükleer nöroendokrin belirteç; küçük hücreli karsinomda duyarlı.
+  kontrol: Pankreas
+  katalogda: true
+- id: cd56
+  ad: CD56
+  grup: noroendokrin
+  yer: M
+  kullanim: Nöroendokrin, NK hücreler ve bazı lenfomalar; özgüllüğü düşük. Tiroidde papiller karsinomda kayıp.
+  kontrol: Apendiks
+  katalogda: true
+- id: sstr2a
+  ad: SSTR2A
+  grup: noroendokrin
+  yer: M
+  kullanim: Somatostatin reseptörü (tedavi ve görüntüleme için), meninjiyom.
+  kontrol: Pankreas
+  katalogda: true
+- id: nse
+  ad: NSE
+  grup: noroendokrin
+  yer: S
+  kullanim: Nöroendokrin; özgüllüğü düşük, tek başına kullanılmaz.
+  kontrol: Apendiks
+  katalogda: true
+- id: s100
+  ad: S-100
+  grup: melanositik
+  yer: N+S
+  kullanim: Melanositik, sinir kılıfı, kondrosit, Langerhans hücreleri, myoepitel.
+  kontrol: Apendiks
+  katalogda: true
+- id: sox10
+  ad: SOX10
+  grup: melanositik
+  yer: N
+  kullanim: Melanositik ve schwann hücreli tümörler, myoepitel; desmoplastik melanomda duyarlı.
+  kontrol: Apendiks
+  katalogda: true
+- id: melana
+  ad: Melan-A
+  grup: melanositik
+  yer: S
+  kullanim: Melanositik farklılaşma; adrenal ve steroid hücreli tümörler.
+  katalogda: true
+- id: hmb45
+  ad: HMB-45
+  grup: melanositik
+  yer: S
+  kullanim: Melanositik (nevüste derinlikle azalan örüntü), PEComa.
+  kontrol: Deri /Apendiks
+  katalogda: true
+- id: prame
+  ad: PRAME
+  grup: melanositik
+  yer: N
+  kullanim: Melanomu nevüsten ayırmada yardımcı (yaygın nükleer boyanma melanom lehine); tek başına tanı koydurmaz.
+  kontrol: Testis
+  katalogda: true
+- id: vimentin
+  ad: Vimentin
+  grup: mezenkimal
+  yer: S
+  kullanim: Mezenkimal; daha çok doku canlılığı / iç kontrol olarak; özgül değil.
+  kontrol: Apendiks
+  katalogda: true
+- id: desmin
+  ad: Desmin
+  grup: mezenkimal
+  yer: S
+  kullanim: Düz ve çizgili kas; mesanede muskularis propria değerlendirmesi.
+  kontrol: Apendiks
+  katalogda: true
+- id: smmhc
+  ad: DKMAZ (düz kas miyozin ağır zinciri)
+  grup: mezenkimal
+  yer: S
+  kullanim: Myoepitel hücreleri (memede invazyon değerlendirmesi); miyofibroblastlarda SMA'ya göre daha az boyanır.
+  kontrol: Apendiks
+  katalogda: true
+- id: kollajen4
+  ad: Tip IV kollajen
+  grup: mezenkimal
+  yer: —
+  kullanim: Bazal membranı göstermek (mikroinvazyon, sinir kılıfı tümörleri).
+  kontrol: Deri
+  katalogda: true
+- id: sma
+  ad: SMA
+  grup: mezenkimal
+  yer: S
+  kullanim: Düz kas, miyofibroblast, perisit, myoepitel.
+  kontrol: Apendiks
+  katalogda: true
+- id: kaldesmon
+  ad: h-Kaldesmon
+  grup: mezenkimal
+  yer: S
+  kullanim: Düz kas (miyofibroblastta genellikle negatif); myoepitel.
+  kontrol: Apendiks
+  katalogda: true
+- id: smoothelin
+  ad: Smoothelin
+  grup: mezenkimal
+  yer: S
+  kullanim: Muskularis propriayı muskularis mukozadan ayırmada yardımcı.
+  katalogda: true
+- id: myogenin
+  ad: Myogenin
+  grup: mezenkimal
+  yer: N
+  kullanim: İskelet kası farklılaşması (rabdomiyosarkom).
+  katalogda: true
+- id: myod1
+  ad: MyoD1
+  grup: mezenkimal
+  yer: N
+  kullanim: İskelet kası farklılaşması.
+  katalogda: true
+- id: cd34
+  ad: CD34
+  grup: mezenkimal
+  yer: M
+  kullanim: Endotel, hematopoetik kök hücre, GIST, soliter fibröz tümör, dermatofibrosarkom; prostat ve memede stroma.
+  kontrol: Apendiks
+  katalogda: true
+- id: cd31
+  ad: CD31
+  grup: mezenkimal
+  yer: M
+  kullanim: Endotel (vasküler tümörler); makrofajlarda da zayıf.
+  kontrol: Böbrek
+  katalogda: true
+- id: erg
+  ad: ERG
+  grup: mezenkimal
+  yer: N
+  kullanim: Endotel (nükleer); prostat karsinomunun bir alt grubu.
+  kontrol: Apendiks
+  katalogda: true
+- id: fli1
+  ad: FLI-1
+  grup: mezenkimal
+  yer: N
+  kullanim: Endotel ve Ewing sarkomu; özgüllüğü düşük.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd117
+  ad: CD117 (c-KIT)
+  grup: mezenkimal
+  yer: M+S
+  kullanim: GIST, mast hücresi, seminom, bazı AML; böbrekte kromofob ve onkositom.
+  katalogda: true
+- id: dog1
+  ad: DOG1
+  grup: mezenkimal
+  yer: M+S
+  kullanim: GIST (CD117 negatif olgular dahil).
+  katalogda: true
+- id: stat6
+  ad: STAT6
+  grup: mezenkimal
+  yer: N
+  kullanim: Soliter fibröz tümörde nükleer boyanma (NAB2-STAT6 vekili).
+  katalogda: true
+- id: betakatenin
+  ad: β-katenin
+  grup: mezenkimal
+  yer: N
+  kullanim: Desmoid fibromatozda nükleer boyanma; bazı adenom / karsinomlarda Wnt yolu.
+  kontrol: Apendiks
+  katalogda: true
+- id: mdm2
+  ad: MDM2
+  grup: mezenkimal
+  yer: N
+  kullanim: İyi diferansiye / dediferansiye liposarkomda nükleer (amplifikasyon vekili; doğrulama FISH).
+  katalogda: true
+- id: cdk4
+  ad: CDK4
+  grup: mezenkimal
+  yer: N
+  kullanim: Liposarkom panelinde MDM2 ile birlikte.
+  katalogda: true
+- id: tle1
+  ad: TLE1
+  grup: mezenkimal
+  yer: N
+  kullanim: Sinovyal sarkom lehine; özgüllüğü sınırlı (SS18-SSX antikoru daha özgül).
+  katalogda: true
+- id: ss18
+  ad: SS18-SSX
+  grup: mezenkimal
+  yer: N
+  kullanim: Sinovyal sarkom için özgül füzyon antikoru.
+  katalogda: true
+- id: cd99
+  ad: CD99
+  grup: mezenkimal
+  yer: M
+  kullanim: Ewing sarkomunda yaygın membranöz; özgüllüğü düşük (lenfoblastik lenfoma, sinovyal sarkom da).
+  katalogda: true
+- id: nkx22
+  ad: NKX2.2
+  grup: mezenkimal
+  yer: N
+  kullanim: Ewing sarkomu lehine nükleer belirteç.
+  katalogda: true
+- id: bcor
+  ad: BCOR
+  grup: mezenkimal
+  yer: N
+  kullanim: BCOR değişimli sarkomlar ve bazı uterus stromal sarkomları.
+  katalogda: true
+- id: muc4
+  ad: MUC4
+  grup: mezenkimal
+  yer: S
+  kullanim: Düşük dereceli fibromiksoid sarkom ve sklerozan epiteloid fibrosarkom.
+  katalogda: true
+- id: alk
+  ad: ALK
+  grup: molekuler_vekil
+  yer: S/N
+  kullanim: Anaplastik büyük hücreli lenfoma, inflamatuvar miyofibroblastik tümör, ALK pozitif akciğer adenokarsinomu (klon ve örüntü önemli).
+  katalogda: true
+- id: katepsink
+  ad: Katepsin K
+  grup: mezenkimal
+  yer: S
+  kullanim: TFE3 / TFEB değişimli böbrek tümörleri, PEComa.
+  klon: K3c11
+  katalogda: true
+- id: tfe3
+  ad: TFE3
+  grup: molekuler_vekil
+  yer: N
+  kullanim: Translokasyonlu renal hücreli karsinom, alveoler yumuşak doku sarkomu, bazı PEComa.
+  katalogda: true
+- id: cd45
+  ad: CD45 (LCA)
+  grup: lenfoid
+  yer: M
+  kullanim: Lökosit kökeni; lenfomayı karsinom ve melanomdan ayırmada.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd20
+  ad: CD20
+  grup: lenfoid
+  yer: M
+  kullanim: B hücre.
+  klon: L26
+  kontrol: Tonsil
+  katalogda: true
+- id: cd79a
+  ad: CD79a
+  grup: lenfoid
+  yer: M+S
+  kullanim: B hücre ve plazma hücresi.
+  kontrol: Tonsil
+  katalogda: true
+- id: pax5
+  ad: PAX5
+  grup: lenfoid
+  yer: N
+  kullanim: B hücre (Reed-Sternberg hücrelerinde zayıf).
+  katalogda: true
+- id: cd19
+  ad: CD19
+  grup: lenfoid
+  yer: M
+  kullanim: B hücre.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd3
+  ad: CD3
+  grup: lenfoid
+  yer: M+S
+  kullanim: T hücre.
+  klon: SP7
+  kontrol: Tonsil
+  katalogda: true
+- id: cd2
+  ad: CD2
+  grup: lenfoid
+  yer: M
+  kullanim: T ve NK hücre.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd4
+  ad: CD4
+  grup: lenfoid
+  yer: M
+  kullanim: Yardımcı T hücre, histiyosit.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd5
+  ad: CD5
+  grup: lenfoid
+  yer: M
+  kullanim: T hücre; küçük lenfositik ve mantle hücreli lenfomada B hücrelerde.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd7
+  ad: CD7
+  grup: lenfoid
+  yer: M
+  kullanim: T hücre; mikozis fungoideste kayıp.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd8
+  ad: CD8
+  grup: lenfoid
+  yer: M
+  kullanim: Sitotoksik T hücre.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd10
+  ad: CD10
+  grup: lenfoid
+  yer: M
+  kullanim: Germinal merkez (foliküler lenfoma, Burkitt), endometrium stroması, renal hücreli karsinom.
+  klon: SP67
+  kontrol: Böbrek
+  katalogda: true
+- id: bcl6
+  ad: bcl-6
+  grup: lenfoid
+  yer: N
+  kullanim: Germinal merkez hücreleri.
+  klon: EP29
+  kontrol: Tonsil
+  katalogda: true
+- id: bcl2
+  ad: bcl-2
+  grup: lenfoid
+  yer: S
+  kullanim: Foliküler lenfomada foliküler hücrelerde (reaktif germinal merkez negatif); bazal hücreli karsinom.
+  klon: EP36
+  kontrol: Tonsil
+  katalogda: true
+- id: mum1
+  ad: MUM1
+  grup: lenfoid
+  yer: N
+  kullanim: Plazma hücresi, aktive B hücre; DLBCL hücre kökeni algoritmasında.
+  klon: MUM1P
+  kontrol: Tonsil
+  katalogda: true
+- id: cd23
+  ad: CD23
+  grup: lenfoid
+  yer: M
+  kullanim: Foliküler dendritik hücre ağı; küçük lenfositik lenfoma.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd43
+  ad: CD43
+  grup: lenfoid
+  yer: M
+  kullanim: T hücre; B hücreli lenfomada anormal ekspresyon.
+  kontrol: Tonsil
+  katalogda: true
+- id: siklind1
+  ad: Siklin D1
+  grup: lenfoid
+  yer: N
+  kullanim: Mantle hücreli lenfoma; ayrıca paratiroid ve bazı karsinomlar.
+  kontrol: Tonsil
+  katalogda: true
+- id: sox11
+  ad: SOX11
+  grup: lenfoid
+  yer: N
+  kullanim: Mantle hücreli lenfoma (siklin D1 negatif olgular dahil).
+  katalogda: true
+- id: lef1
+  ad: LEF1
+  grup: lenfoid
+  yer: N
+  kullanim: Küçük lenfositik lenfoma; T hücreleri.
+  katalogda: true
+- id: cd30
+  ad: CD30
+  grup: lenfoid
+  yer: M+S
+  kullanim: Reed-Sternberg hücreleri, anaplastik büyük hücreli lenfoma, embriyonal karsinom.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd15
+  ad: CD15
+  grup: lenfoid
+  yer: M+S
+  kullanim: Reed-Sternberg hücreleri (Golgi), granülositler.
+  kontrol: Apendiks
+  katalogda: true
+- id: cd38
+  ad: CD38
+  grup: lenfoid
+  yer: M
+  kullanim: Plazma hücresi ve aktive lenfosit.
+  kontrol: Tonsil
+  katalogda: true
+- id: cd138
+  ad: CD138
+  grup: lenfoid
+  yer: M
+  kullanim: Plazma hücresi; bazı karsinomlar.
+  kontrol: Tonsil
+  katalogda: true
+- id: kappa
+  ad: Kappa
+  grup: lenfoid
+  yer: S
+  kullanim: Plazma hücrelerinde hafif zincir klonalitesi (lambda ile oran).
+  kontrol: Tonsil
+  katalogda: true
+- id: lambda
+  ad: Lambda
+  grup: lenfoid
+  yer: S
+  kullanim: Plazma hücrelerinde hafif zincir klonalitesi.
+  kontrol: Tonsil
+  katalogda: true
+- id: tdt
+  ad: TdT
+  grup: lenfoid
+  yer: N
+  kullanim: Öncül lenfoid hücreler (lenfoblastik lenfoma), timus kortikal timositler.
+  kontrol: Timus
+  katalogda: true
+- id: cd1a
+  ad: CD1a
+  grup: lenfoid
+  yer: M
+  kullanim: Langerhans hücreleri, kortikal timositler.
+  kontrol: Deri (Timus)
+  katalogda: true
+- id: cd68
+  ad: CD68
+  grup: lenfoid
+  yer: S
+  kullanim: Histiyosit / makrofaj (granüler sitoplazmik).
+  klon: KP1
+  kontrol: Tonsil
+  katalogda: true
+- id: cd163
+  ad: CD163
+  grup: lenfoid
+  yer: M+S
+  kullanim: Histiyosit / makrofaj; CD68'e göre daha özgül.
+  kontrol: Tonsil
+  katalogda: true
+- id: mpo
+  ad: MPO
+  grup: lenfoid
+  yer: S
+  kullanim: Myeloid seri (kemik iliği, myeloid sarkom).
+  kontrol: Apendiks
+  katalogda: true
+- id: cd61
+  ad: CD61
+  grup: lenfoid
+  yer: M+S
+  kullanim: Megakaryosit (kemik iliği).
+  katalogda: true
+- id: glikoforinA
+  ad: Glikoforin A
+  grup: lenfoid
+  yer: M
+  kullanim: Eritroid seri (kemik iliği).
+  katalogda: true
+- id: triptaz
+  ad: Triptaz
+  grup: lenfoid
+  yer: S
+  kullanim: Mast hücresi.
+  katalogda: true
+- id: myc
+  ad: MYC
+  grup: lenfoid
+  yer: N
+  kullanim: Yüksek dereceli B hücreli lenfomada (çift ekspresör değerlendirmesi).
+  katalogda: true
+- id: granzimB
+  ad: Granzim B
+  grup: lenfoid
+  yer: S
+  kullanim: Sitotoksik T ve NK hücreler.
+  kontrol: Dalak
+  katalogda: true
+- id: perforin
+  ad: Perforin
+  grup: lenfoid
+  yer: S
+  kullanim: Sitotoksik T ve NK hücreler.
+  kontrol: Dalak
+  katalogda: true
+- id: cd21
+  ad: CD21
+  grup: lenfoid
+  yer: M
+  kullanim: Foliküler dendritik hücre ağı.
+  kontrol: Tonsil
+  katalogda: true
+- id: oct2
+  ad: OCT-2
+  grup: lenfoid
+  yer: N
+  kullanim: B hücre; klasik Hodgkin lenfomada genellikle kayıp.
+  kontrol: Tonsil
+  katalogda: true
+- id: bob1
+  ad: BOB.1
+  grup: lenfoid
+  yer: N
+  kullanim: B hücre; klasik Hodgkin lenfomada genellikle kayıp.
+  kontrol: Tonsil
+  katalogda: true
+- id: sall4
+  ad: SALL4
+  grup: germ
+  yer: N
+  kullanim: Germ hücreli tümörler (seminom, embriyonal karsinom, yolk sac).
+  katalogda: true
+- id: oct34
+  ad: OCT3/4
+  grup: germ
+  yer: N
+  kullanim: Seminom / disgerminom ve embriyonal karsinom; GCNIS.
+  katalogda: true
+- id: plap
+  ad: PLAP
+  grup: germ
+  yer: M
+  kullanim: Germ hücreli tümörler (özgüllüğü düşük).
+  kontrol: Plasenta
+  katalogda: true
+- id: afp
+  ad: AFP
+  grup: germ
+  yer: S
+  kullanim: Yolk sac tümörü, hepatoselüler karsinom.
+  katalogda: true
+- id: bhcg
+  ad: β-hCG
+  grup: germ
+  yer: S
+  kullanim: Sinsityotrofoblast (koryokarsinom).
+  kontrol: Plasenta
+  katalogda: true
+- id: p57
+  ad: p57
+  grup: germ
+  yer: N
+  kullanim: Tam hidatiform molde sitotrofoblast ve villöz stromada kayıp (parsiyel molde korunur).
+  kontrol: Plasenta
+  katalogda: true
+- id: gfap
+  ad: GFAP
+  grup: sinir
+  yer: S
+  kullanim: Glial farklılaşma.
+  kontrol: Beyin
+  katalogda: true
+- id: olig2
+  ad: OLIG2
+  grup: sinir
+  yer: N
+  kullanim: Glial (oligodendroglial ve astrositik) tümörler.
+  kontrol: Beyin
+  katalogda: true
+- id: idh1
+  ad: IDH1 R132H
+  grup: molekuler_vekil
+  yer: S
+  kullanim: IDH1 R132H mutasyon vekili (gliomlarda); negatiflik mutasyonu dışlamaz.
+  katalogda: true
+- id: atrx
+  ad: ATRX
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Astrositomda nükleer kayıp (iç kontrol: damar endoteli).'
+  katalogda: true
+- id: h3k27m
+  ad: H3 K27M
+  grup: molekuler_vekil
+  yer: N
+  kullanim: Diffüz orta hat gliomu, H3 K27 değişimli.
+  katalogda: true
+- id: h3k27me3
+  ad: H3K27me3
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Kayıp: diffüz orta hat gliomu, malign periferik sinir kılıfı tümörü, bazı meninjiyomlar.'
+  katalogda: true
+- id: neun
+  ad: NeuN
+  grup: sinir
+  yer: N
+  kullanim: Nöronal farklılaşma.
+  kontrol: Beyin
+  katalogda: true
+- id: norofilament
+  ad: Nörofilament
+  grup: sinir
+  yer: S
+  kullanim: Akson ve nöronal farklılaşma.
+  kontrol: Apendiks
+  katalogda: true
+- id: pit1
+  ad: PIT-1
+  grup: sinir
+  yer: N
+  kullanim: Hipofiz somatotrop / laktotrop / tirotrop soy.
+  kontrol: Hipofiz
+  katalogda: true
+- id: tpit
+  ad: TPIT
+  grup: sinir
+  yer: N
+  kullanim: Hipofiz kortikotrop soy.
+  katalogda: true
+- id: acth
+  ad: ACTH
+  grup: sinir
+  yer: S
+  kullanim: Kortikotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: gh
+  ad: GH
+  grup: sinir
+  yer: S
+  kullanim: Somatotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: prolaktin
+  ad: Prolaktin
+  grup: sinir
+  yer: S
+  kullanim: Laktotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: tshb
+  ad: TSH-β
+  grup: sinir
+  yer: S
+  kullanim: Tirotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: fshb
+  ad: FSH-β
+  grup: sinir
+  yer: S
+  kullanim: Gonadotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: lhb
+  ad: LH-β
+  grup: sinir
+  yer: S
+  kullanim: Gonadotrop hormon.
+  kontrol: Hipofiz
+  katalogda: true
+- id: mlh1
+  ad: MLH1
+  grup: molekuler_vekil
+  yer: N
+  kullanim: MMR proteini; PMS2 ile çift olarak değerlendirilir.
+  kontrol: Kolon
+  katalogda: true
+- id: pms2
+  ad: PMS2
+  grup: molekuler_vekil
+  yer: N
+  kullanim: MMR proteini; MLH1 kaybında birlikte kaybolur.
+  kontrol: Kolon
+  katalogda: true
+- id: msh2
+  ad: MSH2
+  grup: molekuler_vekil
+  yer: N
+  kullanim: MMR proteini; MSH6 ile çift olarak değerlendirilir.
+  kontrol: Kolon
+  katalogda: true
+- id: msh6
+  ad: MSH6
+  grup: molekuler_vekil
+  yer: N
+  kullanim: MMR proteini; MSH2 kaybında birlikte kaybolur.
+  kontrol: Kolon
+  katalogda: true
+- id: brafv600e
+  ad: BRAF V600E
+  grup: molekuler_vekil
+  yer: S
+  kullanim: BRAF V600E mutasyon vekili (tiroid, kolorektal, melanom, Langerhans hücreli histiyositoz, saçlı hücreli lösemi).
+  katalogda: true
+- id: ini1
+  ad: INI1 (SMARCB1)
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Kayıp: atipik teratoid / rabdoid tümör, epiteloid sarkom, renal medüller karsinom ve diğerleri.'
+  katalogda: true
+- id: brg1
+  ad: BRG1 (SMARCA4)
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Kayıp: SMARCA4 eksik tümörler (toraks, over küçük hücreli karsinom hiperkalsemik tip).'
+  katalogda: true
+- id: bap1
+  ad: BAP1
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Kayıp: mezotelyoma (reaktif mezotelden ayırma), BAP1 inaktive melanositik tümör, böbrek.'
+  katalogda: true
+- id: mtap
+  ad: MTAP
+  grup: molekuler_vekil
+  yer: S
+  kullanim: 'Kayıp: CDKN2A homozigot delesyon vekili (mezotelyoma, gliom).'
+  katalogda: true
+- id: fh
+  ad: Fumarat hidrataz
+  grup: molekuler_vekil
+  yer: S
+  kullanim: 'Kayıp: FH eksik leiomyom ve renal hücreli karsinom.'
+  katalogda: true
+- id: sdhb
+  ad: SDHB
+  grup: molekuler_vekil
+  yer: S
+  kullanim: 'Kayıp: SDH eksik GIST, paraganglioma / feokromositoma, böbrek tümörü.'
+  klon: BSB-131
+  kontrol: böbrek
+  katalogda: true
+- id: pten
+  ad: PTEN
+  grup: molekuler_vekil
+  yer: S+N
+  kullanim: 'Kayıp: endometrium karsinomu ve öncülleri, prostat.'
+  kontrol: Apendiks
+  katalogda: true
+- id: pantrk
+  ad: pan-TRK
+  grup: molekuler_vekil
+  yer: N+S
+  kullanim: NTRK füzyon taraması; pozitiflik moleküler testle doğrulanır.
+  kontrol: Beyin
+  katalogda: true
+- id: parafibromin
+  ad: Parafibromin
+  grup: molekuler_vekil
+  yer: N
+  kullanim: 'Kayıp: paratiroid karsinomu ve CDC73 ilişkili tümörler.'
+  katalogda: true
+- id: hpylori
+  ad: H. pylori
+  grup: enfeksiyon
+  yer: —
+  kullanim: Mide biyopsisinde Helicobacter pylori.
+  katalogda: true
+- id: hhv8
+  ad: HHV-8
+  grup: enfeksiyon
+  yer: N
+  kullanim: Kaposi sarkomu, primer efüzyon lenfoması, multisentrik Castleman.
+  katalogda: true
+- id: cmv
+  ad: CMV
+  grup: enfeksiyon
+  yer: N
+  kullanim: Sitomegalovirüs inklüzyonları.
+  katalogda: true
+- id: hbsag
+  ad: HBsAg
+  grup: enfeksiyon
+  yer: S
+  kullanim: Hepatit B (buzlu cam hepatositler).
+  katalogda: true
+- id: ebv
+  ad: EBV
+  grup: enfeksiyon
+  yer: N
+  kullanim: EBV ilişkili lenfoproliferatif hastalıklar ve karsinomlar (tercih EBER ISH).
+  katalogda: true
+- id: hpv
+  ad: HPV
+  grup: enfeksiyon
+  yer: N
+  kullanim: HPV (bölüm katalogundaki test; yöntem için katalog açıklamasına bakınız).
+  katalogda: true

@@ -1,0 +1,23 @@
+baslik: Akciğer — adenokarsinom mu, skuamöz mü
+giris: "Küçük biyopside ve sitolojide az farklılaşmış küçük hücreli dışı karsinomu sınıflamak için en az antikorla en çok bilgi: bir glandüler ve bir skuamöz belirteç. Doku moleküler testler için korunur."
+antikorlar: [ttf1, napsina, p40, ck56, p63, insm1, sinaptofizin]
+istem_seti: Akciğer (TTF-1, p40)
+sablonlar: [akciger-kucuk-biyopsi, akciger-rezeksiyon, sito-akciger-ebus]
+tablo:
+  sutunlar: [Tümör, TTF-1, p40, Not]
+  satirlar:
+    - [Adenokarsinom, "+", "−", "Napsin A destekler; müsinöz tipte TTF-1 negatif olabilir"]
+    - [Skuamöz hücreli karsinom, "−", "+ (yaygın)", "CK5/6 destekler"]
+    - [Adenoskuamöz karsinom, "+ (ayrı alan)", "+ (ayrı alan)", "İki bileşen ayrı hücre gruplarında"]
+    - ["Küçük hücreli dışı karsinom, başka türlü belirlenemeyen (NOS)", "−", "−", "Moleküler test ve klinik ile birlikte değerlendirilir"]
+    - [Küçük hücreli karsinom, "+ (çoğu)", "−", "INSM1, sinaptofizin; Ki-67 yüksek"]
+bolumler:
+  - baslik: Pratik kurallar
+    maddeler:
+      - "p63 adenokarsinomlarda da fokal pozitif olabilir; skuamöz ayrım için p40 tercih edilir."
+      - "TTF-1 pozitif hücrelerde p40 fokal pozitifliği tek başına adenoskuamöz tanısı koydurmaz."
+      - "Az doku varsa önce TTF-1 ve p40; nöroendokrin morfoloji varsa INSM1 eklenir. Kalan doku moleküler testlere bırakılır."
+      - "Akciğer dışında TTF-1 pozitifliği: tiroid karsinomları ve bazı nöroendokrin tümörler; metastazda klinikle birlikte değerlendirilir."
+kaynaklar:
+  - "WHO Classification of Tumours: Thoracic Tumours (güncel baskı)"
+  - "IASLC küçük biyopsi ve sitoloji önerileri"

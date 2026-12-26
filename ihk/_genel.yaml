@@ -1,0 +1,43 @@
+baslik: İHK rehberi
+giris: "İmmünohistokimyanın ne zaman, nasıl istenip yorumlanacağına dair genel kurallar, soruya göre hazırlanmış paneller ve bölümde çalışılan antikorların listesi. Paneller tanıya yardım eder; tek bir boyanma tanı koydurmaz, sonuç her zaman morfolojiyle birlikte yorumlanır."
+paneller: [keratinler, ck7-ck20, akciger-adeno-skuamoz, prostat-bazal-hucre, mmr]
+bolumler:
+  - baslik: İstemeden önce
+    maddeler:
+      - "H&E'de ayırıcı tanı listesini yazın: en olası tanı ve dışlanması gerekenler. Panel bu listeye göre kurulur; \"tarama\" amaçlı geniş istemden kaçının."
+      - "Tek antikor yerine panel isteyin: beklenen pozitif ve beklenen negatif belirteçler birlikte bulunsun (ör. akciğerde TTF-1 ile p40)."
+      - "Sınırlı dokuda (iğne biyopsisi, küçük blok) öncelik sırası belirleyin; moleküler test olasılığı varsa blokta doku bırakın."
+      - "Primeri bilinmeyen karsinomda önce geniş keratin ve CK7/CK20 ile örüntüyü belirleyin, sonra organa özgü belirteçlere geçin."
+      - "Klinik ve radyolojik bilgi paneli daraltır: bilinen eski tümör, kitlenin yeri, cinsiyet ve yaş istem notuna yazılır."
+    yerel:
+      - "İstemler istem sistemi üzerinden verilir. Sık kullanılan bölüm setleri: 7'li meme, prostat (p63, AMACR, HMWCK), akciğer (TTF-1, p40), tiroid, GİST, lenf nodu tarama, kemik iliği satırları, mikozis fungoides, mesane TUR, deri melanositik."
+  - baslik: Doku ve ön-analitik koşullar
+    maddeler:
+      - "Fiksasyon süresi ve soğuk iskemi antijenleri etkiler; özellikle hormon reseptörleri ve HER2 için ilgili şablondaki ön-analitik kayıtları doldurun."
+      - "Asitle dekalsifikasyon birçok antijeni ve nükleik asidi bozar; İHK ve moleküler test gerekebilecek kemik örneklerinde EDTA tercih edilir."
+      - "Ezilme, nekroz ve doku kenarı yalancı pozitif ya da negatif boyanmaya yol açar; yorum sağlam alanda yapılır."
+  - baslik: Kontroller
+    maddeler:
+      - "Her lamda dış (pozitif) kontrol dokusu bulunur; kontrol beklenen şekilde boyanmadıysa sonuç raporlanmaz, boya tekrarlanır."
+      - "İç kontrolü her zaman arayın: ER için normal duktus epiteli, p63 için myoepitel, MMR için stroma ve lenfositler, INI1 / BAP1 / MTAP için normal hücreler."
+      - "Beklenmeyen negatif sonuçta önce iç kontrole bakın; iç kontrol de negatifse sonuç \"değerlendirilemedi\" olarak kabul edilir."
+    yerel:
+      - "Antikor başına dış kontrol dokusu bölüm kataloğunda kayıtlıdır (aşağıdaki antikor listesinde \"Kontrol\" sütunu)."
+  - baslik: Yorumlama
+    maddeler:
+      - "Doğru hücrede ve doğru yerde boyanma aranır: nükleer belirteçte (TTF-1, p40, CDX2, SOX10, GATA3) yalnız sitoplazmik boyanma pozitif sayılmaz."
+      - "Boyanmanın dağılımı (yaygın, fokal, mozaik), yoğunluğu ve gerektiğinde yüzdesi not edilir; bazı belirteçlerde örüntü sonucun kendisidir (p53 mutant / yabanıl tip, p16 blok tarzı, CK20 paranükleer nokta)."
+      - "Kayıp belirteçlerinde (MMR, INI1, BRG1, BAP1, MTAP, ATRX, FH, SDHB) kayıp ancak iç pozitif kontrol varsa yorumlanır."
+      - "Melanin pigmenti DAB ile karışabilir; pigmentli lezyonda kırmızı kromojen ya da ağartma kullanılır."
+      - "Hiçbir antikor tam özgül değildir: keratin pozitif sarkomlar, CD56 ve CD99'un geniş dağılımı, TTF-1'in tiroid ve akciğer dışı pozitiflikleri gibi tuzaklar panel içinde değerlendirilir."
+  - baslik: Raporlama
+    maddeler:
+      - "Bölüm yazımı: \"İmmunohistokimyasal olarak CK7 (OV-TL): pozitif, CK20 (SP33): negatif, TTF-1 (8G7G3/1): pozitif.\" Klon parantez içinde; histokimya ve moleküler testler ayrı cümlede (\"Histokimyasal olarak PAS: …\")."
+      - "Antikor adları bölüm biçimiyle yazılır: Ki-67, C-erbB-2, S-100, bcl-2, p63, CK7, TTF-1 (rapor editörü bu biçime çevirir)."
+      - "Sonuç tek tek sayılmakla bırakılmaz; profil yorum cümlesiyle tanıya bağlanır (\"İmmünprofil akciğer kökenli adenokarsinom ile uyumludur.\")."
+      - "Prediktif biyobelirteçler (ER, PR, HER2, Ki-67, PD-L1, MMR) ilgili şablonun biyobelirteç bölümünde, skorlama yöntemiyle birlikte raporlanır."
+kaynaklar:
+  - "Dabbs DJ, ed. Diagnostic Immunohistochemistry: Theranostic and Genomic Applications (güncel baskı)"
+  - "WHO Classification of Tumours (ilgili organ ciltleri, güncel baskılar)"
+  - "CAP Biomarker Reporting Templates"
+  - "Bölüm test kataloğu (istem sistemi): antikor adı, klon ve kontrol dokusu"

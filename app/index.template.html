@@ -53,6 +53,30 @@ main{max-width:1400px;margin:0 auto;padding:20px}
   #auth .muted{display:none}
   main{padding:14px}
 }
+
+/* İHK rehberi */
+.ihk-tbl{border-collapse:collapse;width:100%;font:14px/1.45 var(--sans);background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.ihk-tbl th,.ihk-tbl td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+.ihk-tbl th{background:var(--hema-soft);color:var(--ink);font-weight:600;font-size:13px}
+.ihk-tbl tr.grp td{background:var(--bg);font-weight:600;color:var(--hema)}
+.ihk-tbl td.v{text-align:center;white-space:nowrap;font-weight:600}
+.ihk-tbl td.v.pos{color:#1E7A4C}.ihk-tbl td.v.neg{color:var(--muted)}.ihk-tbl td.v.var{color:#B26A00}
+.ihk-wrap{overflow-x:auto;margin:10px 0 14px}
+.ihk-wrap .ihk-tbl:not(.ihk-ab){min-width:620px}
+.ihk-leg{font:13px var(--sans);color:var(--muted);margin:-4px 0 14px}
+.ihk-filt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px;font-family:var(--sans)}
+.ihk-filt input{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.ihk-filt select{padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.ihk-ab td:first-child{font-weight:600;white-space:nowrap}
+.ihk-ab .yer{font-size:12px;color:var(--muted);white-space:nowrap}
+.ihk-ab tr.hl td{background:var(--eosin-soft)}
+.chips a.chip{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:12px;border:1px solid var(--rule);font:13px var(--sans);text-decoration:none;color:var(--ink);background:var(--surface)}
+.chips a.chip:hover{border-color:var(--hema)}
+@media (max-width:820px){
+  .ihk-ab thead{display:none}
+  .ihk-ab tr{display:block;border-bottom:1px solid var(--rule);padding:6px 0}
+  .ihk-ab td{display:block;border:0;padding:2px 10px}
+}
 /* giriş sayfası */
 .mfilt{display:none}
 @media (max-width:820px){
@@ -403,7 +427,7 @@ function renderHub(){
       tile("editor/", "Rapor editörü", "Raporu yazın, yazım ve biçim denetimiyle düzeltin, Enlil'e kopyalayın. Rehber şablonları içinde hazır.", "Raporlar yalnız bu bilgisayarda kalır", "main"),
       tile("#/sablonlar", "Şablonlar", LS.length + " raporlama şablonu: tanı, epikriz, makroskopi; kısa, standart ve tam form.", null),
       tile("#/genel", "Makroskopi rehberi", "Genel makroskopi ilkeleri ve şablon başına örnekleme kuralları. Organ sayfaları hazırlanıyor.", null),
-      tile("#/ihk", "İHK rehberi", "Ayırıcı tanı panelleri, antikorlar ve yorum notları.", "Hazırlanıyor", "soon"),
+      tile("#/ihk", "İHK rehberi", "Kullanım kuralları, soruya göre paneller (CK7/CK20, keratinler, MMR…) ve bölümde çalışılan antikorlar.", DATA.ihk ? DATA.ihk.antikorlar.length + " antikor · " + DATA.ihk.paneller.length + " panel" : "Hazırlanıyor", DATA.ihk ? null : "soon"),
       tile("#/molekuler", "Moleküler patoloji", "Organ ve tümöre göre istenecek moleküler testler, materyal ve yorum.", "Hazırlanıyor", "soon"),
       tile("#/gonderim", "Materyal gönderimi", (g && g.giris) ? "Klinik ekipler için gönderim kuralları ve istem formları." : "Klinik ekipler için gönderim kuralları.", g ? (g.sayfalar || []).length + " organ sayfası" : null)),
     h("p", {class:"hub-note"}, "Hasta verisi bu sitede saklanmaz. Editörde yazılan raporlar yalnız kullandığınız tarayıcıda tutulur.")));
@@ -1606,6 +1630,88 @@ function renderGonderim(id){
   app.append(h("div", {class:"guide"}, toc, read));
 }
 
+
+/* ---------- İHK rehberi ---------- */
+const IHK_YER = {N:"nükleer", S:"sitoplazmik", M:"membranöz", "N+S":"nükleer + sitoplazmik", "M+S":"membranöz + sitoplazmik", "S+N":"sitoplazmik + nükleer", "S/N":"sitoplazmik / nükleer", "—":""};
+const ihkState = {q:"", g:"", hl:null};
+function ihkHucre(c, i){
+  const b = /^\*\*(.*)\*\*$/.exec(c);
+  if (b) return h("b", null, b[1]);
+  return c;
+}
+function ihkTablo(t){
+  const deger = c => { const x = c.trim(); return /^[+−±]/.test(x) || x === "−" || x === "+"; };
+  return h("div", {class:"ihk-wrap"}, h("table", {class:"ihk-tbl"},
+    h("thead", null, h("tr", null, t.sutunlar.map(x => h("th", null, x)))),
+    h("tbody", null, t.satirlar.map(r => {
+      if (/^\*\*.*\*\*$/.test(r[0]) && r.slice(1).every(x => !x)) return h("tr", {class:"grp"}, h("td", {colspan:r.length}, r[0].replace(/\*\*/g, "")));
+      return h("tr", null, r.map((c, i) => {
+        if (i > 0 && deger(c)){ const x = c.trim(); const cls = x.startsWith("+") ? "pos" : x.startsWith("±") ? "var" : "neg"; return h("td", {class:"v " + cls}, x); }
+        return h("td", null, ihkHucre(c, i));
+      }));
+    }))));
+}
+function ihkAntikor(id){ const d = DATA.ihk; return d && d.antikorlar.find(a => a.id === id); }
+function renderIhk(tur, id){
+  app.innerHTML = "";
+  const d = DATA.ihk;
+  if (!d){ renderYakinda("İHK rehberi"); return; }
+  if (tur === "p"){
+    const p = d.paneller.find(x => x.id === id);
+    if (!p){ location.hash = "#/ihk"; return; }
+    const secs = (p.bolumler || []).map(gonderimBolum);
+    app.append(h("article", {class:"read", style:"max-width:1000px"},
+      h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Ana sayfa"), " / ", h("a", {href:"#/ihk"}, "İHK rehberi"), " / Panel"),
+      h("h1", {style:"font-family:var(--sans)"}, p.baslik),
+      p.giris ? h("p", null, p.giris) : null,
+      p.istem_seti ? h("div", {class:"yerel"}, h("b", null, "Selçuk uygulaması: "), "istem sistemindeki set: " + p.istem_seti + ".") : null,
+      p.tablo ? [ihkTablo(p.tablo), h("p", {class:"ihk-leg"}, "+ çoğu olguda pozitif · − çoğunlukla negatif · ± değişken ya da alt grupta pozitif. Örüntüler yol göstericidir; istisnalar olur.")] : null,
+      secs,
+      (p.antikorlar || []).length ? h("section", null, h("h2", null, "Bu paneldeki antikorlar"), h("div", {class:"chips"}, p.antikorlar.map(a => { const x = ihkAntikor(a); return x ? h("a", {class:"chip", href:"#/ihk/a/" + a}, x.ad) : null; }))) : null,
+      (p.sablonlar || []).filter(x => BY[x]).length ? h("p", {class:"note"}, "İlgili şablonlar: ", p.sablonlar.filter(x => BY[x]).map((x, i) => [i ? ", " : "", h("a", {href:"#/s/" + x}, BY[x].baslik)]), ".") : null,
+      (p.kaynaklar || []).length ? h("section", null, h("h2", null, "Kaynaklar"), h("ul", null, p.kaynaklar.map(k => h("li", null, k)))) : null));
+    return;
+  }
+  if (tur === "a" && id){ const a = ihkAntikor(id); if (a){ ihkState.q = a.ad; ihkState.g = ""; ihkState.hl = id; } }
+  const secs = d.bolumler.map((b, i) => { const x = gonderimBolum(b, i); x.id = "ih-" + i; return x; });
+  const liste = h("tbody");
+  const ara = h("input", {type:"search", placeholder:"Antikor ya da kullanım ara (ör. CK7, mezotelyoma, kayıp)", "aria-label":"Antikor ara", value:ihkState.q, oninput:e => { ihkState.q = e.target.value; ihkState.hl = null; ciz(); }});
+  const grs = h("select", {"aria-label":"Grup", onchange:e => { ihkState.g = e.target.value; ciz(); }}, h("option", {value:""}, "Tüm gruplar"), d.gruplar.map(g => h("option", {value:g.id, selected:ihkState.g === g.id}, g.ad)));
+  const sayac = h("span", {class:"muted", style:"font:13px var(--sans);align-self:center"});
+  function ciz(){
+    liste.innerHTML = "";
+    const q = ihkState.q.trim().toLocaleLowerCase("tr");
+    const f = d.antikorlar.filter(a => (!ihkState.g || a.grup === ihkState.g) && (!q || (a.ad + " " + (a.klon || "") + " " + a.kullanim).toLocaleLowerCase("tr").includes(q)));
+    sayac.textContent = f.length + " antikor";
+    d.gruplar.forEach(g => {
+      const gg = f.filter(a => a.grup === g.id); if (!gg.length) return;
+      liste.append(h("tr", {class:"grp"}, h("td", {colspan:5}, g.ad)));
+      gg.forEach(a => liste.append(h("tr", {class: ihkState.hl === a.id ? "hl" : null, id:"ab-" + a.id},
+        h("td", null, a.ad), h("td", null, a.klon || ""), h("td", {class:"yer"}, IHK_YER[a.yer] || a.yer || ""), h("td", null, a.kullanim),
+        h("td", null, a.kontrol ? a.kontrol : ""))));
+    });
+    if (!f.length) liste.append(h("tr", null, h("td", {colspan:5}, "Eşleşen antikor yok.")));
+  }
+  ciz();
+  const panelKart = h("div", {class:"gcards"}, d.paneller.map(p => h("a", {href:"#/ihk/p/" + p.id}, h("b", null, p.baslik), p.giris ? h("small", null, p.giris.length > 120 ? p.giris.slice(0, 117) + "…" : p.giris) : null)));
+  const toc = h("nav", {class:"toc", "aria-label":"Bölümler"},
+    h("a", {href:"#ih-paneller", onclick:e => { e.preventDefault(); document.getElementById("ih-paneller").scrollIntoView({behavior:"smooth"}); }}, "Paneller"),
+    d.bolumler.map((b, i) => h("a", {href:"#ih-" + i, onclick:e => { e.preventDefault(); document.getElementById("ih-" + i).scrollIntoView({behavior:"smooth"}); }}, b.baslik)),
+    h("a", {href:"#ih-liste", onclick:e => { e.preventDefault(); document.getElementById("ih-liste").scrollIntoView({behavior:"smooth"}); }}, "Antikor listesi"));
+  const read = h("article", {class:"read", style:"max-width:1000px"},
+    h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/"}, "Ana sayfa"), " / İHK rehberi"),
+    h("h1", {style:"font-family:var(--sans)"}, d.baslik), d.giris ? h("p", null, d.giris) : null,
+    h("section", {id:"ih-paneller"}, h("h2", null, "Paneller"), panelKart),
+    secs,
+    h("section", {id:"ih-liste"}, h("h2", null, "Antikor listesi"),
+      h("p", {class:"note"}, "Bölümde çalışılan antikorlar (istem sistemi kataloğu: ad, klon, kontrol dokusu). Klon boşsa katalogda kayıtlı değildir."),
+      h("div", {class:"ihk-filt"}, ara, grs, sayac),
+      h("div", {class:"ihk-wrap"}, h("table", {class:"ihk-tbl ihk-ab"}, h("thead", null, h("tr", null, h("th", null, "Antikor"), h("th", null, "Klon"), h("th", null, "Boyanma yeri"), h("th", null, "Ne için kullanılır"), h("th", null, "Kontrol"))), liste))),
+    (d.kaynaklar || []).length ? h("section", null, h("h2", null, "Kaynaklar"), h("ul", null, d.kaynaklar.map(k => h("li", null, k)))) : null);
+  app.append(h("div", {class:"guide"}, toc, read));
+  if (tur === "a") setTimeout(() => { const el = document.getElementById("ih-liste"); if (el) el.scrollIntoView(); }, 30);
+}
+
 /* ---------- router ---------- */
 function route(){
   const p = (location.hash.slice(1) || "/").split("/");
@@ -1615,7 +1721,7 @@ function route(){
   else if (p[1] === "gonderim") renderGonderim(p[2] ? decodeURIComponent(p[2]) : null);
   else if (p[1] === "r" && BY[p[2]]) renderRehber(BY[p[2]]);
   else if (p[1] === "sablonlar") renderHome();
-  else if (p[1] === "ihk") renderYakinda("İHK rehberi");
+  else if (p[1] === "ihk") renderIhk(p[2], p[3] ? decodeURIComponent(p[3]) : null);
   else if (p[1] === "molekuler") renderYakinda("Moleküler patoloji");
   else renderHub();
   const k = p[1] === "s" || p[1] === "yeni" || p[1] === "r" ? "sablonlar" : p[1];

@@ -1,0 +1,26 @@
+baslik: Keratinler — hangisi neyi boyar
+giris: "Keratinler epitel kökenini gösterir; tipleri farklı epitel türlerini ayırır. Geniş keratinle başlayıp gerektiğinde alt tiplere inilir."
+antikorlar: [panck, ck818, ck7, ck20, ck19, ck56, hmwck, ck17]
+tablo:
+  sutunlar: [Antikor, Ne boyar, Sık kullanım, Dikkat]
+  satirlar:
+    - [PanCK (AE1/AE3), "Geniş keratin spektrumu: çoğu epitel ve karsinom", "Karsinom mu, değil mi; lenf nodunda tek tümör hücreleri", "Hepatoselüler, renal ve adrenokortikal karsinomda zayıf ya da negatif olabilir"]
+    - [CK8/18 (CAM5.2), "Basit / glandüler epitel (düşük molekül ağırlıklı)", "Hepatoselüler karsinom, lobüler karsinom, nöroendokrin tümörler", "Skuamöz epitelde zayıf"]
+    - [CK7, "Çoğu glandüler epitel (akciğer, meme, tiroid, müller, safra yolu, ürotel)", "Primer odak araştırması (CK20 ile)", "Kolorektal ve prostat karsinomunda genellikle negatif"]
+    - [CK20, "Gastrointestinal epitel, ürotel şemsiye hücreleri, Merkel hücresi", "Primer odak araştırması (CK7 ile), ürotel displazisi", "Merkel hücreli karsinomda paranükleer nokta tarzı"]
+    - [CK19, "Safra yolu, tiroid ve diğer duktal epitel", "Kolanjiyokarsinom, tiroid paneli", "Özgüllüğü sınırlı"]
+    - [CK5/6, "Skuamöz epitel, bazal / myoepitel hücreler, mezotel", "Skuamöz farklılaşma, mezotelyoma, meme UDH mozaik örüntüsü", "Bazal benzeri meme karsinomunda da pozitif"]
+    - [HMWCK (34βE12), "Bazal hücreler, skuamöz ve ürotelyal epitel", "Prostatta bazal hücre tabakası", "Bazal hücre yokluğu tek başına karsinom değildir (p63 ve AMACR ile birlikte)"]
+    - [CK17, "Bazal / skuamöz ve bazı pankreatobiliyer epitel", "Bazal benzeri meme karsinomu", "Yardımcı belirteç"]
+bolumler:
+  - baslik: Keratin pozitifliği karsinom demek değildir
+    maddeler:
+      - "Sinovyal sarkom, epiteloid sarkom, kordoma, adamantinom ve mezotelyoma keratin pozitiftir."
+      - "Düz kas tümörleri, bazı melanomlar, plazmositom ve anaplastik büyük hücreli lenfoma fokal keratin boyanması gösterebilir."
+      - "Lenf nodundaki fibroblastik retiküler hücreler ve mezotel hücreleri yanıltıcı keratin pozitif hücrelerdir."
+  - baslik: Keratin negatifliği karsinomu dışlamaz
+    maddeler:
+      - "Hepatoselüler, renal hücreli ve adrenokortikal karsinomda geniş keratin zayıf olabilir; CK8/18 ve organa özgü belirteçlerle tamamlanır."
+      - "Çok az farklılaşmış karsinomda keratin kaybı olabilir; EMA ve organ belirteçleri eklenir."
+kaynaklar:
+  - "Dabbs DJ, ed. Diagnostic Immunohistochemistry (güncel baskı)"

@@ -1,0 +1,23 @@
+baslik: Prostat — bazal hücre ve AMACR
+giris: "Atipik küçük asiner proliferasyonda bazal hücre tabakasının yokluğunu ve AMACR artışını göstermek için kullanılır. Tanı morfolojiyle konur; boyalar destekleyicidir."
+antikorlar: [p63, hmwck, amacr, nkx31, psa, erg]
+istem_seti: Prostat (p63, AMACR, HMWCK)
+sablonlar: [prostat-igne-biyopsi, prostat-radikal]
+tablo:
+  sutunlar: [Lezyon, Bazal hücre (p63 / HMWCK), AMACR, Not]
+  satirlar:
+    - [Benign bez, "+ (devamlı tabaka)", "− / zayıf", ""]
+    - [Adenokarsinom, "− (yok)", "+", "Az sayıda bezde bazal hücre yokluğu tek başına yeterli değildir"]
+    - [Yüksek dereceli PIN, "+ (bölük pörçük)", "+", "Bazal hücreler kısmen korunur"]
+    - [Atrofi / kısmi atrofi, "± (azalmış)", "± (zayıf)", "Karsinomu taklit eden en sık tuzak"]
+    - [Adenozis (atipik adenomatöz hiperplazi), "± (dağınık)", "± (fokal)", "Lobüler yapı ve dağınık bazal hücreler"]
+    - [İntraduktal karsinom, "+ (korunur)", "+", "Kribriform / solid yapı bazal hücreli kanal içinde"]
+bolumler:
+  - baslik: Pratik kurallar
+    maddeler:
+      - "Bazal hücre belirteçlerinin ve AMACR'ın tek lamda birlikte boyanması (kokteyl) küçük odakta en çok bilgiyi verir."
+      - "AMACR benign bezlerde ve atrofide de zayıf boyanabilir; köpüksü ve psödohiperplastik karsinom türlerinde negatif olabilir."
+      - "Metastazda prostat kökeni için NKX3.1 ve PSA; PSA az farklılaşmış tümörde kaybolabilir."
+kaynaklar:
+  - "WHO Classification of Tumours: Urinary and Male Genital Tumours (güncel baskı)"
+  - "ISUP immünohistokimya önerileri"

@@ -1,0 +1,39 @@
+baslik: CK7 / CK20 — primer odak araştırması
+giris: "Primeri bilinmeyen karsinomda CK7 ve CK20 örüntüsü olası odakları daraltır; tanı organa özgü belirteçlerle kesinleşir. Örüntüler çoğu olgu için geçerlidir, istisnalar sık görülür."
+antikorlar: [ck7, ck20, ttf1, napsina, gata3, pax8, wt1, cdx2, satb2, heppar1, arjinaz, nkx31, sf1, p40, kalretinin, insm1]
+tablo:
+  sutunlar: [Tümör, CK7, CK20, Tamamlayıcı belirteçler]
+  satirlar:
+    - ["**CK7+ / CK20−**", "", "", ""]
+    - [Akciğer adenokarsinomu, "+", "−", "TTF-1, Napsin A"]
+    - [Meme karsinomu, "+", "−", "GATA3, ER, mamoglobin"]
+    - [Tiroid karsinomları, "+", "−", "TTF-1, PAX8, tiroglobulin"]
+    - [Endometrium ve over seröz / endometrioid karsinom, "+", "−", "PAX8, ER; seröz karsinomda WT1"]
+    - [Mezotelyoma, "+", "−", "Kalretinin, WT1, D2-40, CK5/6"]
+    - [Kolanjiyokarsinom (intrahepatik), "+", "± (genellikle −)", "CK19; HepPar1 ve arjinaz negatif"]
+    - [Tükürük bezi karsinomları, "+", "−", "Tümör tipine göre (GATA3, AR, SOX10)"]
+    - ["**CK7− / CK20+**", "", "", ""]
+    - [Kolorektal adenokarsinom, "−", "+", "CDX2, SATB2"]
+    - [Merkel hücreli karsinom, "−", "+ (paranükleer nokta)", "INSM1, sinaptofizin; TTF-1 negatif"]
+    - ["**CK7+ / CK20+**", "", "", ""]
+    - [Ürotelyal karsinom, "+", "+", "GATA3, p63, üroplakin"]
+    - [Pankreas duktal adenokarsinomu, "+", "±", "CK17, MUC5AC; SMAD4 kaybı"]
+    - [Mide ve özofagus adenokarsinomu, "+", "±", "CDX2 (değişken)"]
+    - [Over müsinöz tümörleri, "+", "+", "CDX2 (değişken), PAX8 çoğunlukla negatif"]
+    - ["**CK7− / CK20−**", "", "", ""]
+    - [Hepatoselüler karsinom, "−", "−", "HepPar1, arjinaz, glipikan-3"]
+    - [Renal hücreli karsinom (berrak hücreli), "−", "−", "PAX8, CA IX, RCC, CD10"]
+    - [Prostat adenokarsinomu, "−", "−", "NKX3.1, PSA"]
+    - [Adrenokortikal karsinom, "−", "−", "SF-1, Melan-A, inhibin"]
+    - [Skuamöz hücreli karsinom (çoğu), "± (genellikle −)", "−", "p40, CK5/6"]
+    - [Germ hücreli tümörler, "−", "−", "SALL4, OCT3/4"]
+bolumler:
+  - baslik: Bilinen istisnalar
+    maddeler:
+      - "Sağ kolon ve mikrosatellit instabil kolorektal karsinomlarda CK20 ve CDX2 kaybı, CK7 pozitifliği görülebilir."
+      - "Akciğer invaziv müsinöz adenokarsinomu CK20 pozitif ve TTF-1 negatif olabilir."
+      - "Papiller renal hücreli karsinom ve kromofob karsinom CK7 pozitiftir; berrak hücreli tip CK7 negatiftir."
+      - "Apendiks ve over müsinöz tümörlerinde örüntüler örtüşür; SATB2 ve klinik bilgi ayırıcıdır."
+kaynaklar:
+  - "Dabbs DJ, ed. Diagnostic Immunohistochemistry (güncel baskı)"
+  - "WHO Classification of Tumours (ilgili ciltler)"

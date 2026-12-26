@@ -49,6 +49,20 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - Kılavuz şekilleri (ör. Federasyon 2010) herkese açık siteye konmaz; yalnız açık lisanslı ya da özgün görsel.
 - İstem formu: `assets/istem-formu-uroloji.html` (A4, yazdırılabilir; başlık yazı tipi `assets/fonts/`, OFL).
 
+## İHK rehberi
+
+- Sitede `#/ihk` (genel ilkeler, panel kartları, aranabilir antikor listesi), `#/ihk/p/<panel>`, `#/ihk/a/<antikor id>`.
+- `ihk/_genel.yaml`: `baslik`, `giris`, `paneller` (sıra; klasördeki dosyalarla aynı olmalı), `bolumler` (gönderimle aynı
+  biçim: `baslik`, `maddeler`, isteğe bağlı `yerel`, `kanit`), `kaynaklar`.
+- `ihk/antikorlar.yaml`: `gruplar` (id + ad) ve `antikorlar` (`id`, `ad` bölüm yazımıyla, `grup`, `yer` N/S/M,
+  `kullanim`, isteğe bağlı `klon`, `kontrol`, `katalogda`, `not`). Ad, klon ve kontrol dokusu istem sistemindeki
+  `test_katalog`tan alındı; katalog kullanım sayıları yalnız sıralamada kullanıldı, siteye konmaz.
+- `ihk/paneller/<ad>.yaml`: `baslik`, `giris`, `antikorlar` (antikor id'leri), `istem_seti` (bölüm istem seti adı),
+  `sablonlar`, `tablo` (`sutunlar` + `satirlar`; değer hücreleri `+`, `−`, `±` ile başlar; yalnız ilk hücresi
+  `**…**` olan satır grup başlığıdır), `bolumler`, `kaynaklar`.
+- Yazılmış paneller: keratinler, CK7/CK20, akciğer adeno/skuamöz, prostat bazal hücre, MMR. Sıradakiler için içerik
+  kuralları rehberle aynı (özgün Türkçe, emin olunmayan sayısal eşik yok).
+
 ## Boş / özel şablonlar
 
 - `sablonlar/serbest.yaml` listede görünmeyen temel şablondur; "Boş şablon oluştur" bunun üzerine sürüm üretir ve sürümdeki
@@ -81,7 +95,7 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 ## Arayüz notları
 
 - Giriş sayfası `#/` (kareler: Editör, Şablonlar, Makroskopi, İHK, Moleküler, Gönderim); şablon listesi `#/sablonlar`.
-  `#/ihk` ve `#/molekuler` şimdilik "hazırlanıyor" sayfası. Üst menü iki uygulamada aynı; editördeki menü
+  `#/molekuler` şimdilik "hazırlanıyor" sayfası. Üst menü iki uygulamada aynı; editördeki menü
   rapor-editoru deposunda `src/main.js` (boot) ve `src/style.css` (#site-nav). Renkler ve yazı tipi rehberinkidir.
 - Şablon ve rehber sayfasında "Editörde aç" → `editor/#/rehber/<şablon id>` (editör o şablonun tam rapor şablonunu
   açar, birden çok varyant varsa seçtirir). Editörde rehber şablonundan açılan raporda "Rehberde gör" → `#/r/<id>`.

@@ -528,6 +528,60 @@ def main():
         gg["sayfalar"] = sayfalar
         gonderim = gg
 
+    # --- İHK rehberi (ihk/_genel.yaml, ihk/antikorlar.yaml, ihk/paneller/<ad>.yaml) ---
+    ihk = None
+    hf = os.path.join(KOK, "ihk", "_genel.yaml")
+    if os.path.exists(hf):
+        hg = yaml.safe_load(open(hf, encoding="utf-8")) or {}
+        izin = {"baslik", "giris", "paneller", "bolumler", "kaynaklar"}
+        if set(hg) - izin:
+            sys.exit(f"HATA {hf}: tanınmayan anahtar {set(hg) - izin}")
+        gonderim_bolumleri(hf, hg.get("bolumler"))
+        af = os.path.join(KOK, "ihk", "antikorlar.yaml")
+        ak = yaml.safe_load(open(af, encoding="utf-8")) or {}
+        gids = {g["id"] for g in ak.get("gruplar") or []}
+        aids = set()
+        for a in ak.get("antikorlar") or []:
+            if set(a) - {"id", "ad", "grup", "yer", "kullanim", "klon", "kontrol", "katalogda", "not"} or not a.get("ad") or not a.get("kullanim"):
+                sys.exit(f"HATA {af}: antikor 'id', 'ad', 'kullanim' içermeli; tanınmayan anahtar: {a.get('id')}")
+            if not re.fullmatch(r"[a-z0-9_A-Z]+", a["id"]) or a["id"] in aids:
+                sys.exit(f"HATA {af}: geçersiz ya da tekrarlanan id: {a['id']}")
+            if a.get("grup") not in gids:
+                sys.exit(f"HATA {af}: bilinmeyen grup {a.get('grup')} ({a['id']})")
+            aids.add(a["id"])
+        dosyalar = sorted(os.path.splitext(os.path.basename(x))[0] for x in glob.glob(os.path.join(KOK, "ihk", "paneller", "*.yaml")))
+        if sorted(hg.get("paneller") or []) != dosyalar:
+            sys.exit(f"HATA {hf}: 'paneller' listesi ihk/paneller/ klasöründeki dosyalarla aynı olmalı: {dosyalar}")
+        paneller = []
+        for ad in hg.get("paneller") or []:
+            f = os.path.join(KOK, "ihk", "paneller", ad + ".yaml")
+            if not re.fullmatch(r"[a-z0-9-]+", ad):
+                sys.exit(f"HATA {f}: dosya adında yalnız küçük ASCII harf, rakam ve '-' kullanın")
+            p = yaml.safe_load(open(f, encoding="utf-8")) or {}
+            izin = {"baslik", "giris", "antikorlar", "istem_seti", "sablonlar", "tablo", "bolumler", "kaynaklar"}
+            if set(p) - izin or not p.get("baslik"):
+                sys.exit(f"HATA {f}: 'baslik' gerekli; tanınmayan anahtar {set(p) - izin}")
+            yok = [x for x in p.get("antikorlar") or [] if x not in aids]
+            if yok:
+                sys.exit(f"HATA {f}: antikor listesinde olmayan id {yok}")
+            yok = [x for x in p.get("sablonlar") or [] if x not in {q["id"] for q in paket}]
+            if yok:
+                sys.exit(f"HATA {f}: böyle bir şablon yok {yok}")
+            t = p.get("tablo")
+            if t:
+                n = len(t.get("sutunlar") or [])
+                if not n or any(len(r) != n for r in t.get("satirlar") or []):
+                    sys.exit(f"HATA {f}: tablodaki her satırda sütun sayısı kadar hücre olmalı")
+                t["satirlar"] = [[str(c) for c in r] for r in t["satirlar"]]
+            if p.get("bolumler"):
+                gonderim_bolumleri(f, p["bolumler"])
+            p["id"] = ad
+            paneller.append(p)
+        hg["paneller"] = paneller
+        hg["gruplar"] = ak.get("gruplar")
+        hg["antikorlar"] = ak.get("antikorlar")
+        ihk = hg
+
     # --- uygulama (tek HTML) ---
     sin = yaml.safe_load(open(os.path.join(KOK, "siniflama.yaml"), encoding="utf-8"))
     eksik = [x["id"] for x in paket if x["id"] not in sin["sablonlar"]]
@@ -581,7 +635,7 @@ def main():
                 sys.exit(f"HATA {f}: makroskopide olmayan alan {set(mk['alanlar']) - mids}")
         v["key"] = ad.split("--", 1)[1]
         varyantlar.append(v)
-    veri = {"sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "gonderim": gonderim, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
+    veri = {"sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "gonderim": gonderim, "ihk": ihk, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
             "siniflama": {"gruplar": sin["gruplar"], "sistemler": sin["sistemler"]},
             "site": yaml.safe_load(open(os.path.join(KOK, "site.yaml"), encoding="utf-8"))}
     js = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
