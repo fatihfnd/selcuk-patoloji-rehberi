@@ -595,6 +595,9 @@ def main():
     open(os.path.join(site, ".nojekyll"), "w").close()
     if os.path.isdir(os.path.join(KOK, "assets")):
         shutil.copytree(os.path.join(KOK, "assets"), os.path.join(site, "assets"), dirs_exist_ok=True)
+    # rapor editörünün derlenmiş tek dosya kopyası (fatihfnd/rapor-editoru → npm run build → dist/index.html)
+    if os.path.isfile(os.path.join(KOK, "editor", "index.html")):
+        shutil.copytree(os.path.join(KOK, "editor"), os.path.join(site, "editor"), dirs_exist_ok=True)
     json.dump({"surum": 1, "sablonlar": paket}, open(os.path.join(DIST, "sablonlar.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     json.dump(editor_disa_aktar(paket, mod, sin["sablonlar"], sin["sistemler"]), open(os.path.join(DIST, "rapor-editoru.json"), "w", encoding="utf-8"),

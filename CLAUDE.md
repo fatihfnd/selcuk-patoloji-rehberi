@@ -68,6 +68,14 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - Editörün kendi kuralları: rapor metni sunucuya gitmez, çıktı tek HTML ve `file://` ile çalışır; aktarım yalnız
   herkese açık şablon verisidir.
 
+## Rapor editörünün GitHub Pages kopyası
+
+- `editor/index.html`: rapor editörünün derlenmiş tek dosyası; sitede `…/selcuk-patoloji-rehberi/editor/` adresinde.
+  `rapor-editoru.pages.dev` bazı operatörlerde açılmadığı için konuldu. Burada `/api/shared` yok: ortak eşitleme
+  (bölüm şablonları, sözlük, hekim listesi) çalışmaz, editör yerel verilerle çalışır.
+- Güncelleme: editör deposunda `npm run build`, çıkan `dist/index.html` buraya `editor/index.html` olarak kopyalanır.
+  Bu dosya elle düzenlenmez.
+
 ## Arayüz notları
 
 - Önizlemede "Rapor metni" ve "Sarı boşluklu" görünüm (rapor editörüyle ileride eşlenecek; boşluk = `…`).
