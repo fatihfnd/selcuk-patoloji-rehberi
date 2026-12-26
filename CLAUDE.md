@@ -83,6 +83,9 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - Giriş sayfası `#/` (kareler: Editör, Şablonlar, Makroskopi, İHK, Moleküler, Gönderim); şablon listesi `#/sablonlar`.
   `#/ihk` ve `#/molekuler` şimdilik "hazırlanıyor" sayfası. Üst menü iki uygulamada aynı; editördeki menü
   rapor-editoru deposunda `src/main.js` (boot) ve `src/style.css` (#site-nav). Renkler ve yazı tipi rehberinkidir.
+- Şablon ve rehber sayfasında "Editörde aç" → `editor/#/rehber/<şablon id>` (editör o şablonun tam rapor şablonunu
+  açar, birden çok varyant varsa seçtirir). Editörde rehber şablonundan açılan raporda "Rehberde gör" → `#/r/<id>`.
+- Telefonda (≤820px) şablon listesindeki kategori / organ filtreleri iki açılır menüye dönüşür.
 
 - Önizlemede "Rapor metni" ve "Sarı boşluklu" görünüm (rapor editörüyle ileride eşlenecek; boşluk = `…`).
 - Yazdır menüsü: makroskopi ve tanı-epikriz ayrı sayfa, istenen bölümü basma, sayfaya sığdırma (en az %80 ölçek).

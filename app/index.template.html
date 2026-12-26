@@ -54,6 +54,16 @@ main{max-width:1400px;margin:0 auto;padding:20px}
   main{padding:14px}
 }
 /* giriş sayfası */
+.mfilt{display:none}
+@media (max-width:820px){
+  main .home{grid-template-columns:1fr;gap:6px}
+  main .side{position:static}
+  main .side h3,main .side ul{display:none}
+  .mfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px 0 8px}
+  main .row .tag{justify-self:start;align-self:start}
+  main .home .intro{display:none}
+  .mfilt select{width:100%;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);min-width:0}
+}
 .hub h1{font-size:30px}
 .hub .lead{color:var(--muted);max-width:760px;margin:0 0 18px}
 .hub-search{display:flex;gap:8px;max-width:760px;margin:0 0 22px}
@@ -414,6 +424,11 @@ function renderHome(){
   const side = h("aside", {class:"side"},
     h("input", {class:"search", type:"search", placeholder:"Şablon ara (ör. tiroid, Bethesda, nefrektomi)", "aria-label":"Şablon ara", value:home.q,
       oninput:e => { home.q = e.target.value; draw(); }}),
+    h("div", {class:"mfilt"},
+      h("select", {"aria-label":"Kategori", onchange:e => { home.grup = e.target.value || null; redraw(); }},
+        h("option", {value:""}, "Tüm kategoriler (" + LS.length + ")"), Object.keys(GRUP).map(g => h("option", {value:g, selected:home.grup === g}, GRUP[g] + " (" + (gcounts[g]||0) + ")"))),
+      h("select", {"aria-label":"Organ sistemi", onchange:e => { home.sistem = e.target.value || null; redraw(); }},
+        h("option", {value:""}, "Tüm sistemler (" + LS.length + ")"), SIN.sistemler.map(x => h("option", {value:x, selected:home.sistem === x}, x + " (" + (counts[x]||0) + ")")))),
     h("h3", null, "Kategori"),
     h("ul", null, h("li", null, btnF("Tümü", LS.length, home.grup === null, () => { home.grup = null; redraw(); })),
       Object.keys(GRUP).map(g => h("li", null, btnF(GRUP[g], gcounts[g]||0, home.grup === g, () => { home.grup = g; redraw(); })))),
@@ -1344,6 +1359,7 @@ function renderSablon(s){
       h("h1", null, s.baslik), h("div", {class:"opts", style:"gap:10px"}, h("span", {class:"tag " + s._grup}, GRUP[s._grup]), variantPicker(base, s)))),
     h("div", {class:"tools"}, levelSeg,
       h("a", {class:"btn", href:"#/r/" + s.id}, "Rehber"),
+      s.id !== "serbest" ? h("a", {class:"btn", href:"editor/#/rehber/" + s.id, title: s._varAd ? "Editörde temel şablon açılır (sürümler editöre aktarılmaz)" : "Bu şablonla rapor editöründe yeni rapor aç"}, "Editörde aç") : null,
       printPanel(s, st)));
 
   // tanı
@@ -1526,7 +1542,7 @@ function renderRehber(s){
   }
   const read = h("article", {class:"read"}, h("div", {class:"muted", style:"font:13px var(--sans)"}, h("a", {href:"#/sablonlar"}, "Şablonlar"), " / " + s._sistem),
     h("div", {class:"pagehead", style:"font-family:var(--sans)"}, icon(s._sistem, "lg", s._sistem), h("h1", {style:"font-family:var(--sans)"}, s.baslik + " — rehber")),
-    h("div", {class:"tools", style:"font-family:var(--sans);margin:10px 0"}, h("a", {class:"btn primary", href:"#/s/" + s.id}, "Şablonu aç"),
+    h("div", {class:"tools", style:"font-family:var(--sans);margin:10px 0"}, h("a", {class:"btn primary", href:"#/s/" + s.id}, "Şablonu aç"), h("a", {class:"btn", href:"editor/#/rehber/" + s.id}, "Editörde aç"),
       h("button", {type:"button", class:"btn", onclick:() => printNode(h("div", null, prHead(s, "Rehber · " + s._sistem + " · " + GRUP[s._grup]), h("div", {class:"guideprint"}, read.cloneNode(true)), prFoot(s)))}, "Rehberi yazdır")),
     body);
   const toc = h("nav", {class:"toc", "aria-label":"Rehber bölümleri"}, secs.map(([id, t]) => h("a", {href:"#g-" + id, onclick:e => { e.preventDefault(); document.getElementById("g-" + id).scrollIntoView({behavior:"smooth"}); }}, t)));
