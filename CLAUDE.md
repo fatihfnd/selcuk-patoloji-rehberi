@@ -71,8 +71,10 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 ## Rapor editörünün GitHub Pages kopyası
 
 - `editor/index.html`: rapor editörünün derlenmiş tek dosyası; sitede `…/selcuk-patoloji-rehberi/editor/` adresinde.
-  `rapor-editoru.pages.dev` bazı operatörlerde açılmadığı için konuldu. Burada `/api/shared` yok: ortak eşitleme
-  (bölüm şablonları, sözlük, hekim listesi) çalışmaz, editör yerel verilerle çalışır.
+  `rapor-editoru.pages.dev` bazı operatörlerde açılmadığı için konuldu. Ortak eşitleme (bölüm şablonları, sözlük,
+  hekim listesi) bu projenin Supabase'indeki `editor_ortak` tablosundadır (yalnız `editor_ortak_oku` / `editor_ortak_yaz`
+  RPC'leri anon'a açık; doğrudan tablo erişimi kapalı; günlük yedek `editor_ortak_yedek`, 30 gün). Rehberin
+  `sablon_surumleri` / `bolum_uyeleri` tablolarıyla ilgisi yoktur.
 - Güncelleme: editör deposunda `npm run build`, çıkan `dist/index.html` buraya `editor/index.html` olarak kopyalanır.
   Bu dosya elle düzenlenmez.
 
