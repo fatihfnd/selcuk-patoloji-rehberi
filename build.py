@@ -262,6 +262,8 @@ def editor_satirlari(alanlar, seviye, derinlik=0):
             l = {"kind": "input", "label": lab, "placeholder": a.get("kalip", "")}
         else:  # başlık (tip yok): sabit metin satırı, alt alanlar altına girintili
             l = {"kind": "text", "label": "", "html": html_kac(a["etiket"]) + ":"}
+        if t:
+            l["alan"] = a["id"]  # tanı satırındaki aynı alanla bağlantı
         out.append(l)
         out += editor_satirlari(a.get("alt", []), seviye, derinlik + 1)
     return out
@@ -286,8 +288,52 @@ def editor_makro_paragraflari(m, v):
     return p
 
 
+EPIKRIZ_NOTU = re.compile(r",?\s*lütfen epikrizi okuyunuz\s*$", re.I)
+GLEASON = "Gleason skor … (…+…), grade grup …"
+GLEASON_SEC = [f"Gleason skor {a + b} ({a}+{b}), grade grup {g}" for a, b, g in
+               ((3, 3, 1), (3, 4, 2), (4, 3, 3), (4, 4, 4), (3, 5, 4), (5, 3, 4), (4, 5, 5), (5, 4, 5), (5, 5, 5))]
+
+
+# etiketi cümleden çıkarılamayan boşluklar (şablon id → alan etiketleri, sırayla; None = kendi etiketi)
+TANI_ETIKET = {"plasenta": ["Gebelik haftası", "Ağırlık", "Persentil"], "boyun-diseksiyonu": [None, "Metastatik lenf nodu", "Toplam lenf nodu"],
+               "mide-rezeksiyon": ["Lauren tipi"]}
+
+
+def tani_alanlari(dx, alan, sid=""):
+    """Tanı metnindeki boşlukları etiketli alanlara ayırır: {"t": "{0}, Breslow kalınlığı {1} mm", "alan": [...]}.
+    Editör bu alanları tanı kutusunun yerinde gösterir. Alanın id'si varsa epikrizdeki aynı alanla birlikte dolar."""
+    t = EPIKRIZ_NOTU.sub("", dx).strip()
+    out, parca, son = [], [], 0
+    for mt in re.finditer(re.escape(GLEASON) + r"|\{(\w+)\}|…", t):
+        a = alan.get(mt.group(1)) if mt.group(1) else None
+        if mt.group(0) == GLEASON:
+            f = {"etiket": "Gleason", "sec": GLEASON_SEC}
+        elif a:
+            f = {"id": a["id"], "etiket": a["etiket"]}
+            if a.get("secenekler"):
+                f["sec"] = [str(x) for x in a["secenekler"]]
+        elif mt.group(1):
+            f = {"etiket": mt.group(1).replace("_", " ").capitalize()}
+        else:  # "…": etiket önündeki ifadeden, yoksa parantezden önceki ifadeden; birim ardındaki sözcüklerden
+            on = re.split(r"[,;(…}]", t[:mt.start()])[-1].strip(" /+")
+            if not on and t[:mt.start()].rstrip().endswith("("):
+                on = re.split(r"[,;(…]", t[:mt.start()].rstrip()[:-1])[-1].strip()
+                on = "" if "{" in on else on
+            birim = re.split(r"[,;()…{]", t[mt.end():])[0].strip(" /+")
+            f = {"etiket": on[:1].upper() + on[1:] if on else (birim[:1].upper() + birim[1:]) or "Değer"}
+            if on and birim:
+                f["birim"] = birim
+        parca.append(t[son:mt.start()] + "{%d}" % len(out))
+        son = mt.end()
+        out.append(f)
+    for f, e in zip(out, TANI_ETIKET.get(sid, []) if len(out) == len(TANI_ETIKET.get(sid, [])) else []):
+        f["etiket"] = e or f["etiket"]
+    return {"t": "".join(parca) + t[son:], "alan": out} if out else None
+
+
 def editor_tani_satirlari(s):
-    """Her tanı satırı → editörün {dx, lat, loc, proc} satırı (sub: üstteki tanıya bağlı "-" satırı)."""
+    """Her tanı satırı → editörün {dx, lat, loc, proc} satırı (sub: üstteki tanıya bağlı "-" satırı).
+    sab: tanı metninin etiketli alanları; latAlan / locAlan / procAlan: bu kutuyu dolduran epikriz alanı."""
     alan = {a["id"]: a for a in allfields(s["epikriz"])}
 
     def yerine(mt):
@@ -297,7 +343,7 @@ def editor_tani_satirlari(s):
         return "…"
 
     def taraf_mi(tok):
-        return "Sağ" in [str(x) for x in (alan.get(tok) or {}).get("secenekler") or []]
+        return "sağ" in [str(x).lower() for x in (alan.get(tok) or {}).get("secenekler") or []]
 
     # "Tanı; [taraf] alındığı yer, alınma şekli" → editörün dx / lat / loc / proc alanları. Tanı metni de ";"
     # içerebildiğinden yer son ";"ten sonradır. Taraf ve tek boşluktan ibaret alınma şekli boş bırakılır:
@@ -319,13 +365,26 @@ def editor_tani_satirlari(s):
             loc, sekil = yer, ""
         proc = [] if not sekil or TOKEN.fullmatch(sekil) else [TOKEN.sub(yerine, sekil)]
         r = {"dx": html_kac(TOKEN.sub(yerine, dx).strip()), "lat": "", "loc": TOKEN.sub(yerine, loc), "proc": proc, "extra": ""}
+        tok = TOKEN.findall(loc)
+        if len(tok) == 1 and "…" not in loc and "(" not in loc and (alan.get(tok[0]) or {}).get("secenekler"):
+            r.update(loc=re.sub(r"\s+", " ", TOKEN.sub("", loc)).strip(), locAlan=tok[0], locT=loc)
+        elif r["loc"] == "…":
+            r["loc"] = ""
+        if bas and taraf_mi(bas.group(1)):
+            r["latAlan"] = bas.group(1)
+        if sekil and TOKEN.fullmatch(sekil):
+            r["procAlan"] = sekil.strip("{}")
+        if not s.get("tani_alternatif") or alt:
+            sab = tani_alanlari(dx.strip(), alan, s["id"])
+            if sab:
+                r["sab"] = sab
         if alt:
             r["sub"] = True
         rows.append(r)
     return rows
 
 
-def editor_disa_aktar(paket, mod, sistemler, sira):
+def editor_disa_aktar(paket, mod, sistemler, sira, kodlar):
     """Kayıtlarda kaynak/kaynak_id (rehber şablon id'si) ve sistem (organ sistemi) bulunur; editör "bu şablonun"
     seçeneklerini (makroskopi varyantları, tanı alternatifleri, kısa/standart/tam form) bunlarla öne alır.
     Tam rapor şablonunda opts.rehber = şablon id'si."""
@@ -335,7 +394,7 @@ def editor_disa_aktar(paket, mod, sistemler, sira):
         if s["id"] == "serbest":
             continue
         ad, etiket = s["baslik"], {"kaynak": EDITOR_KAYNAK, "kaynak_id": s["id"], "sistem": sistemler[s["id"]][0],
-                                   "organ": s.get("organ", "")}  # organ aramada kullanılır ("safra" → Kolesistektomi)
+                                   "organ": s.get("organ", ""), "kod": kodlar[s["id"]], "baslik": s["baslik"]}  # organ aramada kullanılır ("safra" → Kolesistektomi)
         onceki = None
         for sv, sad in EDITOR_FORMLAR:  # içeriği bir alt seviyeyle aynı olan form yazılmaz
             ls = editor_form_satirlari(s, sv)
@@ -355,11 +414,12 @@ def editor_disa_aktar(paket, mod, sistemler, sira):
                     out.append({"type": "tani", "name": f"{ad}: {duz}", "etiket": duz, "text": duz, "html": r["dx"],
                                 "loc": r["loc"], "proc": r["proc"], **etiket})
             ilk = next(r for r in rows if not r.get("sub"))
-            rows = [dict(ilk, dx="")] + [r for r in rows if r.get("sub")]
+            sec = [html.unescape(r["dx"]) for r in rows if not r.get("sub")]
+            rows = [dict(ilk, dx="", sab={"t": "{0}", "alan": [{"etiket": "Tanı", "sec": sec, "alternatif": True}]})] + [r for r in rows if r.get("sub")]
         satir_std = editor_form_satirlari(s, EDITOR_RAPOR_SEVIYE)
         m = s["makroskopi"]
         vs = m["varyantlar"]
-        for v in vs:
+        for vno, v in enumerate(vs):
             vad = ad if len(vs) == 1 else f"{ad} — {v['ad']}"
             ps = editor_makro_paragraflari(m, v)
             out.append({"type": "makro", "name": vad, "etiket": "Makroskopi" if len(vs) == 1 else f"Makroskopi — {v['ad']}",
@@ -369,7 +429,8 @@ def editor_disa_aktar(paket, mod, sistemler, sira):
                 moduller.append({"type": "mikro", "html": p_html(mik)})
             moduller.append({"type": "tani", "rows": rows, "style": "sentence", "num": "1-"})
             moduller.append({"type": "epikriz", "lines": [dict(l, value="", values=[]) for l in satir_std]})
-            out.append({"type": "_rapor", "name": vad, "rapor": {"opts": {"rehber": s["id"]}, "modules": moduller}, **etiket})
+            out.append({"type": "_rapor", "name": vad, "rapor": {"opts": {"rehber": s["id"]}, "modules": moduller},
+                        "vno": vno, "vad": v["ad"], **etiket})
         for r in m.get("ek_materyaller", []):
             ek.setdefault(r, []).append(s["id"])
     for r, ids in ek.items():  # ortak ek materyal metinleri bir kez; hangi şablonlarda kullanıldığı "sablonlar"da
@@ -385,6 +446,21 @@ def editor_disa_aktar(paket, mod, sistemler, sira):
     if cift:
         sys.exit(f"HATA editör aktarımı: aynı tür ve adla birden çok şablon {cift}")
     return {"tur": "rapor-editoru-sablon", "surum": 1, "kaynak": EDITOR_KAYNAK, "sablonlar": out}
+
+
+def kodlari_yukle(paket):
+    """kodlar.yaml: şablon id → üç haneli kod. Basılı formda dördüncü hane eklenir:
+    (makroskopi varyantı sırası) × 3 + seviye (1 kısa, 2 standart, 3 tam); editörde src/main.js kodCoz() çözer."""
+    k = yaml.safe_load(open(os.path.join(KOK, "kodlar.yaml"), encoding="utf-8"))
+    idler = {s["id"] for s in paket} - {"serbest"}
+    if idler - set(k):
+        sys.exit(f"HATA kodlar.yaml: kodu olmayan şablon {idler - set(k)}")
+    if any(not isinstance(x, int) or not 100 <= x <= 999 for x in k.values()) or len(set(k.values())) != len(k):
+        sys.exit("HATA kodlar.yaml: kodlar üç haneli ve tekil olmalı")
+    cok = [s["id"] for s in paket if len((s.get("makroskopi") or {}).get("varyantlar", [])) > 3]
+    if cok:
+        sys.exit(f"HATA kodlar.yaml: dördüncü hane en çok 3 makroskopi varyantı taşır {cok}")
+    return {i: str(k[i]) for i in idler}
 
 
 # ---------- basılı arşiv (markdown → docx) ----------
@@ -635,11 +711,13 @@ def main():
                 sys.exit(f"HATA {f}: makroskopide olmayan alan {set(mk['alanlar']) - mids}")
         v["key"] = ad.split("--", 1)[1]
         varyantlar.append(v)
-    veri = {"sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "gonderim": gonderim, "ihk": ihk, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
+    qr = open(os.path.join(KOK, "app", "qrcode.min.js"), encoding="utf-8").read()
+    kodlar = kodlari_yukle(paket)
+    veri = {"kodlar": kodlar, "sablonlar": app_sablon, "varyantlar": varyantlar, "genel_rehber": genel, "gonderim": gonderim, "ihk": ihk, "makro_moduller": {k: v for k, v in mod.items() if k.startswith("makro.")},
             "siniflama": {"gruplar": sin["gruplar"], "sistemler": sin["sistemler"]},
             "site": yaml.safe_load(open(os.path.join(KOK, "site.yaml"), encoding="utf-8"))}
     js = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = open(os.path.join(KOK, "app", "index.template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", js)
+    html = open(os.path.join(KOK, "app", "index.template.html"), encoding="utf-8").read().replace("/*__QRCODE__*/", qr).replace("/*__DATA__*/null", js)
     sb = veri["site"] or {}
     if sb.get("supabase_url") and sb.get("supabase_anon_key"):
         html = html.replace("<!--__SUPABASE__-->", '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>')
@@ -654,7 +732,7 @@ def main():
         shutil.copytree(os.path.join(KOK, "editor"), os.path.join(site, "editor"), dirs_exist_ok=True)
     json.dump({"surum": 1, "sablonlar": paket}, open(os.path.join(DIST, "sablonlar.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    json.dump(editor_disa_aktar(paket, mod, sin["sablonlar"], sin["sistemler"]), open(os.path.join(DIST, "rapor-editoru.json"), "w", encoding="utf-8"),
+    json.dump(editor_disa_aktar(paket, mod, sin["sablonlar"], sin["sistemler"], kodlar), open(os.path.join(DIST, "rapor-editoru.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(DIST, "Sablon_Arsivi.md"), "w", encoding="utf-8").write("\n".join(md))
     if shutil.which("pandoc"):

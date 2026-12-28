@@ -18,7 +18,7 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - `sablonlar/<id>.yaml` — her şablon (tanı, epikriz, makroskopi, isteğe bağlı mikroskopi ve `rehber:` paragrafları)
 - `moduller/ortak.yaml`, `biyobelirtec.yaml`, `makro.yaml` — paylaşılan alanlar (`- modul: ortak.lvi`)
 - `siniflama.yaml` — her şablonun organ sistemi ve grubu (N / NN / K / S / E); yeni şablon buraya da eklenmeli
-- `katalog.yaml` — yol haritası; `site.yaml` — site adı
+- `kodlar.yaml` — basılı formdaki şablon kodları; `katalog.yaml` — yol haritası; `site.yaml` — site adı
 - `gonderim/_genel.yaml`, `gonderim/<ad>.yaml` — klinik ekiplere dönük "Materyal gönderimi" bölümü (aşağıda)
 - `app/index.template.html` — arayüz (veri derlemede `/*__DATA__*/null` yerine gömülür)
 
@@ -78,6 +78,11 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 - Tanı satırı "Tanı; [taraf] yer, alınma şekli" son virgülden bölünür (dx / loc / proc); taraf ve tek boşluktan ibaret
   alınma şekli boş bırakılır (editör kendi listesini önerir). Şablon cümle düzenindedir, editörde "Aa dönüştür" Başlık
   Düzenine çevirir. Boşluk `…` editörde Tab ile doldurulur; "…" içeren seçenekte `other` açılır.
+- Tanı satırında `sab` (cümle kalıbı + etiketli alanlar, `tani_alanlari()`), `latAlan` / `locAlan` / `procAlan`, epikriz satırında `alan`: editör
+  aynı bilgiyi iki kez sordurmasın diye. Etiketi cümleden çıkarılamayan boşluklar `TANI_ETIKET`te. `dx` eski editör sürümleri için tam cümledir.
+- Şablon kodları `kodlar.yaml`da (üç hane, tekil; verilmiş kod değişmez, çünkü basılı formlar dolaşımda). Boş form baskısında kod + karekod
+  (`…/editor/#/k/<kod>`) çıkar; dördüncü hane makroskopi varyantı × 3 + seviye. Yeni şablon eklerken kod da yazılır, yoksa derleme durur.
+  Karekod kitaplığı `app/qrcode.min.js` (qrcode-generator, MIT), derlemede sayfaya gömülür.
 - Her kayıtta `kaynak: selcuk-patoloji-rehberi` ve `kaynak_id` var (ileride güncelleme / temizleme için).
 - Editörün kendi kuralları: rapor metni sunucuya gitmez, çıktı tek HTML ve `file://` ile çalışır; aktarım yalnız
   herkese açık şablon verisidir.

@@ -1,0 +1,107 @@
+# Basılı formdaki şablon kodunun ilk üç hanesi (dördüncü hane: makroskopi varyantı ve form seviyesi, build.py kodlari_yukle()).
+# Basılmış formlar bu numaralarla dolaşımda: verilmiş kod değiştirilmez, silinen şablonun kodu başkasına verilmez.
+# Yeni şablona kendi sistem aralığındaki bir sonraki boş numara yazılır; derleyici eksik ve çift kodda durur.
+
+# Meme
+meme-igne-biyopsi: 101
+meme-rezeksiyon: 102
+sito-meme: 103
+
+# Gastrointestinal
+ozofagus-rezeksiyon: 201
+mide-endoskopik-biyopsi: 202
+mide-rezeksiyon: 203
+duodenum-biyopsi: 204
+kolon-biyopsi-inflamatuar: 205
+kolon-polip: 206
+kolorektal-rezeksiyon: 207
+apendiks: 208
+gist: 209
+anal-kanal: 210
+
+# Hepatobiliyer ve pankreas
+safra-kesesi: 301
+karaciger-igne-biyopsi: 302
+karaciger-rezeksiyon: 303
+pankreatikoduodenektomi: 304
+distal-pankreatektomi: 305
+sito-pankreas: 306
+
+# Üriner sistem ve erkek genital
+bobrek-nefrektomi: 401
+bobrek-igne-tumor: 402
+bobrek-medikal: 403
+bobrek-transplant: 404
+ust-uriner-sistem: 405
+mesane-tur: 406
+sistektomi: 407
+prostat-igne-biyopsi: 408
+prostat-radikal: 409
+prostat-tur-acik: 410
+testis-orsiektomi: 411
+penis: 412
+sito-idrar: 413
+
+# Jinekoloji ve perinatal
+endometrium-biyopsi: 501
+histerektomi-benign: 502
+endometrium-karsinom: 503
+serviks-konizasyon: 504
+serviks-radikal: 505
+over-tumor: 506
+vulva: 507
+plasenta: 508
+gebelik-urunu: 509
+sito-serviks: 510
+
+# Toraks
+akciger-rezeksiyon: 601
+akciger-kucuk-biyopsi: 602
+plevra-mezotelyoma: 603
+timus: 604
+sito-akciger-ebus: 605
+sito-efuzyon: 606
+
+# Baş-boyun
+larinks: 701
+oral-kavite: 702
+tukuruk-bezi: 703
+minor-tukuruk-sjogren: 704
+sinonazal: 705
+boyun-diseksiyonu: 706
+sito-tukuruk: 707
+
+# Endokrin
+tiroidektomi: 751
+paratiroid: 752
+adrenal: 753
+sito-tiroid: 754
+
+# Deri
+deri-melanom: 801
+deri-karsinom: 802
+deri-inflamatuar: 803
+deri-alopesi: 804
+
+# Yumuşak doku ve kemik
+yumusak-doku-biyopsi: 851
+yumusak-doku-rezeksiyon: 852
+kemik-tumor: 853
+
+# Hematolenfoid
+lenf-nodu-lenfoma: 901
+kemik-iligi: 902
+dalak: 903
+sito-lenf-nodu: 904
+
+# Sinir sistemi ve göz
+mss-tumor: 931
+epilepsi: 932
+goz: 933
+sito-bos: 934
+
+# Çoklu organ
+ek-her2-ish: 961
+ek-pdl1: 962
+ek-mmr: 963
+ek-alk-ros1: 964
