@@ -47,7 +47,7 @@ alan bazında değiştirilebilir (tek satır: `seviye:`).
 
 `id` (şablon içinde tekil), `etiket`, `seviye`, `tip` (secim | coklu | metin | sayi | olcu | boş = başlık),
 `secenekler`, `serbest` (listede yoksa serbest metin), `kalip` (düz metin çıktısında gösterilecek boşluklu kalıp),
-`birim`, `kosul` (editörün değerlendireceği görünürlük koşulu), `not`, `alt` (iç içe alanlar), `gizli`.
+`birim`, `kosul` (editörün değerlendireceği görünürlük koşulu), `kosul_alan` (`kosul` serbest metinse editör için karşılığı: `{alan: [seçenekte geçen metin]}`), `not`, `alt` (iç içe alanlar), `gizli`.
 Ortak bloklar: `- modul: ortak.lvi` / `- modul: biyobelirtec.mmr` — yanına yazılan anahtarlar modülü ezer.
 Tekrarlı yapı (ör. prostat korları): `tekrar_blok`.
 

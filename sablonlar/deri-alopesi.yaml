@@ -24,6 +24,7 @@ epikriz:
     etiket: Foliküler sayım (horizontal kesit)
     seviye: 1
     kosul: "horizontal kesit"
+    kosul_alan: {materyal: [horizontal]}
     alt:
       - {id: toplam, etiket: Toplam folikül, seviye: 1, tip: sayi}
       - {id: terminal, etiket: Terminal folikül, seviye: 1, tip: sayi}

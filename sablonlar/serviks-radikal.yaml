@@ -18,7 +18,7 @@ epikriz:
   - {id: histolojik_tip, etiket: Histolojik tip, seviye: 1, tip: secim, serbest: true, secenekler: ["Skuamöz hücreli karsinom, HPV ilişkili", "Skuamöz hücreli karsinom, HPV bağımsız", "Adenokarsinom, HPV ilişkili (olağan tip / müsinöz / …)", "Adenokarsinom, HPV bağımsız, gastrik tip", "Adenokarsinom, HPV bağımsız, berrak hücreli", "Adenokarsinom, HPV bağımsız, mezonefrik", Adenoskuamöz karsinom, "Nöroendokrin karsinom"]}
   - {id: hpv, etiket: HPV durumu, seviye: 1, tip: secim, secenekler: ["p16 blok tipi pozitif", "p16 negatif", "HPV ISH / PCR: …"]}
   - {id: derece, etiket: Histolojik derece, seviye: 3, tip: secim, secenekler: [İyi diferansiye, Orta derecede diferansiye, Az diferansiye, Uygulanmaz]}
-  - {id: silva, etiket: Silva paterni, seviye: 2, tip: secim, secenekler: [Patern A, Patern B, Patern C], kosul: "HPV ilişkili adenokarsinom"}
+  - {id: silva, etiket: Silva paterni, seviye: 2, tip: secim, secenekler: [Patern A, Patern B, Patern C], kosul: "HPV ilişkili adenokarsinom", kosul_alan: {histolojik_tip: ["Adenokarsinom, HPV ilişkili"]}}
   - {id: boyut, etiket: Tümör boyutu (3 boyut), seviye: 1, tip: metin, kalip: "Yatay … mm × … mm; derinlik … mm (en büyük boyut … mm)", not: "FIGO 2018: IB1 ≤2 cm, IB2 >2–≤4 cm, IB3 >4 cm."}
   - {id: stroma, etiket: Stromal invazyon derinliği / servikal duvar kalınlığı, seviye: 1, tip: metin, kalip: "… mm / … mm (%…); iç / orta / dış üçlü"}
   - modul: ortak.lvi

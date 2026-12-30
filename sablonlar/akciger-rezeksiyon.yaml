@@ -50,7 +50,7 @@ epikriz:
     alt:
       - {id: s_bronsiyal, etiket: Bronşiyal, seviye: 1, tip: secim, secenekler: ["Tümör görülmedi", "İnvaziv karsinom görüldü", "Karsinoma in situ görüldü"]}
       - {id: s_vaskuler, etiket: Vasküler, seviye: 1, tip: secim, secenekler: ["Tümör görülmedi", "Tümör görüldü"]}
-      - {id: s_parankim, etiket: Parankimal (stapler), seviye: 1, tip: secim, secenekler: ["Tümör görülmedi (… cm)", "Tümör görüldü"], kosul: "wedge / segmentektomi"}
+      - {id: s_parankim, etiket: Parankimal (stapler), seviye: 1, tip: secim, secenekler: ["Tümör görülmedi (… cm)", "Tümör görüldü"], kosul: "wedge / segmentektomi", kosul_alan: {prosedur: [wedge, segmentektomi]}}
       - {id: s_diger, etiket: Göğüs duvarı / diğer, seviye: 2, tip: secim, secenekler: ["Tümör görülmedi", "Tümör görüldü"]}
   - id: lenf_nodu
     etiket: Lenf nodları

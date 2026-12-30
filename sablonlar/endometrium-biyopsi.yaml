@@ -34,8 +34,8 @@ epikriz:
     secenekler: [Görülmedi, Görüldü]
     alt:
       - {id: k_tip, etiket: Histolojik tip, seviye: 1, tip: secim, serbest: true, secenekler: [Endometrioid karsinom, Seröz karsinom, Berrak hücreli karsinom, Karsinosarkom, İndiferansiye / dediferansiye karsinom, Mikst karsinom, Mezonefrik benzeri adenokarsinom, "Müsinöz karsinom, gastrointestinal tip"], kosul: "karsinom == Görüldü"}
-      - {id: k_derece, etiket: FIGO derecesi, seviye: 1, tip: secim, secenekler: ["Derece 1", "Derece 2", "Derece 3"], kosul: "endometrioid"}
-      - {id: k_skuamoz, etiket: Skuamöz / morüler diferansiasyon, seviye: 3, tip: secim, secenekler: [Görülmedi, Görüldü], kosul: "endometrioid"}
+      - {id: k_derece, etiket: FIGO derecesi, seviye: 1, tip: secim, secenekler: ["Derece 1", "Derece 2", "Derece 3"], kosul: "endometrioid", kosul_alan: {k_tip: [endometrioid, mikst]}}
+      - {id: k_skuamoz, etiket: Skuamöz / morüler diferansiasyon, seviye: 3, tip: secim, secenekler: [Görülmedi, Görüldü], kosul: "endometrioid", kosul_alan: {k_tip: [endometrioid, mikst]}}
   - {id: polip, etiket: Polip, seviye: 2, tip: secim, secenekler: [Görülmedi, "Endometrial polip (atipisiz / hiperplazi ya da karsinom içeren)"]}
   - {id: diger, etiket: Diğer bulgular, seviye: 3, tip: coklu, secenekler: [Kronik endometrit (plazma hücreleri; CD138), Metaplazi (müsinöz / tübal / eozinofilik / skuamöz), Arias-Stella reaksiyonu, "Endoservikal doku", "…"]}
   - id: ihk

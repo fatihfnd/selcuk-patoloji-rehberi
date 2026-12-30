@@ -29,7 +29,7 @@ epikriz:
       - Spermatositik tümör
       - "Leydig hücreli tümör"
       - "Sertoli hücreli tümör"
-  - {id: bilesen, etiket: Bileşenler ve oranları, seviye: 1, kosul: "mikst", tip: metin, kalip: "Embriyonel karsinom %…, seminom %…, yolk kesesi tümörü %…, teratom %…, koryokarsinom %…"}
+  - {id: bilesen, etiket: Bileşenler ve oranları, seviye: 1, kosul: "mikst", kosul_alan: {histolojik_tip: [mikst]}, tip: metin, kalip: "Embriyonel karsinom %…, seminom %…, yolk kesesi tümörü %…, teratom %…, koryokarsinom %…"}
   - {id: gcnis, etiket: Germ hücreli neoplazi in situ (GCNIS), seviye: 2, tip: secim, secenekler: [Görülmedi, Görüldü, Değerlendirilemedi]}
   - {modul: ortak.lvi, not: "Tümör içi / kenarında; retraksiyon artefaktı ve intravasküler implantasyondan ayırt edilmeli. pT1→pT2 geçişinde belirleyici."}
   - id: yayilim

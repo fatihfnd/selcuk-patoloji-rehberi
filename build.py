@@ -17,7 +17,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(KOK, "dist")
 SEVIYE_AD = {1: "kisa", 2: "standart", 3: "tam"}
 TIPLER = {"secim", "coklu", "metin", "sayi", "olcu", None}
-ANAHTARLAR = {"id", "etiket", "seviye", "tip", "secenekler", "serbest", "kalip", "birim", "kosul",
+ANAHTARLAR = {"id", "etiket", "seviye", "tip", "secenekler", "serbest", "kalip", "birim", "kosul", "kosul_alan",
               "not", "alt", "gizli", "etiketsiz", "_kaynak_modul"}
 
 
@@ -76,11 +76,48 @@ def dogrula(s, yol):
     ciftler = {i for i in idler if idler.count(i) > 1}
     if ciftler:
         sys.exit(f"HATA {yol}: tekrarlanan id {ciftler}")
+    for liste in (s["epikriz"], (s.get("tekrar_blok") or {}).get("alanlar", [])):
+        hepsi = {a["id"]: a for a in allfields(liste)}
+        for a in hepsi.values():
+            kosul_coz(a, hepsi, yol)
 
 
 # ---------- makroskopi ----------
 MAKRO_ANAHTAR = {"id", "etiket", "tip", "secenekler", "birim", "zorunlu", "not"}
 TOKEN = re.compile(r"\{(\w+)\}")
+
+
+KOSUL = re.compile(r"([a-z0-9_]+)\s*(==|!=)\s*([^=]+)")
+
+
+def kucuk(t):
+    return str(t).replace("İ", "i").replace("I", "ı").lower()
+
+
+def kosul_coz(a, hepsi, yol=""):
+    """Alanın koşulunu editörün değerlendireceği biçime çevirir: [{alan, deger: [koşulu sağlayan seçenekler]}].
+
+    "alan == değer" / "alan != değer" doğrudan çözülür; serbest metin koşulda `kosul_alan: {alan: [seçenekte geçen parça]}` gerekir.
+    Bağlı alan gizliyse ya da seçimli değilse editörde görünmez, koşul yalnız not olarak kalır (None)."""
+    if a.get("kosul_alan"):
+        out = []
+        for alan, parca in a["kosul_alan"].items():
+            b = hepsi.get(alan)
+            if not b or b.get("tip") != "secim" or b.get("gizli") or b["seviye"] == 0:
+                sys.exit(f"HATA {yol}: {a['id']} kosul_alan '{alan}' görünür bir seçim alanı olmalı")
+            for p in parca:
+                if not any(kucuk(p) in kucuk(x) for x in b["secenekler"]):
+                    sys.exit(f"HATA {yol}: {a['id']} kosul_alan '{p}' {alan} seçeneklerinde yok")
+            out.append({"alan": alan, "deger": [str(x) for x in b["secenekler"] if any(kucuk(p) in kucuk(x) for p in parca)]})
+        return out
+    m = KOSUL.fullmatch(a.get("kosul") or "")
+    b = m and hepsi.get(m[1])
+    if not b or b.get("tip") != "secim" or b.get("gizli") or b["seviye"] == 0:
+        return None
+    uyan = [str(x) for x in b["secenekler"] if str(x).startswith(m[3]) or f"({m[3]})" in str(x)]
+    if not uyan:
+        sys.exit(f"HATA {yol}: {a['id']} koşulundaki '{m[3]}' {m[1]} seçeneklerinde yok; kosul_alan yazın")
+    return [{"alan": m[1], "deger": uyan if m[2] == "==" else [str(x) for x in b["secenekler"] if str(x) not in uyan]}]
 
 
 def makro_dogrula(m, mod, yol):
@@ -244,8 +281,11 @@ def html_kac(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def editor_satirlari(alanlar, seviye, derinlik=0):
+def editor_satirlari(alanlar, seviye, derinlik=0, hepsi=None, ust=()):
+    """`yildiz`: çekirdek alan (seviye 1), editörde yalnız işaret. `kosul`: hepsi sağlanınca satır görünür; başlığın
+    koşulu alt alanlara da geçer."""
     out = []
+    hepsi = hepsi or {a["id"]: a for a in allfields(alanlar)}
     for a in alanlar:
         if a.get("gizli") or a["seviye"] == 0 or a["seviye"] > seviye:
             continue
@@ -264,8 +304,13 @@ def editor_satirlari(alanlar, seviye, derinlik=0):
             l = {"kind": "text", "label": "", "html": html_kac(a["etiket"]) + ":"}
         if t:
             l["alan"] = a["id"]  # tanı satırındaki aynı alanla bağlantı
+            if a["seviye"] == 1:
+                l["yildiz"] = True
+        kosul = [*ust, *(k for k in kosul_coz(a, hepsi) or [] if k not in ust)]
+        if kosul:
+            l["kosul"] = kosul
         out.append(l)
-        out += editor_satirlari(a.get("alt", []), seviye, derinlik + 1)
+        out += editor_satirlari(a.get("alt", []), seviye, derinlik + 1, hepsi, kosul)
     return out
 
 

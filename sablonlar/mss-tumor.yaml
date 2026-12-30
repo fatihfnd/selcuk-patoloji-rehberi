@@ -54,6 +54,7 @@ epikriz:
     etiket: Menenjiyom derecelendirme bulguları
     seviye: 1
     kosul: "menenjiyom"
+    kosul_alan: {butunlesik_tani: [menenjiyom]}
     alt:
       - {id: m_alt_tip, etiket: Alt tip, seviye: 1, tip: secim, secenekler: [Meningotelyal, Fibröz, Transizyonel, Psammomatöz, Anjiyomatöz, Mikrokistik, Sekretuar, Metaplastik, Kordoid, Berrak hücreli, Atipik, Papiller, Rabdoid, Anaplastik]}
       - {id: m_mitoz, etiket: Mitoz, seviye: 1, tip: metin, kalip: "…/10 BBA (1,6 mm²) — derece 2: 4–19; derece 3: ≥20"}

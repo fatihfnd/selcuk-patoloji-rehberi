@@ -16,8 +16,8 @@ epikriz:
   - {id: boyut, etiket: Tümör boyutu, seviye: 1, tip: olcu, birim: cm}
   - {id: histolojik_tip, etiket: Histolojik tip, seviye: 1, tip: secim, serbest: true, secenekler: [Duktal adenokarsinom, "İyi diferansiye nöroendokrin tümör, G…", Müsinöz kistik neoplazm, "IPMN (…)", Solid psödopapiller neoplazm, Seröz kistadenom, Asiner hücreli karsinom]}
   - {id: derece, etiket: Derece, seviye: 1, tip: secim, secenekler: ["G1", "G2", "G3", "Uygulanmaz"], not: "PanNET: Ki-67 <%3 / %3–20 / >%20; mitoz /2 mm²."}
-  - {id: ki67, etiket: Ki-67 indeksi (PanNET), seviye: 1, tip: olcu, birim: "%", kosul: "PanNET"}
-  - {id: kistik_derece, etiket: Kistik neoplazmda displazi derecesi, seviye: 1, tip: secim, secenekler: [Düşük dereceli, Yüksek dereceli, İnvaziv karsinom ile birlikte], kosul: "MKN / IPMN"}
+  - {id: ki67, etiket: Ki-67 indeksi (PanNET), seviye: 1, tip: olcu, birim: "%", kosul: "PanNET", kosul_alan: {histolojik_tip: [nöroendokrin]}}
+  - {id: kistik_derece, etiket: Kistik neoplazmda displazi derecesi, seviye: 1, tip: secim, secenekler: [Düşük dereceli, Yüksek dereceli, İnvaziv karsinom ile birlikte], kosul: "MKN / IPMN", kosul_alan: {histolojik_tip: [müsinöz kistik, IPMN]}}
   - {id: yayilim, etiket: Tümör yayılımı, seviye: 1, tip: coklu, secenekler: [Pankreasa sınırlı, Peripankreatik yağ doku, Dalak / splenik damarlar, "Çölyak eksen / SMA (pT4)", "Komşu organ (…)"]}
   - modul: ortak.lvi
   - {modul: ortak.pni, seviye: 1}

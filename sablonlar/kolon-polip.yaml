@@ -33,8 +33,8 @@ epikriz:
       - {id: k_derece, etiket: Derece, seviye: 1, tip: secim, secenekler: [Düşük dereceli, Yüksek dereceli], kosul: "karsinom == Görüldü"}
       - {id: k_boyut, etiket: İnvaziv karsinom boyutu, seviye: 2, tip: olcu, birim: mm, kosul: "karsinom == Görüldü"}
       - {id: k_derinlik, etiket: Submukozal invazyon derinliği, seviye: 1, tip: metin, kalip: "… µm (muskularis mukozadan)", kosul: "karsinom == Görüldü"}
-      - {id: k_haggitt, etiket: Haggitt düzeyi (saplı polip), seviye: 2, tip: secim, secenekler: ["Düzey 1", "Düzey 2", "Düzey 3", "Düzey 4"], kosul: "saplı"}
-      - {id: k_kikuchi, etiket: "Kikuchi düzeyi (sesil, muskularis propria varsa)", seviye: 3, tip: secim, secenekler: [sm1, sm2, sm3], kosul: "sesil"}
+      - {id: k_haggitt, etiket: Haggitt düzeyi (saplı polip), seviye: 2, tip: secim, secenekler: ["Düzey 1", "Düzey 2", "Düzey 3", "Düzey 4"], kosul: "saplı", kosul_alan: {karsinom: [Görüldü]}}
+      - {id: k_kikuchi, etiket: "Kikuchi düzeyi (sesil, muskularis propria varsa)", seviye: 3, tip: secim, secenekler: [sm1, sm2, sm3], kosul: "sesil", kosul_alan: {karsinom: [Görüldü]}}
       - {id: k_lvi, etiket: Lenfovasküler invazyon, seviye: 1, tip: secim, secenekler: [Görülmedi, Görüldü, Belirlenemedi], kosul: "karsinom == Görüldü"}
       - {id: k_budding, etiket: Tümör tomurcuklanması (ITBCC), seviye: 1, tip: secim, secenekler: ["Bd1 (0–4)", "Bd2 (5–9)", "Bd3 (≥10)"], kosul: "karsinom == Görüldü"}
       - {id: k_sinir, etiket: Derin (vertikal) sınır, seviye: 1, tip: secim, secenekler: ["Tümör görülmedi; mesafe … mm", "Tümör ≤1 mm (pozitif)", "Değerlendirilemedi"], kosul: "karsinom == Görüldü"}

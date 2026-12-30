@@ -37,7 +37,7 @@ epikriz:
       - "Adenokarsinom, NOS"
       - "Skuamöz hücreli karsinom (primer / metastatik ayrımı)"
   - {id: derece, etiket: Histolojik derece, seviye: 1, tip: secim, secenekler: ["Düşük derece", "Orta derece", "Yüksek derece", "Uygulanmaz (doğal olarak düşük / yüksek dereceli tip)"], not: "Mukoepidermoid karsinomda kullanılan sistem (AFIP / Brandwein / Katabi) belirtilir; ACC'de solid komponent >%30 yüksek derece."}
-  - {id: ex_pa, etiket: Karsinom ex pleomorfik adenom — invazyon, seviye: 1, kosul: "ex PA", tip: secim, secenekler: ["İntrakapsüler (non-invaziv)", "Minimal invaziv (kapsül dışına ≤4 mm)", "Yaygın invaziv (>4 mm)"]}
+  - {id: ex_pa, etiket: Karsinom ex pleomorfik adenom — invazyon, seviye: 1, kosul: "ex PA", kosul_alan: {histolojik_tip: [pleomorfik adenom zemininde]}, tip: secim, secenekler: ["İntrakapsüler (non-invaziv)", "Minimal invaziv (kapsül dışına ≤4 mm)", "Yaygın invaziv (>4 mm)"]}
   - {id: ekstraparankim, etiket: Ekstraparankimal yayılım, seviye: 1, tip: secim, secenekler: [Görülmedi, "Görüldü — makroskopik / klinik (pT3)", "Yalnız mikroskopik (pT3 sayılmaz)"]}
   - {id: yayilim, etiket: Komşu yapı invazyonu, seviye: 1, tip: coklu, secenekler: [Görülmedi, "Deri / mandibula / dış kulak yolu / fasiyal sinir (pT4a)", "Kafa tabanı / pterigoid plak / karotis (pT4b)"]}
   - {id: fasiyal, etiket: Fasiyal sinir, seviye: 2, tip: secim, secenekler: [Örneklenmedi, "Tutulum görülmedi", "Perinöral / intranöral tutulum görüldü"]}

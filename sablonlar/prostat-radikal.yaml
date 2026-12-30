@@ -59,10 +59,10 @@ epikriz:
     tip: secim
     secenekler: ["Tümör görülmedi; en yakın sınır … (… mm)", "Tümör boyalı sınıra ulaşıyor"]
     alt:
-      - {id: sinir_yer, etiket: Pozitif sınır yeri, seviye: 1, tip: coklu, secenekler: [Apeks, Baz / mesane boynu, Posterolateral, Anterior, Sağ, Sol], kosul: "sinir == pozitif"}
-      - {id: sinir_uzunluk, etiket: Pozitif sınır uzunluğu, seviye: 1, tip: metin, kalip: "… mm (tek odak / multifokal, toplam … mm)", kosul: "sinir == pozitif"}
-      - {id: sinir_derece, etiket: Sınırda Gleason paterni, seviye: 2, tip: secim, secenekler: [Patern 3, Patern 4, Patern 5], kosul: "sinir == pozitif"}
-      - {id: sinir_tip, etiket: Sınır pozitifliği yeri, seviye: 3, tip: secim, secenekler: [İntraprostatik (kapsüler insizyon), Ekstraprostatik], kosul: "sinir == pozitif"}
+      - {id: sinir_yer, etiket: Pozitif sınır yeri, seviye: 1, tip: coklu, secenekler: [Apeks, Baz / mesane boynu, Posterolateral, Anterior, Sağ, Sol], kosul: "sinir == pozitif", kosul_alan: {sinir: [boyalı sınıra ulaşıyor]}}
+      - {id: sinir_uzunluk, etiket: Pozitif sınır uzunluğu, seviye: 1, tip: metin, kalip: "… mm (tek odak / multifokal, toplam … mm)", kosul: "sinir == pozitif", kosul_alan: {sinir: [boyalı sınıra ulaşıyor]}}
+      - {id: sinir_derece, etiket: Sınırda Gleason paterni, seviye: 2, tip: secim, secenekler: [Patern 3, Patern 4, Patern 5], kosul: "sinir == pozitif", kosul_alan: {sinir: [boyalı sınıra ulaşıyor]}}
+      - {id: sinir_tip, etiket: Sınır pozitifliği yeri, seviye: 3, tip: secim, secenekler: [İntraprostatik (kapsüler insizyon), Ekstraprostatik], kosul: "sinir == pozitif", kosul_alan: {sinir: [boyalı sınıra ulaşıyor]}}
   - modul: ortak.lenf_nodu
   - modul: ortak.ptnm
   - id: ek_bulgular

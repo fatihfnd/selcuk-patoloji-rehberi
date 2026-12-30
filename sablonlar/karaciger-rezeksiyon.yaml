@@ -25,9 +25,9 @@ epikriz:
   - {id: vaskuler, etiket: Vasküler invazyon, seviye: 1, tip: secim, secenekler: [Görülmedi, Mikrovasküler invazyon görüldü, "Makrovasküler invazyon (portal ven / hepatik ven dalı) görüldü", "Majör portal / hepatik ven dalı invazyonu (pT4)"]}
   - {id: satellit, etiket: Satellit nodül, seviye: 2, tip: secim, secenekler: [Görülmedi, Görüldü]}
   - {id: kapsul, etiket: Viseral periton / Glisson kapsülü, seviye: 1, tip: secim, secenekler: [Tümör görülmedi, Viseral periton perforasyonu görüldü]}
-  - {id: periduktal, etiket: Periduktal infiltratif büyüme (iKK), seviye: 2, tip: secim, secenekler: [Yok, Var], kosul: "iKK"}
+  - {id: periduktal, etiket: Periduktal infiltratif büyüme (iKK), seviye: 2, tip: secim, secenekler: [Yok, Var], kosul: "iKK", kosul_alan: {histolojik_tip: [kolanjiyokarsinom]}}
   - modul: ortak.pni
-  - {id: nekroz, etiket: Tümör nekrozu / tedavi yanıtı, seviye: 1, tip: metin, kalip: "Canlı tümör %…; nekroz / fibrozis %…", kosul: "neoadjuvan"}
+  - {id: nekroz, etiket: Tümör nekrozu / tedavi yanıtı, seviye: 1, tip: metin, kalip: "Canlı tümör %…; nekroz / fibrozis %…", kosul: "neoadjuvan", kosul_alan: {neoadjuvan: [Var]}}
   - {id: sinir, etiket: Parankimal cerrahi sınır, seviye: 1, tip: secim, secenekler: ["Tümör görülmedi; en yakın mesafe … mm", Tümör görüldü]}
   - {id: sinir_diger, etiket: Diğer sınırlar (hiler kanal / vasküler), seviye: 2, tip: metin}
   - modul: ortak.lenf_nodu

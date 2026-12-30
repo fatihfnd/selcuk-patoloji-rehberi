@@ -46,7 +46,7 @@ epikriz:
   - {id: lenfatik, etiket: Lenfatik invazyon, seviye: 2, tip: secim, secenekler: [Görülmedi, Görüldü]}
   - {id: ete, etiket: Ekstratiroidal yayılım, seviye: 1, tip: secim, secenekler: ["Görülmedi", "Yalnız mikroskopik (perityroidal yumuşak doku; pT'yi değiştirmez)", "Makroskopik, strap kaslara (pT3b)", "Subkutan doku / larinks / trakea / özofagus / rekürren laringeal sinir (pT4a)", "Prevertebral fasya / karotis arter / mediastinal damarlar (pT4b)"]}
   - {id: yuksek_derece, etiket: Yüksek dereceli özellikler, seviye: 1, tip: metin, kalip: "Mitoz …/2 mm²; tümör nekrozu görülmedi / görüldü", not: "DHGTC: ≥5 mitoz / 2 mm² ve/veya nekroz (anaplastik özellik olmaksızın)."}
-  - {id: mtc_derece, etiket: Medüller karsinom derecesi, seviye: 1, kosul: "medüller", tip: secim, secenekler: ["Düşük derece", "Yüksek derece (mitoz ≥5/2 mm², Ki-67 ≥%5 ve/veya nekroz)"]}
+  - {id: mtc_derece, etiket: Medüller karsinom derecesi, seviye: 1, kosul: "medüller", kosul_alan: {histolojik_tip: [medüller]}, tip: secim, secenekler: ["Düşük derece", "Yüksek derece (mitoz ≥5/2 mm², Ki-67 ≥%5 ve/veya nekroz)"]}
   - {id: sinir, etiket: Cerrahi sınır, seviye: 1, tip: secim, secenekler: ["Tümör görülmedi (… mm)", "Tümör boyalı sınıra ulaşıyor (… bölge)"]}
   - id: lenf_nodu
     etiket: Lenf nodları

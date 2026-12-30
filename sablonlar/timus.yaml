@@ -31,7 +31,7 @@ epikriz:
       - "Timik karsinom, skuamöz hücreli"
       - "Timik karsinom, … (NUT / bazaloid / lenfoepitelyal / adenokarsinom …)"
       - "Timik nöroendokrin tümör (… karsinoid / BHNEK / KHK)"
-  - {id: bilesen, etiket: Bileşen oranları (mikst timoma), seviye: 2, tip: metin, kosul: "mikst", kalip: "Her bileşen %10'luk artımla"}
+  - {id: bilesen, etiket: Bileşen oranları (mikst timoma), seviye: 2, tip: metin, kosul: "mikst", kosul_alan: {histolojik_tip: [mikst]}, kalip: "Her bileşen %10'luk artımla"}
   - {id: kapsul, etiket: Kapsül / invazyon, seviye: 1, tip: secim, secenekler: ["Kapsüllü; kapsül invazyonu yok (Masaoka-Koga I)", "Mikroskopik transkapsüler invazyon (IIa)", "Makroskopik invazyon: timik / perimediastinal yağ doku (IIb)", "Komşu organ invazyonu (III): …", "Plevral / perikardiyal yayılım (IVa)", "Lenfojen / hematojen metastaz (IVb)"]}
   - {id: yayilim, etiket: "Tümör yayılımı (TNM / ITMIG)", seviye: 1, tip: coklu, secenekler: ["Kapsüllü veya mediastinal yağ dokuya uzanan (pT1a)", "Mediastinal plevra (pT1b)", "Perikard (pT2)", "Akciğer / brakiosefalik ven / VCS / frenik sinir / göğüs duvarı / ekstraperikardiyal pulmoner damar (pT3)", "Aorta / arkus dalları / intraperikardiyal pulmoner arter / miyokard / trakea / özofagus (pT4)"]}
   - {id: tedavi_etkisi, etiket: Tedavi etkisi, seviye: 1, kosul: "neoadjuvan == Var", tip: metin, kalip: "Canlı tümör %…"}

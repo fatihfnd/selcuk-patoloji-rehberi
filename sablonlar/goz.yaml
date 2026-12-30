@@ -41,7 +41,7 @@ epikriz:
       - {id: um_bap1, etiket: BAP1 İHK / moleküler, seviye: 2, tip: metin, kalip: "BAP1 nükleer ekspresyon korunmuş / kayıp; monozomi 3 / 8q kazanımı / GEP sınıfı …"}
   - modul: ortak.lvi
   - {id: sinir, etiket: Optik sinir cerrahi sınırı, seviye: 1, tip: secim, secenekler: [Tümör görülmedi, Tümör görüldü]}
-  - {id: tedavi_etkisi, etiket: Tedavi etkisi, seviye: 1, kosul: "önceki tedavi", tip: metin, kalip: "Canlı tümör %…; nekroz / kalsifikasyon / fibrozis …"}
+  - {id: tedavi_etkisi, etiket: Tedavi etkisi, seviye: 1, kosul: "önceki tedavi", kosul_alan: {neoadjuvan: [kemoterapi, radyoterapi]}, tip: metin, kalip: "Canlı tümör %…; nekroz / kalsifikasyon / fibrozis …"}
   - modul: ortak.ptnm
   - {id: diger, etiket: Diğer bulgular, seviye: 3, tip: coklu, secenekler: [Retina dekolmanı, "Neovasküler glokom / iris neovaskülarizasyonu", Vitreus tohumlanması, Kanama]}
 makroskopi:

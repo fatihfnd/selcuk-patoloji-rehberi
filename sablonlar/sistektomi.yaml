@@ -32,7 +32,7 @@ epikriz:
       - "Perivezikal yağ doku, makroskopik (pT3b)"
       - "Prostat stroması / seminal vezikül / uterus / vajina (pT4a)"
       - "Pelvik / abdominal duvar (pT4b)"
-  - {id: prostat_tutulum, etiket: Prostat / prostatik üretra tutulumu, seviye: 1, tip: secim, secenekler: [Görülmedi, "Prostatik üretrada in situ", "Prostatik duktuslarda in situ", "Prostatik üretra kaynaklı subepitelyal / stromal invazyon", "Mesane tümörünün transmural doğrudan prostat invazyonu (pT4a)"], kosul: "sistoprostatektomi"}
+  - {id: prostat_tutulum, etiket: Prostat / prostatik üretra tutulumu, seviye: 1, tip: secim, secenekler: [Görülmedi, "Prostatik üretrada in situ", "Prostatik duktuslarda in situ", "Prostatik üretra kaynaklı subepitelyal / stromal invazyon", "Mesane tümörünün transmural doğrudan prostat invazyonu (pT4a)"], kosul: "sistoprostatektomi", kosul_alan: {prosedur: [sistoprostatektomi]}}
   - modul: ortak.lvi
   - {id: cis, etiket: Eşlik eden karsinoma in situ, seviye: 1, tip: secim, secenekler: [Görülmedi, "Görüldü (…)"]}
   - {id: tedavi_etkisi, etiket: Tedavi yanıtı, seviye: 1, kosul: "neoadjuvan == Var", tip: secim, secenekler: ["Tam yanıt (ypT0 / ypTis)", "Rezidü invaziv tümör; belirgin regresyon", "Belirgin yanıt yok"]}
@@ -58,6 +58,7 @@ epikriz:
     etiket: İnsidental prostat adenokarsinomu
     seviye: 1
     kosul: "sistoprostatektomi"
+    kosul_alan: {prosedur: [sistoprostatektomi]}
     tip: secim
     secenekler: [Görülmedi, Görüldü]
     alt:

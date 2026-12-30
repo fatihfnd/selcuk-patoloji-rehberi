@@ -72,6 +72,9 @@ etiketin tırnaksız yazılması, tanınmayan anahtar, ASCII olmayan `id`, metin
 
 - `build.py` → `dist/rapor-editoru.json` ve sitede `indir/rapor-editoru.json`: editörün kendi içe aktarma biçimi
   (`{tur: "rapor-editoru-sablon", surum: 1, sablonlar}`); editörde Şablonlar → İçe aktar ile her sekmede yüklenir.
+- Epikriz satırları: `seviye: 1` alan `yildiz: true` alır (editörde yalnız işaret, zorunluluk değil). `kosul` / `kosul_alan`
+  derlemede `[{alan, deger: [seçenekler]}]` biçimine çözülür; seçenekle eşleşmeyen koşul derlemeyi durdurur. Bağlı alan
+  yoksa ya da `gizli` ise koşul aktarılmaz, satır editörde hep görünür.
 - Her şablon için: epikriz → sinoptik form (`type: epikriz`, seviye ≤ 2, gizli alanlar hariç); makroskopi varyantı →
   metin şablonu (`makro`); mikroskopi → `mikro`; tam rapor (`_rapor`: klinik, makro, [mikro], tanı, epikriz; çok varyantlı
   şablonda varyant başına bir tane). Ek materyal modülleri bir kez yazılır. `serbest` aktarılmaz.

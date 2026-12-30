@@ -46,7 +46,7 @@ epikriz:
       - "Metastatik karsinom (…)"
   - {id: derece, etiket: Histolojik derece, seviye: 1, tip: secim, secenekler: ["Düşük dereceli", "Yüksek dereceli", "FIGO derece 1 / 2 / 3 (endometrioid)", "Uygulanmaz"]}
   - {id: stic, etiket: Seröz tubal intraepitelyal karsinom (STIC), seviye: 2, tip: secim, secenekler: [Görülmedi, "Görüldü (sağ / sol tuba)", Tuba incelenemedi]}
-  - {id: implant, etiket: Peritoneal implant (borderline tümör), seviye: 1, kosul: "borderline", tip: secim, secenekler: [Görülmedi, "Non-invaziv implant", "İnvaziv implant (düşük dereceli seröz karsinom kabul edilir)"]}
+  - {id: implant, etiket: Peritoneal implant (borderline tümör), seviye: 1, kosul: "borderline", kosul_alan: {histolojik_tip: [borderline]}, tip: secim, secenekler: [Görülmedi, "Non-invaziv implant", "İnvaziv implant (düşük dereceli seröz karsinom kabul edilir)"]}
   - {id: omentum, etiket: Omentum / periton tutulumu, seviye: 1, tip: secim, secenekler: [Örneklenmedi, Tutulum görülmedi, "Mikroskopik tutulum (IIIA2)", "Makroskopik, ≤2 cm (IIIB)", "Makroskopik, >2 cm (IIIC)"]}
   - {id: diger_organ, etiket: Diğer organ / yapı tutulumu, seviye: 1, tip: coklu, secenekler: [Karşı over, Tuba, Uterus, Pelvik periton, "Karaciğer / dalak kapsülü", "Karaciğer / dalak parankimi (IVB)"]}
   - modul: ortak.lvi
@@ -60,7 +60,7 @@ epikriz:
     seviye: 2
     alt:
       - {id: wt1_p53, etiket: WT1 / p53, seviye: 2, tip: metin, kalip: "WT1 …; p53 yabanıl tip / anormal (…)"}
-      - {modul: biyobelirtec.mmr, seviye: 2, kosul: "endometrioid / berrak hücreli"}
+      - {modul: biyobelirtec.mmr, seviye: 2, kosul: "endometrioid / berrak hücreli", kosul_alan: {histolojik_tip: [endometrioid, berrak hücreli]}}
       - {id: brca_hrd, etiket: BRCA1/2 / HRD, seviye: 3, tip: metin, kalip: "Çalışılmadı / …"}
       - {id: er, etiket: ER / PR, seviye: 3, tip: metin}
   - {id: endometriozis, etiket: Eşlik eden endometriozis, seviye: 3, tip: secim, secenekler: [Görülmedi, Görüldü, "Atipik endometriozis"]}

@@ -55,7 +55,7 @@ epikriz:
       - "Muskularis propriayı aşarak perikolorektal dokulara (pT3)"
       - "Viseral periton yüzeyine ulaşmış (pT4a)"
       - "Komşu organ / yapıya doğrudan invazyon (pT4b; …)"
-  - {id: t3_derinlik, etiket: Muskularis propria ötesi invazyon derinliği, seviye: 3, tip: olcu, birim: mm, kosul: "pT3"}
+  - {id: t3_derinlik, etiket: Muskularis propria ötesi invazyon derinliği, seviye: 3, tip: olcu, birim: mm, kosul: "pT3", kosul_alan: {yayilim: [(pT3)]}}
   - id: lvi
     etiket: Lenfovasküler invazyon
     seviye: 1

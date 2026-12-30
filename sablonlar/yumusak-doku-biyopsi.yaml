@@ -21,7 +21,7 @@ epikriz:
   - {id: materyal, etiket: Materyal, seviye: 2, tip: metin, kalip: "… kor, toplam … cm; canlı tümör %…, nekroz %…"}
   - {id: mitoz, etiket: Mitoz, seviye: 1, tip: metin, kalip: "…/10 BBA (… mm²) veya …/mm²"}
   - {id: nekroz, etiket: Nekroz, seviye: 1, tip: secim, secenekler: [Görülmedi, "Görüldü (%…)", Belirlenemedi]}
-  - {modul: ortak.fnclcc, kosul: "malign"}
+  - {modul: ortak.fnclcc, kosul: "malign", kosul_alan: {kategori: [malign]}}
   - {id: ihk, etiket: İmmünohistokimya, seviye: 1, tip: metin, kalip: "…"}
   - {id: molekuler, etiket: Moleküler, seviye: 2, tip: metin, kalip: "FISH / NGS / RT-PCR: … (… yeniden düzenlenmesi / MDM2 amplifikasyonu …)"}
   - {id: yorum, etiket: Yorum, seviye: 1, tip: secim, secenekler: ["Biyopsi materyalinde derece ve alt tip rezeksiyon materyalinde değişebilir.", "Ayırıcı tanı için moleküler inceleme önerilir / sürmektedir; sonuç ek raporda bildirilecektir.", "Bulgular sarkom referans merkezinde multidisipliner değerlendirme gerektirir."]}
